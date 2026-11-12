@@ -71,8 +71,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
-                .takeIf { it.storeFile != null }
+            // F-Droid wycina blok signingConfigs i podpisuje sam — wtedy
+            // konfiguracji „release” nie ma, a wydanie zostaje niepodpisane.
+            signingConfig = signingConfigs.findByName("release")?.takeIf { it.storeFile != null }
         }
         debug {
             // Wersja robocza obok wydania na tym samym telefonie — inaczej
