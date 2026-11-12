@@ -1,0 +1,1 @@
+• Wersja do budowania przez F-Droid; bez zmian w działaniu względem 0.12.0

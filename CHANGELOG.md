@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1
+
+- Budowanie ze źródeł dla F-Droid: biblioteki natywne (LibreDWG, libarchive)
+  budują się skryptami ze sprawdzeniem sum kontrolnych, a wydanie bez klucza
+  podpisu buduje się niepodpisane; dla użytkowników bez zmian względem 0.12.0
+
 ## 0.12.0
 
 - Pomiar: prowadnice „∥ Równolegle” i „⊥ Prostopadle” — wskazujesz linię

@@ -1,0 +1,1 @@
+• Build changes for F-Droid; no functional changes since 0.12.0
