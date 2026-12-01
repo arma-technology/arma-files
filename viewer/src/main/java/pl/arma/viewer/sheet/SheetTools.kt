@@ -128,15 +128,11 @@ internal fun SheetTools(
             }
         }
         if (document.canSearch) {
-            IconButton(onClick = {
-                state.focusSearch = true
-                state.searchOpen = true
-            }, modifier = button) { Icon(Icons.Default.Search, stringResource(R.string.viewer_search_text)) }
+            IconButton(onClick = { state.openSearch() }, modifier = button) { Icon(Icons.Default.Search, stringResource(R.string.viewer_search_text)) }
         }
         IconButton(
             onClick = {
-                state.placement = if (state.placement == Placement.MEASURE) Placement.NONE else Placement.MEASURE
-                state.firstPoint = null
+                state.startPlacement(if (state.placement == Placement.MEASURE) Placement.NONE else Placement.MEASURE)
             },
             modifier = button
         ) {

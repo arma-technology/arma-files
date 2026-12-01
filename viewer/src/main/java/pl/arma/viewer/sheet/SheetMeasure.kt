@@ -22,6 +22,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.AddLocationAlt
+import androidx.compose.material.icons.filled.OpenWith
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.GpsFixed
@@ -704,4 +705,24 @@ object ViewerPreferences {
     fun edgesOnly(context: Context): Boolean = prefs(context).getBoolean("edges_only", false)
 
     fun setEdgesOnly(context: Context, on: Boolean) = prefs(context).edit().putBoolean("edges_only", on).apply()
+}
+
+/** Przenoszenie komentarza: celownik wskazuje nowe miejsce jego środka. */
+@Composable
+internal fun CommentMovePanel(enabled: Boolean, onCancel: () -> Unit, onMove: () -> Unit) {
+    Column(
+        Modifier.widthIn(max = 560.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(stringResource(R.string.viewer_aim_move_comment), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onCancel) { Text(stringResource(R.string.viewer_cancel)) }
+            Spacer(Modifier.weight(1f))
+            Button(onClick = onMove, enabled = enabled) {
+                Icon(Icons.Default.OpenWith, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.viewer_move_here), maxLines = 1)
+            }
+        }
+    }
 }

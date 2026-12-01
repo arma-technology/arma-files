@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddComment
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.OpenWith
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -107,8 +108,7 @@ private fun CommentsPanel(
             TextButton(
                 onClick = {
                     state.commentsOpen = false
-                    state.firstPoint = null
-                    state.placement = Placement.COMMENT
+                    state.startPlacement(Placement.COMMENT)
                 },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -209,7 +209,7 @@ private fun LayersPanel(state: SheetViewerState, document: SheetDocument, layers
 
 /** Dymek z treścią wybranego komentarza. */
 @Composable
-internal fun CommentBubble(comment: SheetComment, canDelete: Boolean, onDelete: () -> Unit, onDismiss: () -> Unit) {
+internal fun CommentBubble(comment: SheetComment, canEdit: Boolean, onMove: () -> Unit, onDelete: () -> Unit, onDismiss: () -> Unit) {
     Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.BottomCenter) {
         Surface(
             shape = RoundedCornerShape(16.dp),
@@ -224,7 +224,10 @@ internal fun CommentBubble(comment: SheetComment, canDelete: Boolean, onDelete: 
                         val meta = listOfNotNull(comment.author, comment.modified).joinToString(" · ")
                         if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (canDelete) IconButton(onClick = onDelete) { Icon(Icons.Default.DeleteOutline, stringResource(R.string.viewer_delete_comment)) }
+                    if (canEdit) {
+                        IconButton(onClick = onMove) { Icon(Icons.Default.OpenWith, stringResource(R.string.viewer_move_comment)) }
+                        IconButton(onClick = onDelete) { Icon(Icons.Default.DeleteOutline, stringResource(R.string.viewer_delete_comment)) }
+                    }
                     IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, stringResource(R.string.viewer_close)) }
                 }
                 Text(

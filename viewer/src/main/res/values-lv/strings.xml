@@ -169,4 +169,9 @@
     <string name="viewer_guide_lock">Vadlīnija %1$s</string>
     <string name="viewer_snap_guide">vadlīnija</string>
     <string name="viewer_snap_guide_intersection">vadlīnija × līnija</string>
+    <string name="viewer_move_comment">Pārvietot komentāru</string>
+    <string name="viewer_aim_move_comment">Novietojiet mērķekli tur, kur pārvietot komentāru</string>
+    <string name="viewer_move_here">Pārvietot šeit</string>
+    <string name="viewer_comment_moved">Komentārs pārvietots — saglabājiet failu, lai nezaudētu izmaiņas.</string>
+    <string name="viewer_comment_deleted">Komentārs dzēsts — saglabājiet failu, lai nezaudētu izmaiņas.</string>
 </resources>

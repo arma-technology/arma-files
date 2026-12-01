@@ -170,4 +170,9 @@
     <string name="viewer_guide_lock">Vodilo %1$s</string>
     <string name="viewer_snap_guide">vodilo</string>
     <string name="viewer_snap_guide_intersection">vodilo × črta</string>
+    <string name="viewer_move_comment">Premakni komentar</string>
+    <string name="viewer_aim_move_comment">Merek postavite tja, kamor naj se premakne komentar</string>
+    <string name="viewer_move_here">Premakni sem</string>
+    <string name="viewer_comment_moved">Komentar je premaknjen — shranite datoteko, da ohranite spremembo.</string>
+    <string name="viewer_comment_deleted">Komentar je izbrisan — shranite datoteko, da ohranite spremembo.</string>
 </resources>

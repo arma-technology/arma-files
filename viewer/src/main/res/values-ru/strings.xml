@@ -170,4 +170,9 @@
     <string name="viewer_guide_lock">Направляющая %1$s</string>
     <string name="viewer_snap_guide">направляющая</string>
     <string name="viewer_snap_guide_intersection">направляющая × линия</string>
+    <string name="viewer_move_comment">Переместить комментарий</string>
+    <string name="viewer_aim_move_comment">Наведите прицел туда, куда нужно переместить комментарий</string>
+    <string name="viewer_move_here">Переместить сюда</string>
+    <string name="viewer_comment_moved">Комментарий перемещён — сохраните файл, чтобы не потерять изменение.</string>
+    <string name="viewer_comment_deleted">Комментарий удалён — сохраните файл, чтобы не потерять изменение.</string>
 </resources>

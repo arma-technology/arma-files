@@ -168,4 +168,9 @@
     <string name="viewer_guide_lock">Hulplijn %1$s</string>
     <string name="viewer_snap_guide">hulplijn</string>
     <string name="viewer_snap_guide_intersection">hulplijn × lijn</string>
+    <string name="viewer_move_comment">Opmerking verplaatsen</string>
+    <string name="viewer_aim_move_comment">Richt het vizier op de plek waar de opmerking heen moet</string>
+    <string name="viewer_move_here">Hierheen verplaatsen</string>
+    <string name="viewer_comment_moved">Opmerking verplaatst — sla het bestand op om de wijziging te bewaren.</string>
+    <string name="viewer_comment_deleted">Opmerking verwijderd — sla het bestand op om de wijziging te bewaren.</string>
 </resources>

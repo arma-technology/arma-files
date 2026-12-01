@@ -168,4 +168,9 @@
     <string name="viewer_guide_lock">Guide %1$s</string>
     <string name="viewer_snap_guide">guide</string>
     <string name="viewer_snap_guide_intersection">guide × line</string>
+    <string name="viewer_move_comment">Move comment</string>
+    <string name="viewer_aim_move_comment">Aim the crosshair where the comment should move</string>
+    <string name="viewer_move_here">Move here</string>
+    <string name="viewer_comment_moved">Comment moved — save the file to keep the change.</string>
+    <string name="viewer_comment_deleted">Comment deleted — save the file to keep the change.</string>
 </resources>

@@ -169,4 +169,9 @@
     <string name="viewer_guide_lock">Водиља %1$s</string>
     <string name="viewer_snap_guide">водиља</string>
     <string name="viewer_snap_guide_intersection">водиља × линија</string>
+    <string name="viewer_move_comment">Премести коментар</string>
+    <string name="viewer_aim_move_comment">Поставите нишан тамо где треба преместити коментар</string>
+    <string name="viewer_move_here">Премести овде</string>
+    <string name="viewer_comment_moved">Коментар је премештен — сачувајте датотеку да бисте задржали промену.</string>
+    <string name="viewer_comment_deleted">Коментар је избрисан — сачувајте датотеку да бисте задржали промену.</string>
 </resources>

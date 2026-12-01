@@ -168,4 +168,9 @@
     <string name="viewer_guide_lock">Udhëzuese %1$s</string>
     <string name="viewer_snap_guide">udhëzuese</string>
     <string name="viewer_snap_guide_intersection">udhëzuese × vijë</string>
+    <string name="viewer_move_comment">Zhvendos komentin</string>
+    <string name="viewer_aim_move_comment">Vendos shënjestrën aty ku duhet zhvendosur komenti</string>
+    <string name="viewer_move_here">Zhvendose këtu</string>
+    <string name="viewer_comment_moved">Komenti u zhvendos — ruaje skedarin që ta mbash ndryshimin.</string>
+    <string name="viewer_comment_deleted">Komenti u fshi — ruaje skedarin që ta mbash ndryshimin.</string>
 </resources>

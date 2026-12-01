@@ -170,4 +170,9 @@
     <string name="viewer_guide_lock">Напрямна %1$s</string>
     <string name="viewer_snap_guide">напрямна</string>
     <string name="viewer_snap_guide_intersection">напрямна × лінія</string>
+    <string name="viewer_move_comment">Перемістити коментар</string>
+    <string name="viewer_aim_move_comment">Наведіть приціл туди, куди треба перемістити коментар</string>
+    <string name="viewer_move_here">Перемістити сюди</string>
+    <string name="viewer_comment_moved">Коментар переміщено — збережіть файл, щоб не втратити зміну.</string>
+    <string name="viewer_comment_deleted">Коментар видалено — збережіть файл, щоб не втратити зміну.</string>
 </resources>

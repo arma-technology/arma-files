@@ -230,6 +230,11 @@ class PdfDocument private constructor(
         refreshRendering()
     }
 
+    override suspend fun moveComment(id: String, page: Int, x: Float, y: Float) {
+        structure.moveComment(id, page, x, y)
+        refreshRendering()
+    }
+
     override suspend fun saveTo(target: File) = structure.saveTo(target)
 
     private suspend fun <T> render(index: Int, block: (PdfRenderer.Page) -> T): T =

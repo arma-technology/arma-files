@@ -169,4 +169,9 @@
     <string name="viewer_guide_lock">Ghidaj %1$s</string>
     <string name="viewer_snap_guide">ghidaj</string>
     <string name="viewer_snap_guide_intersection">ghidaj × linie</string>
+    <string name="viewer_move_comment">Mută comentariul</string>
+    <string name="viewer_aim_move_comment">Țintește cu cătarea locul unde trebuie mutat comentariul</string>
+    <string name="viewer_move_here">Mută aici</string>
+    <string name="viewer_comment_moved">Comentariu mutat — salvează fișierul pentru a păstra modificarea.</string>
+    <string name="viewer_comment_deleted">Comentariu șters — salvează fișierul pentru a păstra modificarea.</string>
 </resources>

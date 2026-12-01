@@ -170,4 +170,9 @@
     <string name="viewer_guide_lock">Prowadnica %1$s</string>
     <string name="viewer_snap_guide">prowadnica</string>
     <string name="viewer_snap_guide_intersection">prowadnica × linia</string>
+    <string name="viewer_move_comment">Przenieś komentarz</string>
+    <string name="viewer_aim_move_comment">Ustaw celownik tam, gdzie ma się przenieść komentarz</string>
+    <string name="viewer_move_here">Przenieś tutaj</string>
+    <string name="viewer_comment_moved">Komentarz przeniesiony — zapisz plik, żeby zachować zmianę.</string>
+    <string name="viewer_comment_deleted">Komentarz usunięty — zapisz plik, żeby zachować zmianę.</string>
 </resources>

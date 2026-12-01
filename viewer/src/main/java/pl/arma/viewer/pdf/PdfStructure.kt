@@ -112,7 +112,7 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
                 if (!isComment(annotation) || isShxText(annotation)) continue
                 // Ten sam obiekt dostaje ten sam identyfikator po każdej zmianie,
                 // żeby zaznaczenie na liście nie przeskakiwało.
-                val id = identityIds.getOrPut(annotation) { "c${nextId++}" }
+                val id = identityIds.getOrPut(annotation.cosObject) { "c${nextId++}" }
                 annotationsById[id] = pageIndex to annotation
                 val rect = annotation.rectangle ?: continue
                 list += SheetComment(
@@ -131,7 +131,11 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
         comments.value = list
     }
 
-    private val identityIds = java.util.IdentityHashMap<PDAnnotation, String>()
+    // Klucz to słownik COS, nie PDAnnotation: PdfBox przy każdym odczycie
+    // page.annotations tworzy nowe obiekty PDAnnotation dla tych samych danych.
+    // Porównywanie ich przez === nigdy nie trafiało — usuwanie nie działało,
+    // a komentarz po każdym odświeżeniu dostawał nowy identyfikator.
+    private val identityIds = java.util.IdentityHashMap<Any, String>()
 
     suspend fun addComment(page: Int, x: Float, y: Float, text: String, author: String) = locked {
         val d = ensureLoaded()
@@ -185,7 +189,7 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
         list += annotation
         target.annotations = list
         val id = "c${nextId++}"
-        identityIds[annotation] = id
+        identityIds[annotation.cosObject] = id
         pendingIds += id
         dirty.value = true
         refreshComments(d)
@@ -196,11 +200,44 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
         val (pageIndex, annotation) = annotationsById[id] ?: return@locked
         val page = d.getPage(pageIndex)
         val popup = (annotation as? PDAnnotationMarkup)?.popup
-        page.annotations = page.annotations.filterNot { it === annotation || (popup != null && it.cosObject === popup.cosObject) }
+        page.annotations = page.annotations.filterNot { it.cosObject === annotation.cosObject || (popup != null && it.cosObject === popup.cosObject) }
         pendingIds -= id
         dirty.value = true
         refreshComments(d)
     }
+
+    /** Przenosi komentarz tak, żeby jego środek stanął w punkcie ([x], [y]) strony [page]. */
+    suspend fun moveComment(id: String, page: Int, x: Float, y: Float) = locked {
+        val d = ensureLoaded()
+        val (fromIndex, annotation) = annotationsById[id] ?: return@locked
+        val rect = annotation.rectangle ?: return@locked
+        val (px, py) = frames[page].fromView(x, y)
+        val dx = px - (rect.lowerLeftX + rect.width / 2)
+        val dy = py - (rect.lowerLeftY + rect.height / 2)
+        // Wygląd adnotacji jest rysowany w jej prostokącie, więc przesunięcie
+        // prostokąta przesuwa cały rysunek; linia wymiarowa ma też własne punkty.
+        annotation.rectangle = shifted(rect, dx, dy)
+        (annotation as? PDAnnotationLine)?.line?.let { c ->
+            annotation.line = floatArrayOf(c[0] + dx, c[1] + dy, c[2] + dx, c[3] + dy)
+        }
+        val popup = (annotation as? PDAnnotationMarkup)?.popup
+        popup?.rectangle?.let { popup.rectangle = shifted(it, dx, dy) }
+        if (fromIndex != page) {
+            val from = d.getPage(fromIndex)
+            val to = d.getPage(page)
+            val carried = from.annotations.filter { it.cosObject === annotation.cosObject || (popup != null && it.cosObject === popup.cosObject) }
+            from.annotations = from.annotations.filterNot { a -> carried.any { it.cosObject === a.cosObject } }
+            to.annotations = to.annotations + carried
+            carried.forEach { it.page = to }
+        }
+        (annotation as? PDAnnotationMarkup)?.setModifiedDate(Calendar.getInstance())
+        pendingIds += id
+        dirty.value = true
+        refreshComments(d)
+    }
+
+    private fun shifted(r: PDRectangle, dx: Float, dy: Float) =
+        PDRectangle(r.lowerLeftX + dx, r.lowerLeftY + dy, r.width, r.height)
 
     suspend fun saveTo(target: File) = locked {
         val d = ensureLoaded()

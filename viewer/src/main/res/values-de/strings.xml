@@ -168,4 +168,9 @@
     <string name="viewer_guide_lock">Hilfslinie %1$s</string>
     <string name="viewer_snap_guide">Hilfslinie</string>
     <string name="viewer_snap_guide_intersection">Hilfslinie × Linie</string>
+    <string name="viewer_move_comment">Kommentar verschieben</string>
+    <string name="viewer_aim_move_comment">Fadenkreuz dort platzieren, wohin der Kommentar soll</string>
+    <string name="viewer_move_here">Hierher verschieben</string>
+    <string name="viewer_comment_moved">Kommentar verschoben – speichere die Datei, um die Änderung zu behalten.</string>
+    <string name="viewer_comment_deleted">Kommentar gelöscht – speichere die Datei, um die Änderung zu behalten.</string>
 </resources>

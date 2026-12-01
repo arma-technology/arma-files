@@ -170,4 +170,9 @@
     <string name="viewer_guide_lock">Накіроўная %1$s</string>
     <string name="viewer_snap_guide">накіроўная</string>
     <string name="viewer_snap_guide_intersection">накіроўная × лінія</string>
+    <string name="viewer_move_comment">Перамясціць каментарый</string>
+    <string name="viewer_aim_move_comment">Навядзіце прыцэл туды, куды трэба перамясціць каментарый</string>
+    <string name="viewer_move_here">Перамясціць сюды</string>
+    <string name="viewer_comment_moved">Каментарый перамешчаны — захавайце файл, каб не страціць змену.</string>
+    <string name="viewer_comment_deleted">Каментарый выдалены — захавайце файл, каб не страціць змену.</string>
 </resources>

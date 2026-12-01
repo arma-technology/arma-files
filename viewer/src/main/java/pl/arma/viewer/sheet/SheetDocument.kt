@@ -70,6 +70,11 @@ interface SheetDocument : Closeable {
         throw UnsupportedOperationException()
     }
 
+    /** Przenosi komentarz: jego środek staje w punkcie ([x], [y]) strony [page]. */
+    suspend fun moveComment(id: String, page: Int, x: Float, y: Float) {
+        throw UnsupportedOperationException()
+    }
+
     /** Kolor arkusza (ARGB) — rysunki CAD bywają na ciemnym tle. */
     val paperColor: StateFlow<Int>
 

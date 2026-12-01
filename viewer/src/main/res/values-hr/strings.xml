@@ -169,4 +169,9 @@
     <string name="viewer_guide_lock">Vodilica %1$s</string>
     <string name="viewer_snap_guide">vodilica</string>
     <string name="viewer_snap_guide_intersection">vodilica × linija</string>
+    <string name="viewer_move_comment">Premjesti komentar</string>
+    <string name="viewer_aim_move_comment">Postavite nišan na mjesto gdje treba premjestiti komentar</string>
+    <string name="viewer_move_here">Premjesti ovdje</string>
+    <string name="viewer_comment_moved">Komentar je premješten — spremite datoteku kako biste zadržali promjenu.</string>
+    <string name="viewer_comment_deleted">Komentar je izbrisan — spremite datoteku kako biste zadržali promjenu.</string>
 </resources>

@@ -168,4 +168,9 @@
     <string name="viewer_guide_lock">Juhtjoon %1$s</string>
     <string name="viewer_snap_guide">juhtjoon</string>
     <string name="viewer_snap_guide_intersection">juhtjoon × joon</string>
+    <string name="viewer_move_comment">Teisalda kommentaar</string>
+    <string name="viewer_aim_move_comment">Suunake sihik kohta, kuhu kommentaar teisaldada</string>
+    <string name="viewer_move_here">Teisalda siia</string>
+    <string name="viewer_comment_moved">Kommentaar teisaldatud — salvestage fail, et muudatus säiliks.</string>
+    <string name="viewer_comment_deleted">Kommentaar kustutatud — salvestage fail, et muudatus säiliks.</string>
 </resources>

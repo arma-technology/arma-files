@@ -28,7 +28,7 @@ internal class SheetDetail(val image: ImageBitmap, val region: RenderBudget.Regi
 /** Punkt pomiaru razem ze stroną, na której leży. */
 internal data class PagePoint(val page: Int, val snap: SnapResult)
 
-internal enum class Placement { NONE, MEASURE, COMMENT }
+internal enum class Placement { NONE, MEASURE, COMMENT, MOVE_COMMENT }
 
 internal enum class GuideMode { PARALLEL, PERPENDICULAR }
 
@@ -78,6 +78,28 @@ class SheetViewerState internal constructor() {
     internal var focusSearch = false
 
     internal var placement by mutableStateOf(Placement.NONE)
+        private set
+
+    /**
+     * Pomiar, komentowanie i wyszukiwanie wykluczają się: każde ma własny pasek
+     * na tym samym miejscu ekranu i własny celownik albo zaznaczenia, więc
+     * otwarte naraz nachodziły na siebie.
+     */
+    internal fun startPlacement(next: Placement) {
+        placement = next
+        firstPoint = null
+        if (next != Placement.MOVE_COMMENT) movingComment = null
+        if (next != Placement.NONE) {
+            searchOpen = false
+            query = ""
+        }
+    }
+
+    internal fun openSearch() {
+        startPlacement(Placement.NONE)
+        focusSearch = true
+        searchOpen = true
+    }
     internal val measurements = mutableStateListOf<Measurement>()
     internal var firstPoint by mutableStateOf<PagePoint?>(null)
     internal var axisLock by mutableStateOf(false)
@@ -106,6 +128,8 @@ class SheetViewerState internal constructor() {
     internal var layersOpen by mutableStateOf(false)
     internal var scaleDialog by mutableStateOf(false)
     internal var selectedComment by mutableStateOf<String?>(null)
+    /** Komentarz przenoszony celownikiem ([Placement.MOVE_COMMENT]). */
+    internal var movingComment by mutableStateOf<String?>(null)
     internal var message by mutableStateOf<String?>(null)
 
     /** Skala obowiązująca na stronie: wybrana, wykryta, albo ostatnio użyta. */

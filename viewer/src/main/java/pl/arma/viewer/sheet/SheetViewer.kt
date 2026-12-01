@@ -203,8 +203,7 @@ private fun DocumentView(
         if (state.pickingGuide != null) {
             state.pickingGuide = null
         } else if (state.placement != Placement.NONE) {
-            state.placement = Placement.NONE
-            state.firstPoint = null
+            state.startPlacement(Placement.NONE)
         } else {
             state.searchOpen = false
             state.query = ""
@@ -861,17 +860,30 @@ private fun DocumentView(
                         }
                     }
                 } else null,
-                onClose = {
-                    state.placement = Placement.NONE
-                    state.firstPoint = null
-                }
+                onClose = { state.startPlacement(Placement.NONE) }
             )
             Placement.COMMENT -> CommentPlacementPanel(
                 state = state,
                 document = document,
                 cursor = cursor,
                 scope = scope,
-                onDone = { state.placement = Placement.NONE }
+                onDone = { state.startPlacement(Placement.NONE) }
+            )
+            Placement.MOVE_COMMENT -> CommentMovePanel(
+                enabled = cursor != null,
+                onCancel = { state.startPlacement(Placement.NONE) },
+                onMove = {
+                    val id = state.movingComment
+                    val point = cursor
+                    if (id != null && point != null) {
+                        scope.launch {
+                            runCatching { document.moveComment(id, point.page, point.snap.x, point.snap.y) }
+                                .onSuccess { state.message = context.getString(R.string.viewer_comment_moved) }
+                                .onFailure { state.message = context.getString(R.string.viewer_comment_failed, it.message.orEmpty()) }
+                        }
+                    }
+                    state.startPlacement(Placement.NONE)
+                }
             )
             Placement.NONE -> Unit
         }
@@ -906,13 +918,21 @@ private fun DocumentView(
     // Wybrany komentarz: dymek z treścią nad dolną krawędzią — też w Boxie
     // dokumentu, z tego samego powodu co komunikat.
     val commentOverlay: @Composable () -> Unit = {
-        state.selectedComment?.let { id ->
+        state.selectedComment?.takeIf { state.placement == Placement.NONE }?.let { id ->
             comments.firstOrNull { it.id == id }?.let { comment ->
                 CommentBubble(
                     comment = comment,
-                    canDelete = document.canAnnotate && save != null,
+                    canEdit = document.canAnnotate && save != null,
+                    onMove = {
+                        state.startPlacement(Placement.MOVE_COMMENT)
+                        state.movingComment = comment.id
+                    },
                     onDelete = {
-                        scope.launch { document.deleteComment(comment.id) }
+                        scope.launch {
+                            runCatching { document.deleteComment(comment.id) }
+                                .onSuccess { state.message = context.getString(R.string.viewer_comment_deleted) }
+                                .onFailure { state.message = context.getString(R.string.viewer_comment_failed, it.message.orEmpty()) }
+                        }
                         state.selectedComment = null
                     },
                     onDismiss = { state.selectedComment = null }
