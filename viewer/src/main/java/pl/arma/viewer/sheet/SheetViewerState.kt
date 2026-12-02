@@ -63,6 +63,8 @@ class SheetViewerState internal constructor() {
     internal var view by mutableStateOf(SheetView())
     internal var lastLayout: SheetLayout? = null
     internal var lastHeight = 0f
+    /** Przeglądarka, która ustawia [view] po zmianie układu (zob. SheetViewer). */
+    internal var viewOwner: Any? = null
     internal val bases = mutableStateMapOf<Int, ImageBitmap>()
     internal val details = mutableStateMapOf<Int, SheetDetail>()
 

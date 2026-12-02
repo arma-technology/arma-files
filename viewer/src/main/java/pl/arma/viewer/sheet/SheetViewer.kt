@@ -265,10 +265,22 @@ private fun DocumentView(
     fun settled(next: SheetView): SheetView =
         layout?.let { next.clamped(it, viewSize.height.toFloat(), maxZoom(), insetTop(), insetBottom()) } ?: next
 
+    // Po obrocie przeglądarka powstaje w innym oknie, a poprzednia żyje
+    // jeszcze chwilę. Z otwartym wyszukiwaniem chowała się w niej klawiatura,
+    // jej układ się zmieniał i nadpisywała położenie widoku swoim, pionowym —
+    // w poziomie wypadało ono nad stroną i rysunek był czarny. Położeniem
+    // rządzi tylko przeglądarka otwarta jako ostatnia.
+    val owner = remember { Any() }
+    DisposableEffect(state) {
+        state.viewOwner = owner
+        onDispose { if (state.viewOwner === owner) state.viewOwner = null }
+    }
+
     // Po obrocie na środku ekranu zostaje to samo miejsce dokumentu. Lewy
     // górny róg byłby złą kotwicą: w poziomie widać zupełnie inny wycinek.
     LaunchedEffect(layout) {
         val current = layout ?: return@LaunchedEffect
+        if (state.viewOwner !== owner) return@LaunchedEffect
         val previous = state.lastLayout
         if (previous != null && previous !== current) {
             // Cały rysunek przed obrotem zostaje całym rysunkiem po nim.
@@ -452,10 +464,15 @@ private fun DocumentView(
 
     // Celownik startuje pośrodku; po wyjściu z pomiaru dokument wraca spod
     // pasów, w które mógł wyjechać, gdy narzędzia go zasłaniały.
+    // Tylko przy wyjściu z narzędzia, nie przy otwarciu przeglądarki: po
+    // obrocie animacja startowała z położenia sprzed obrotu i nadpisywała
+    // przeliczone, a rysunek lądował poza ekranem (czarny po wyszukiwaniu).
+    var lastPlacement by remember { mutableStateOf(state.placement) }
     LaunchedEffect(state.placement) {
         if (state.placement != Placement.MEASURE) state.pickingGuide = null
         if (state.placement != Placement.NONE) state.aim = Offset(0.5f, 0.5f)
-        else animateTo { state.view }
+        else if (lastPlacement != Placement.NONE) animateTo { state.view }
+        lastPlacement = state.placement
     }
 
     /** Linia pod celownikiem przy wskazywaniu odniesienia prowadnicy: strona i odcinek. */
@@ -1042,11 +1059,17 @@ private fun SheetPageLoader(
     details: MutableMap<Int, SheetDetail>,
     region: () -> RenderBudget.Region?
 ) {
+    // Co ten loader włożył do wspólnych map. Po obrocie przeglądarka powstaje
+    // w innym oknie, a stara znika dopiero po tym, jak nowa wczytała strony —
+    // sprzątając wszystko, kasowała obrazy nowej i rysunek zostawał czarny
+    // aż do zmiany powiększenia.
+    val mine = remember { arrayOfNulls<Any>(2) }
+
     // Poprzednia bitmapa zostaje do czasu nowej, więc przekroczenie progu
     // rozdzielczości nie zostawia na chwilę pustej strony.
     LaunchedEffect(document, pageIndex, baseWidth, revision) {
         runCatching { document.renderPage(pageIndex, baseWidth) }
-            .onSuccess { bases[pageIndex] = it.asImageBitmap() }
+            .onSuccess { bases[pageIndex] = it.asImageBitmap().also { image -> mine[0] = image } }
     }
 
     LaunchedEffect(document, pageIndex, revision) {
@@ -1054,21 +1077,21 @@ private fun SheetPageLoader(
             .distinctUntilChanged()
             .collectLatest { wanted ->
                 if (wanted == null) {
-                    details.remove(pageIndex)
+                    if (details[pageIndex] === mine[1]) details.remove(pageIndex)
                     return@collectLatest
                 }
                 // Renderujemy dopiero, gdy gest ustanie; do tego czasu stary
                 // wycinek trzyma się swojego miejsca na stronie.
                 delay(150)
                 runCatching { document.renderRegion(pageIndex, wanted) }
-                    .onSuccess { details[pageIndex] = SheetDetail(it.asImageBitmap(), wanted, revision) }
+                    .onSuccess { details[pageIndex] = SheetDetail(it.asImageBitmap(), wanted, revision).also { detail -> mine[1] = detail } }
             }
     }
 
     DisposableEffect(document, pageIndex) {
         onDispose {
-            bases.remove(pageIndex)
-            details.remove(pageIndex)
+            if (bases[pageIndex] === mine[0]) bases.remove(pageIndex)
+            if (details[pageIndex] === mine[1]) details.remove(pageIndex)
         }
     }
 }

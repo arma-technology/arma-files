@@ -180,7 +180,7 @@ fun FullscreenVideoPlayer(
         // Po otwarciu przyciski znikają najpóźniej po dwóch sekundach, także gdy
         // film z serwera jeszcze się wczytuje — chyba że ktoś ich właśnie dotyka.
         LaunchedEffect(Unit) {
-            delay(CONTROLS_TIMEOUT_MS - CONTROLS_FADE_MS)
+            delay(OPEN_HIDE_MS - CONTROLS_FADE_MS)
             if (touchedAt == 0L && !touching && error == null) view[0]?.hideController()
         }
         LaunchedEffect(controls, playing, touching, touchedAt) {
@@ -263,7 +263,10 @@ fun FullscreenVideoPlayer(
     }
 }
 
-private const val CONTROLS_TIMEOUT_MS = 2_000L
+/** Po otwarciu przyciski znikają szybko, żeby nie zasłaniać filmu… */
+private const val OPEN_HIDE_MS = 2_000L
+/** …a przywołane stuknięciem zostają dłużej, żeby dało się po nie sięgnąć. */
+private const val CONTROLS_TIMEOUT_MS = 4_000L
 /** Zanikanie paska z nazwą; odliczamy je, żeby po dwóch sekundach nie było już nic. */
 private const val CONTROLS_FADE_MS = 300L
 

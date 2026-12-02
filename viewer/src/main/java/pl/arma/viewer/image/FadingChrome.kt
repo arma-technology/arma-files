@@ -31,7 +31,9 @@ internal fun rememberFadingChrome(): FadingChrome {
     val chrome = remember { FadingChrome() }
     LaunchedEffect(chrome.visible, chrome.touching, chrome.touchedAt) {
         if (chrome.visible && !chrome.touching) {
-            delay(CHROME_TIMEOUT_MS - CHROME_FADE_MS)
+            // Po otwarciu krótko, żeby nie zasłaniać zdjęcia; po stuknięciu
+            // dłużej — dwie sekundy nie wystarczały, żeby sięgnąć po „Zamknij”.
+            delay((if (chrome.touchedAt == 0L) CHROME_TIMEOUT_MS else CHROME_TOUCHED_MS) - CHROME_FADE_MS)
             chrome.visible = false
         }
     }
@@ -68,4 +70,6 @@ internal fun Modifier.chromeTaps(chrome: FadingChrome): Modifier = pointerInput(
 /** Od otwarcia pliku (albo ostatniego dotknięcia) do zniknięcia przycisków. */
 internal const val CHROME_TIMEOUT_MS = 2_000L
 internal const val CHROME_FADE_MS = 300L
+/** Po stuknięciu albo dotknięciu przycisków. */
+internal const val CHROME_TOUCHED_MS = 4_000L
 private const val TAP_MS = 300L
