@@ -24,6 +24,11 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.AddLocationAlt
 import androidx.compose.material.icons.filled.OpenWith
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.GpsFixed
 import androidx.compose.material.icons.filled.Save
@@ -500,16 +505,67 @@ internal fun CommentPlacementPanel(
     val context = LocalContext.current
     var text by remember { mutableStateOf("") }
     var author by remember { mutableStateOf(ViewerPreferences.author(context)) }
+    // Zdjęcie przypinane zamiast (albo razem z) notatką: z aparatu albo z galerii.
+    var photo by remember { mutableStateOf<ByteArray?>(null) }
+    var preparing by remember { mutableStateOf(false) }
+    val panelScope = androidx.compose.runtime.rememberCoroutineScope()
+    val usePhoto: (android.net.Uri?) -> Unit = { uri ->
+        if (uri != null) {
+            preparing = true
+            panelScope.launch {
+                photo = runCatching { PhotoPrep.jpeg(context, uri) }
+                    .onFailure { state.message = context.getString(R.string.viewer_comment_failed, it.message.orEmpty()) }
+                    .getOrNull() ?: photo
+                preparing = false
+            }
+        }
+    }
+    val gallery = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()
+    ) { usePhoto(it) }
+    val shot = remember {
+        java.io.File(java.io.File(context.cacheDir, "viewer_photos").apply { mkdirs() }, "shot.jpg")
+    }
+    val shotUri = remember { runCatching { androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", shot) }.getOrNull() }
+    val camera = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.TakePicture()
+    ) { taken -> if (taken) usePhoto(shotUri) }
     val add = {
         val point = cursor
         if (point != null) {
             ViewerPreferences.setAuthor(context, author)
+            val jpeg = photo
             scope.launch {
-                runCatching { document.addComment(point.page, point.snap.x, point.snap.y, text.trim(), author.trim()) }
+                runCatching {
+                    if (jpeg != null) document.addPhoto(point.page, point.snap.x, point.snap.y, jpeg, text.trim(), author.trim())
+                    else document.addComment(point.page, point.snap.x, point.snap.y, text.trim(), author.trim())
+                }
                     .onSuccess { state.message = context.getString(R.string.viewer_comment_added) }
                     .onFailure { state.message = context.getString(R.string.viewer_comment_failed, it.message.orEmpty()) }
             }
             onDone()
+        }
+    }
+    val photoButtons: @Composable () -> Unit = {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val thumb = remember(photo) { photo?.let(PhotoPrep::thumbnail)?.asImageBitmap() }
+            if (thumb != null) {
+                androidx.compose.foundation.Image(
+                    thumb, null,
+                    Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop
+                )
+                IconButton(onClick = { photo = null }) { Icon(Icons.Default.Close, stringResource(R.string.viewer_photo_remove)) }
+            } else if (preparing) {
+                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            } else {
+                if (shotUri != null) {
+                    IconButton(onClick = { camera.launch(shotUri) }) { Icon(Icons.Default.PhotoCamera, stringResource(R.string.viewer_photo_camera)) }
+                }
+                IconButton(onClick = {
+                    gallery.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }) { Icon(Icons.Default.Image, stringResource(R.string.viewer_photo_gallery)) }
+            }
         }
     }
     val textField: @Composable (Modifier) -> Unit = { modifier ->
@@ -531,7 +587,7 @@ internal fun CommentPlacementPanel(
         )
     }
     val addButton: @Composable () -> Unit = {
-        Button(onClick = add, enabled = text.isNotBlank() && cursor != null) {
+        Button(onClick = add, enabled = (text.isNotBlank() || photo != null) && cursor != null && !preparing) {
             Icon(Icons.Default.AddLocationAlt, null, Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.viewer_add_here), maxLines = 1)
@@ -545,6 +601,7 @@ internal fun CommentPlacementPanel(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     textField(Modifier.weight(1f))
                     authorField(Modifier.width(200.dp))
+                    photoButtons()
                     TextButton(onClick = onDone) { Text(stringResource(R.string.viewer_cancel)) }
                     addButton()
                 }
@@ -554,8 +611,9 @@ internal fun CommentPlacementPanel(
                 Text(stringResource(R.string.viewer_aim_comment), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 textField(Modifier.fillMaxWidth())
                 authorField(Modifier.fillMaxWidth())
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = onDone) { Text(stringResource(R.string.viewer_cancel)) }
+                    photoButtons()
                     Spacer(Modifier.weight(1f))
                     addButton()
                 }

@@ -173,4 +173,10 @@
     <string name="viewer_move_here">Áthelyezés ide</string>
     <string name="viewer_comment_moved">Megjegyzés áthelyezve — mentsd a fájlt a változás megtartásához.</string>
     <string name="viewer_comment_deleted">Megjegyzés törölve — mentsd a fájlt a változás megtartásához.</string>
+    <string name="viewer_annot_photo">Fénykép</string>
+    <string name="viewer_photo_camera">Fénykép készítése</string>
+    <string name="viewer_photo_gallery">Fénykép kiválasztása</string>
+    <string name="viewer_photo_remove">Fénykép eltávolítása</string>
+    <string name="viewer_photo_show">Fénykép megjelenítése</string>
+    <string name="viewer_photo_missing">A fénykép nem olvasható</string>
 </resources>

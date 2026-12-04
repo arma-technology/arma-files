@@ -227,6 +227,7 @@ private fun DocumentView(
     var toolbarHeight by remember { mutableStateOf(0) }
     var toolsVisible by remember { mutableStateOf(true) }
     var jumpDialog by remember { mutableStateOf(false) }
+    var photoShown by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
     // Na niskim ekranie (telefon w poziomie) miniatury zabierałyby prawie
     // połowę wysokości; strony przełącza wtedy pasek narzędzi.
     val showThumbnails = pageCount > 1 && LocalConfiguration.current.screenHeightDp >= 500
@@ -952,7 +953,13 @@ private fun DocumentView(
                         }
                         state.selectedComment = null
                     },
-                    onDismiss = { state.selectedComment = null }
+                    onDismiss = { state.selectedComment = null },
+                    onShowPhoto = {
+                        scope.launch {
+                            photoShown = runCatching { document.commentImage(comment.id) }.getOrNull()
+                            if (photoShown == null) state.message = context.getString(R.string.viewer_photo_missing)
+                        }
+                    }
                 )
             }
         }
@@ -1012,6 +1019,14 @@ private fun DocumentView(
             commentOverlay()
             messageOverlay()
         }
+    }
+
+    photoShown?.let { bitmap ->
+        pl.arma.viewer.image.FullscreenImageViewer(
+            image = bitmap,
+            name = comments.firstOrNull { it.id == state.selectedComment }?.text ?: "",
+            onDismiss = { photoShown = null }
+        )
     }
 
     if (jumpDialog) {

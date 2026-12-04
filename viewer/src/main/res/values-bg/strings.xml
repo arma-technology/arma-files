@@ -173,4 +173,10 @@
     <string name="viewer_move_here">Преместване тук</string>
     <string name="viewer_comment_moved">Коментарът е преместен — запазете файла, за да съхраните промяната.</string>
     <string name="viewer_comment_deleted">Коментарът е изтрит — запазете файла, за да съхраните промяната.</string>
+    <string name="viewer_annot_photo">Снимка</string>
+    <string name="viewer_photo_camera">Направи снимка</string>
+    <string name="viewer_photo_gallery">Избери снимка</string>
+    <string name="viewer_photo_remove">Премахни снимката</string>
+    <string name="viewer_photo_show">Покажи снимката</string>
+    <string name="viewer_photo_missing">Снимката не може да бъде прочетена</string>
 </resources>

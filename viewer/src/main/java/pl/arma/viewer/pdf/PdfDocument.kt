@@ -225,6 +225,13 @@ class PdfDocument private constructor(
         refreshRendering()
     }
 
+    override suspend fun addPhoto(page: Int, x: Float, y: Float, jpeg: ByteArray, text: String, author: String) {
+        structure.addPhoto(page, x, y, jpeg, text, author)
+        refreshRendering()
+    }
+
+    override suspend fun commentImage(id: String): android.graphics.Bitmap? = structure.commentImage(id)
+
     override suspend fun deleteComment(id: String) {
         structure.deleteComment(id)
         refreshRendering()

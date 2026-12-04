@@ -175,4 +175,10 @@
     <string name="viewer_move_here">Premakni sem</string>
     <string name="viewer_comment_moved">Komentar je premaknjen — shranite datoteko, da ohranite spremembo.</string>
     <string name="viewer_comment_deleted">Komentar je izbrisan — shranite datoteko, da ohranite spremembo.</string>
+    <string name="viewer_annot_photo">Fotografija</string>
+    <string name="viewer_photo_camera">Fotografiraj</string>
+    <string name="viewer_photo_gallery">Izberi fotografijo</string>
+    <string name="viewer_photo_remove">Odstrani fotografijo</string>
+    <string name="viewer_photo_show">Pokaži fotografijo</string>
+    <string name="viewer_photo_missing">Fotografije ni bilo mogoče prebrati</string>
 </resources>

@@ -175,4 +175,10 @@
     <string name="viewer_move_here">Przenieś tutaj</string>
     <string name="viewer_comment_moved">Komentarz przeniesiony — zapisz plik, żeby zachować zmianę.</string>
     <string name="viewer_comment_deleted">Komentarz usunięty — zapisz plik, żeby zachować zmianę.</string>
+    <string name="viewer_annot_photo">Zdjęcie</string>
+    <string name="viewer_photo_camera">Zrób zdjęcie</string>
+    <string name="viewer_photo_gallery">Wybierz zdjęcie</string>
+    <string name="viewer_photo_remove">Usuń zdjęcie</string>
+    <string name="viewer_photo_show">Pokaż zdjęcie</string>
+    <string name="viewer_photo_missing">Nie udało się odczytać zdjęcia</string>
 </resources>

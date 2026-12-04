@@ -173,4 +173,10 @@
     <string name="viewer_move_here">Hierheen verplaatsen</string>
     <string name="viewer_comment_moved">Opmerking verplaatst — sla het bestand op om de wijziging te bewaren.</string>
     <string name="viewer_comment_deleted">Opmerking verwijderd — sla het bestand op om de wijziging te bewaren.</string>
+    <string name="viewer_annot_photo">Foto</string>
+    <string name="viewer_photo_camera">Foto maken</string>
+    <string name="viewer_photo_gallery">Foto kiezen</string>
+    <string name="viewer_photo_remove">Foto verwijderen</string>
+    <string name="viewer_photo_show">Foto tonen</string>
+    <string name="viewer_photo_missing">Foto kon niet worden gelezen</string>
 </resources>

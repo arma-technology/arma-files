@@ -173,4 +173,10 @@
     <string name="viewer_move_here">Move here</string>
     <string name="viewer_comment_moved">Comment moved — save the file to keep the change.</string>
     <string name="viewer_comment_deleted">Comment deleted — save the file to keep the change.</string>
+    <string name="viewer_annot_photo">Photo</string>
+    <string name="viewer_photo_camera">Take a photo</string>
+    <string name="viewer_photo_gallery">Choose a photo</string>
+    <string name="viewer_photo_remove">Remove photo</string>
+    <string name="viewer_photo_show">Show photo</string>
+    <string name="viewer_photo_missing">Could not read the photo</string>
 </resources>

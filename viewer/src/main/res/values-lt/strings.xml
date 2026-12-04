@@ -175,4 +175,10 @@
     <string name="viewer_move_here">Perkelti čia</string>
     <string name="viewer_comment_moved">Komentaras perkeltas — išsaugokite failą, kad neprarastumėte pakeitimo.</string>
     <string name="viewer_comment_deleted">Komentaras ištrintas — išsaugokite failą, kad neprarastumėte pakeitimo.</string>
+    <string name="viewer_annot_photo">Nuotrauka</string>
+    <string name="viewer_photo_camera">Fotografuoti</string>
+    <string name="viewer_photo_gallery">Pasirinkti nuotrauką</string>
+    <string name="viewer_photo_remove">Pašalinti nuotrauką</string>
+    <string name="viewer_photo_show">Rodyti nuotrauką</string>
+    <string name="viewer_photo_missing">Nepavyko nuskaityti nuotraukos</string>
 </resources>

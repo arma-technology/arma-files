@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.AddComment
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.OpenWith
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -209,7 +210,14 @@ private fun LayersPanel(state: SheetViewerState, document: SheetDocument, layers
 
 /** Dymek z treścią wybranego komentarza. */
 @Composable
-internal fun CommentBubble(comment: SheetComment, canEdit: Boolean, onMove: () -> Unit, onDelete: () -> Unit, onDismiss: () -> Unit) {
+internal fun CommentBubble(
+    comment: SheetComment,
+    canEdit: Boolean,
+    onMove: () -> Unit,
+    onDelete: () -> Unit,
+    onDismiss: () -> Unit,
+    onShowPhoto: () -> Unit = {}
+) {
     Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.BottomCenter) {
         Surface(
             shape = RoundedCornerShape(16.dp),
@@ -223,6 +231,9 @@ internal fun CommentBubble(comment: SheetComment, canEdit: Boolean, onMove: () -
                         Text(comment.type, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         val meta = listOfNotNull(comment.author, comment.modified).joinToString(" · ")
                         if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (comment.photo) {
+                        IconButton(onClick = onShowPhoto) { Icon(Icons.Default.Image, stringResource(R.string.viewer_photo_show)) }
                     }
                     if (canEdit) {
                         IconButton(onClick = onMove) { Icon(Icons.Default.OpenWith, stringResource(R.string.viewer_move_comment)) }

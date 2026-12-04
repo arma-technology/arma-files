@@ -175,4 +175,10 @@
     <string name="viewer_move_here">Přesunout sem</string>
     <string name="viewer_comment_moved">Komentář přesunut — uložte soubor, aby změna zůstala zachována.</string>
     <string name="viewer_comment_deleted">Komentář smazán — uložte soubor, aby změna zůstala zachována.</string>
+    <string name="viewer_annot_photo">Fotografie</string>
+    <string name="viewer_photo_camera">Vyfotit</string>
+    <string name="viewer_photo_gallery">Vybrat fotografii</string>
+    <string name="viewer_photo_remove">Odebrat fotografii</string>
+    <string name="viewer_photo_show">Zobrazit fotografii</string>
+    <string name="viewer_photo_missing">Fotografii se nepodařilo načíst</string>
 </resources>

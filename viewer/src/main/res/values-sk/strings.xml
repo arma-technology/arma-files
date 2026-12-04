@@ -175,4 +175,10 @@
     <string name="viewer_move_here">Presunúť sem</string>
     <string name="viewer_comment_moved">Komentár presunutý — uložte súbor, aby sa zmena zachovala.</string>
     <string name="viewer_comment_deleted">Komentár odstránený — uložte súbor, aby sa zmena zachovala.</string>
+    <string name="viewer_annot_photo">Fotografia</string>
+    <string name="viewer_photo_camera">Odfotiť</string>
+    <string name="viewer_photo_gallery">Vybrať fotografiu</string>
+    <string name="viewer_photo_remove">Odstrániť fotografiu</string>
+    <string name="viewer_photo_show">Zobraziť fotografiu</string>
+    <string name="viewer_photo_missing">Fotografiu sa nepodarilo načítať</string>
 </resources>

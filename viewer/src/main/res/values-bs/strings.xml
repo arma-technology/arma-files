@@ -174,4 +174,10 @@
     <string name="viewer_move_here">Premjesti ovdje</string>
     <string name="viewer_comment_moved">Komentar je premješten — sačuvajte datoteku kako biste zadržali promjenu.</string>
     <string name="viewer_comment_deleted">Komentar je izbrisan — sačuvajte datoteku kako biste zadržali promjenu.</string>
+    <string name="viewer_annot_photo">Fotografija</string>
+    <string name="viewer_photo_camera">Snimi fotografiju</string>
+    <string name="viewer_photo_gallery">Odaberi fotografiju</string>
+    <string name="viewer_photo_remove">Ukloni fotografiju</string>
+    <string name="viewer_photo_show">Prikaži fotografiju</string>
+    <string name="viewer_photo_missing">Fotografija se ne može pročitati</string>
 </resources>

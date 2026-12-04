@@ -175,4 +175,10 @@
     <string name="viewer_move_here">Переместить сюда</string>
     <string name="viewer_comment_moved">Комментарий перемещён — сохраните файл, чтобы не потерять изменение.</string>
     <string name="viewer_comment_deleted">Комментарий удалён — сохраните файл, чтобы не потерять изменение.</string>
+    <string name="viewer_annot_photo">Фото</string>
+    <string name="viewer_photo_camera">Сделать фото</string>
+    <string name="viewer_photo_gallery">Выбрать фото</string>
+    <string name="viewer_photo_remove">Удалить фото</string>
+    <string name="viewer_photo_show">Показать фото</string>
+    <string name="viewer_photo_missing">Не удалось прочитать фото</string>
 </resources>

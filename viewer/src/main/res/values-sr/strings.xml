@@ -174,4 +174,10 @@
     <string name="viewer_move_here">Премести овде</string>
     <string name="viewer_comment_moved">Коментар је премештен — сачувајте датотеку да бисте задржали промену.</string>
     <string name="viewer_comment_deleted">Коментар је избрисан — сачувајте датотеку да бисте задржали промену.</string>
+    <string name="viewer_annot_photo">Фотографија</string>
+    <string name="viewer_photo_camera">Сними фотографију</string>
+    <string name="viewer_photo_gallery">Изабери фотографију</string>
+    <string name="viewer_photo_remove">Уклони фотографију</string>
+    <string name="viewer_photo_show">Прикажи фотографију</string>
+    <string name="viewer_photo_missing">Фотографија не може да се прочита</string>
 </resources>

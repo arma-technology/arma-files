@@ -173,4 +173,10 @@
     <string name="viewer_move_here">Zhvendose këtu</string>
     <string name="viewer_comment_moved">Komenti u zhvendos — ruaje skedarin që ta mbash ndryshimin.</string>
     <string name="viewer_comment_deleted">Komenti u fshi — ruaje skedarin që ta mbash ndryshimin.</string>
+    <string name="viewer_annot_photo">Foto</string>
+    <string name="viewer_photo_camera">Bëj një foto</string>
+    <string name="viewer_photo_gallery">Zgjidh një foto</string>
+    <string name="viewer_photo_remove">Hiq foton</string>
+    <string name="viewer_photo_show">Shfaq foton</string>
+    <string name="viewer_photo_missing">Fotoja nuk u lexua</string>
 </resources>

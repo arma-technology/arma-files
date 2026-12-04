@@ -173,4 +173,10 @@
     <string name="viewer_move_here">Hierher verschieben</string>
     <string name="viewer_comment_moved">Kommentar verschoben – speichere die Datei, um die Änderung zu behalten.</string>
     <string name="viewer_comment_deleted">Kommentar gelöscht – speichere die Datei, um die Änderung zu behalten.</string>
+    <string name="viewer_annot_photo">Foto</string>
+    <string name="viewer_photo_camera">Foto aufnehmen</string>
+    <string name="viewer_photo_gallery">Foto auswählen</string>
+    <string name="viewer_photo_remove">Foto entfernen</string>
+    <string name="viewer_photo_show">Foto anzeigen</string>
+    <string name="viewer_photo_missing">Foto konnte nicht gelesen werden</string>
 </resources>

@@ -24,6 +24,12 @@ import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationLink
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationMarkup
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationText
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDBorderStyleDictionary
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationRubberStamp
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAppearanceDictionary
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAppearanceStream
+import com.tom_roush.pdfbox.pdmodel.PDResources
+import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
+import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
 import com.tom_roush.pdfbox.util.Matrix
@@ -124,7 +130,8 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
                     text = annotation.contents?.takeIf { it.isNotBlank() }
                         ?: (annotation as? PDAnnotationMarkup)?.subject?.takeIf { it.isNotBlank() },
                     modified = formatPdfDate(annotation.modifiedDate),
-                    pending = id in pendingIds
+                    pending = id in pendingIds,
+                    photo = isPhoto(annotation)
                 )
             }
         }
@@ -155,6 +162,68 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
         }
         attach(d, page, note)
     }
+
+    /**
+     * Zdjęcie przypięte do rysunku: pieczątka (Stamp) z obrazem w wyglądzie,
+     * środkiem w punkcie ([x], [y]). Widać ją w każdym czytniku PDF; obraz
+     * jest obrócony tak, żeby na obróconej stronie stał prosto.
+     */
+    suspend fun addPhoto(page: Int, x: Float, y: Float, jpeg: ByteArray, text: String, author: String) = locked {
+        val d = ensureLoaded()
+        val target = d.getPage(page)
+        val (px, py) = frames[page].fromView(x, y)
+        val image = JPEGFactory.createFromByteArray(d, jpeg)
+        val rotation = ((target.rotation % 360) + 360) % 360
+        val box = target.mediaBox
+        val sideways = rotation == 90 || rotation == 270
+        val visualWidth = if (sideways) box.height else box.width
+        val vw = (visualWidth * PHOTO_FRACTION).coerceIn(PHOTO_MIN, PHOTO_MAX)
+        val vh = vw * image.height / image.width.coerceAtLeast(1)
+        val bw = if (sideways) vh else vw
+        val bh = if (sideways) vw else vh
+        val appearance = PDAppearanceStream(d).apply {
+            bBox = PDRectangle(0f, 0f, bw, bh)
+            resources = PDResources()
+        }
+        PDPageContentStream(d, appearance).use { content ->
+            val matrix = when (rotation) {
+                90 -> Matrix(0f, vw, -vh, 0f, vh, 0f)
+                180 -> Matrix(-vw, 0f, 0f, -vh, vw, vh)
+                270 -> Matrix(0f, -vw, vh, 0f, 0f, vw)
+                else -> Matrix(vw, 0f, 0f, vh, 0f, 0f)
+            }
+            content.drawImage(image, matrix)
+            // Cienka ramka odcina zdjęcie od rysunku.
+            content.setStrokingColor(1f, .82f, 0f)
+            content.setLineWidth(1.5f)
+            content.addRect(0f, 0f, bw, bh)
+            content.stroke()
+        }
+        val stamp = PDAnnotationRubberStamp().apply {
+            rectangle = PDRectangle(px - bw / 2, py - bh / 2, bw, bh)
+            contents = text
+            titlePopup = author
+            subject = ViewerText.get(R.string.viewer_annot_photo)
+            this.appearance = PDAppearanceDictionary().apply { setNormalAppearance(appearance) }
+            creationDate = Calendar.getInstance()
+            setModifiedDate(Calendar.getInstance())
+            isPrinted = true
+            cosObject.setBoolean(PHOTO_KEY, true)
+        }
+        attach(d, page, stamp)
+    }
+
+    /** Pełny obraz zdjęcia przypiętego do rysunku albo null, gdy komentarz nim nie jest. */
+    suspend fun commentImage(id: String): android.graphics.Bitmap? = locked {
+        ensureLoaded()
+        val (_, annotation) = annotationsById[id] ?: return@locked null
+        val resources = annotation.normalAppearanceStream?.resources ?: return@locked null
+        resources.xObjectNames.firstNotNullOfOrNull { name ->
+            (runCatching { resources.getXObject(name) }.getOrNull() as? PDImageXObject)?.let { runCatching { it.image }.getOrNull() }
+        }
+    }
+
+    private fun isPhoto(annotation: PDAnnotation): Boolean = annotation.cosObject.getBoolean(PHOTO_KEY, false)
 
     suspend fun addMeasurement(measurement: Measurement, caption: String, author: String) = locked {
         val d = ensureLoaded()
@@ -621,6 +690,12 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
 
     companion object {
         private const val NOTE_SIZE = 20f
+        /** Zdjęcie na rysunku: ułamek szerokości strony, w granicach (punkty PDF). */
+        private const val PHOTO_FRACTION = .08f
+        private const val PHOTO_MIN = 40f
+        private const val PHOTO_MAX = 220f
+        /** Własny klucz adnotacji: pieczątka jest zdjęciem z ARMA Files. */
+        private val PHOTO_KEY: COSName = COSName.getPDFName("ArmaPhoto")
         private const val CURVE_STEPS = 8
 
         @Volatile

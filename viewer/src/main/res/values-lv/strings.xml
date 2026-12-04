@@ -174,4 +174,10 @@
     <string name="viewer_move_here">Pārvietot šeit</string>
     <string name="viewer_comment_moved">Komentārs pārvietots — saglabājiet failu, lai nezaudētu izmaiņas.</string>
     <string name="viewer_comment_deleted">Komentārs dzēsts — saglabājiet failu, lai nezaudētu izmaiņas.</string>
+    <string name="viewer_annot_photo">Fotoattēls</string>
+    <string name="viewer_photo_camera">Fotografēt</string>
+    <string name="viewer_photo_gallery">Izvēlēties fotoattēlu</string>
+    <string name="viewer_photo_remove">Noņemt fotoattēlu</string>
+    <string name="viewer_photo_show">Rādīt fotoattēlu</string>
+    <string name="viewer_photo_missing">Neizdevās nolasīt fotoattēlu</string>
 </resources>

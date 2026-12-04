@@ -174,4 +174,10 @@
     <string name="viewer_move_here">Mută aici</string>
     <string name="viewer_comment_moved">Comentariu mutat — salvează fișierul pentru a păstra modificarea.</string>
     <string name="viewer_comment_deleted">Comentariu șters — salvează fișierul pentru a păstra modificarea.</string>
+    <string name="viewer_annot_photo">Fotografie</string>
+    <string name="viewer_photo_camera">Fă o fotografie</string>
+    <string name="viewer_photo_gallery">Alege o fotografie</string>
+    <string name="viewer_photo_remove">Elimină fotografia</string>
+    <string name="viewer_photo_show">Arată fotografia</string>
+    <string name="viewer_photo_missing">Fotografia nu a putut fi citită</string>
 </resources>

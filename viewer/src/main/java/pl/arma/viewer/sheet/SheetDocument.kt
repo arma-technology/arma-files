@@ -70,6 +70,14 @@ interface SheetDocument : Closeable {
         throw UnsupportedOperationException()
     }
 
+    /** Zdjęcie (JPEG) przypięte środkiem w punkcie ([x], [y]) strony [page]. */
+    suspend fun addPhoto(page: Int, x: Float, y: Float, jpeg: ByteArray, text: String, author: String) {
+        throw UnsupportedOperationException()
+    }
+
+    /** Obraz zdjęcia przypiętego jako komentarz [id]. */
+    suspend fun commentImage(id: String): android.graphics.Bitmap? = null
+
     /** Przenosi komentarz: jego środek staje w punkcie ([x], [y]) strony [page]. */
     suspend fun moveComment(id: String, page: Int, x: Float, y: Float) {
         throw UnsupportedOperationException()
@@ -124,5 +132,7 @@ data class SheetComment(
     val text: String?,
     val modified: String?,
     /** Dodany w tej sesji i jeszcze niezapisany. */
-    val pending: Boolean = false
+    val pending: Boolean = false,
+    /** Zdjęcie przypięte do rysunku. */
+    val photo: Boolean = false
 )
