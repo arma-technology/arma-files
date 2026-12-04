@@ -621,4 +621,17 @@ indem du oben einen Tab auswählst.</string>
     <string name="compare_different">Andere Größe</string>
     <string name="compare_type_mismatch">Datei und Ordner</string>
     <string name="compare_same_short">Identisch</string>
+    <string name="rename_many_title">%1$d Elemente umbenennen</string>
+    <string name="rename_find">Suchen</string>
+    <string name="rename_replace">Ersetzen durch</string>
+    <string name="rename_regex">Regulärer Ausdruck</string>
+    <string name="rename_template">Namensmuster</string>
+    <string name="rename_start">Ab</string>
+    <string name="rename_template_hint">{name} – Name nach dem Ersetzen, {n} – Nummer, {n:3} – Nummer mit Nullen. Die Endung bleibt.</string>
+    <string name="rename_bad_regex">Ungültiger regulärer Ausdruck</string>
+    <string name="rename_apply">Umbenennen (%1$d)</string>
+    <string name="rename_problem_empty">leerer Name</string>
+    <string name="rename_problem_invalid">nicht erlaubt</string>
+    <string name="rename_problem_duplicate">doppelt</string>
+    <string name="rename_problem_exists">existiert bereits</string>
 </resources>

@@ -629,4 +629,17 @@ odabirom kartice na traci iznad.</string>
     <string name="compare_different">Druga veličina</string>
     <string name="compare_type_mismatch">Datoteka i mapa</string>
     <string name="compare_same_short">Isti</string>
+    <string name="rename_many_title">Preimenuj stavke: %1$d</string>
+    <string name="rename_find">Pronađi</string>
+    <string name="rename_replace">Zamijeni s</string>
+    <string name="rename_regex">Regularni izraz</string>
+    <string name="rename_template">Uzorak naziva</string>
+    <string name="rename_start">Od</string>
+    <string name="rename_template_hint">{name} – naziv nakon zamjene, {n} – broj, {n:3} – broj s nulama. Nastavak ostaje.</string>
+    <string name="rename_bad_regex">Neispravan regularni izraz</string>
+    <string name="rename_apply">Preimenuj (%1$d)</string>
+    <string name="rename_problem_empty">prazan naziv</string>
+    <string name="rename_problem_invalid">nije dopušten</string>
+    <string name="rename_problem_duplicate">ponavlja se</string>
+    <string name="rename_problem_exists">već postoji</string>
 </resources>

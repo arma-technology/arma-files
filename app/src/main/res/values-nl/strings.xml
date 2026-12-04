@@ -621,4 +621,17 @@ door bovenaan een tabblad te kiezen.</string>
     <string name="compare_different">Andere grootte</string>
     <string name="compare_type_mismatch">Bestand en map</string>
     <string name="compare_same_short">Gelijk</string>
+    <string name="rename_many_title">Items hernoemen: %1$d</string>
+    <string name="rename_find">Zoeken</string>
+    <string name="rename_replace">Vervangen door</string>
+    <string name="rename_regex">Reguliere expressie</string>
+    <string name="rename_template">Naampatroon</string>
+    <string name="rename_start">Vanaf</string>
+    <string name="rename_template_hint">{name} – naam na vervangen, {n} – nummer, {n:3} – nummer met nullen. De extensie blijft.</string>
+    <string name="rename_bad_regex">Ongeldige reguliere expressie</string>
+    <string name="rename_apply">Hernoemen (%1$d)</string>
+    <string name="rename_problem_empty">lege naam</string>
+    <string name="rename_problem_invalid">niet toegestaan</string>
+    <string name="rename_problem_duplicate">dubbel</string>
+    <string name="rename_problem_exists">bestaat al</string>
 </resources>

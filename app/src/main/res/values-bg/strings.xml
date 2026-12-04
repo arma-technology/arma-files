@@ -621,4 +621,17 @@
     <string name="compare_different">Различен размер</string>
     <string name="compare_type_mismatch">Файл и папка</string>
     <string name="compare_same_short">Еднакъв</string>
+    <string name="rename_many_title">Преименуване на елементи: %1$d</string>
+    <string name="rename_find">Търсене</string>
+    <string name="rename_replace">Замяна с</string>
+    <string name="rename_regex">Регулярен израз</string>
+    <string name="rename_template">Шаблон за име</string>
+    <string name="rename_start">От</string>
+    <string name="rename_template_hint">{name} – име след замяната, {n} – номер, {n:3} – номер с нули. Разширението остава.</string>
+    <string name="rename_bad_regex">Грешен регулярен израз</string>
+    <string name="rename_apply">Преименуване (%1$d)</string>
+    <string name="rename_problem_empty">празно име</string>
+    <string name="rename_problem_invalid">непозволено</string>
+    <string name="rename_problem_duplicate">повтаря се</string>
+    <string name="rename_problem_exists">вече съществува</string>
 </resources>

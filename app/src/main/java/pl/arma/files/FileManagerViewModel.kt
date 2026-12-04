@@ -1153,6 +1153,38 @@ class FileManagerViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Nazwy w bieżącym folderze poza zaznaczonymi — z nimi nowe nazwy nie mogą się zderzyć. */
+    fun siblingNames(except: List<FileItem>): Set<String> {
+        val skip = except.map { it.uri }.toSet()
+        return active().files.filter { it.uri !in skip }.mapTo(HashSet()) { it.name }
+    }
+
+    /**
+     * Zmienia nazwy wielu plików naraz. Gdy nowe nazwy zamieniają się ze
+     * starymi (a↔b), najpierw wszystkie dostają nazwy tymczasowe.
+     */
+    fun batchRename(items: List<FileItem>, entries: List<BatchRename.Entry>) {
+        launchOperation(success = text(R.string.notice_renamed)) {
+            val changes = items.zip(entries).filter { (_, e) -> e.changed && e.problem == null }
+            val sources = if (BatchRename.needsTemporaryNames(entries)) {
+                changes.mapIndexed { index, (item, _) ->
+                    val temporary = ".arma-rename-$index-${item.name}"
+                    val uri = repo.rename(item, temporary) ?: error(text(R.string.err_operation_failed))
+                    item.copy(uri = uri, name = temporary)
+                }
+            } else changes.map { it.first }
+            changes.forEachIndexed { index, (item, entry) ->
+                val newUri = repo.rename(sources[index], entry.new)
+                if (newUri != null) {
+                    prefs.replaceUri(item.uri, newUri)
+                    prefs.saveMeta(item.copy(uri = newUri, name = entry.new))
+                }
+            }
+            refresh()
+            loadSavedCollections()
+        }
+    }
+
     private fun validatedName(name: String): String {
         val trimmed = name.trim()
         if (trimmed.isBlank()) error(text(R.string.err_name_empty))

@@ -622,4 +622,17 @@ by picking a tab in the bar above.</string>
     <string name="compare_different">Different size</string>
     <string name="compare_type_mismatch">File vs folder</string>
     <string name="compare_same_short">Identical</string>
+    <string name="rename_many_title">Rename %1$d items</string>
+    <string name="rename_find">Find</string>
+    <string name="rename_replace">Replace with</string>
+    <string name="rename_regex">Regular expression</string>
+    <string name="rename_template">Name pattern</string>
+    <string name="rename_start">From</string>
+    <string name="rename_template_hint">{name} – name after replacing, {n} – number, {n:3} – number with leading zeros. The extension stays.</string>
+    <string name="rename_bad_regex">Invalid regular expression</string>
+    <string name="rename_apply">Rename (%1$d)</string>
+    <string name="rename_problem_empty">empty name</string>
+    <string name="rename_problem_invalid">not allowed</string>
+    <string name="rename_problem_duplicate">duplicate</string>
+    <string name="rename_problem_exists">already exists</string>
 </resources>

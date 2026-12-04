@@ -280,6 +280,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
     var details by remember { mutableStateOf<FileItem?>(null) }
     var createDialog by remember { mutableStateOf<String?>(null) }
     var renameItem by remember { mutableStateOf<FileItem?>(null) }
+    var batchRename by remember { mutableStateOf<List<FileItem>?>(null) }
     var deleteItems by remember { mutableStateOf<List<FileItem>>(emptyList()) }
     var archiveItems by remember { mutableStateOf<List<FileItem>>(emptyList()) }
     var dragX by remember { mutableFloatStateOf(0f) }
@@ -986,7 +987,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
             ) {
                 MultiSelectionTopBar(
                     count = shownCount[0],
-                    canRename = selectedItems.size == 1,
+                    canRename = selectedItems.isNotEmpty(),
                     canExtract = inArchive || (selectedItems.size == 1 && !selectedItems.first().isDirectory &&
                         ArchiveFormats.canOpenAsArchive(selectedItems.first().name)),
                     canBrowse = selectedItems.size == 1 && !selectedItems.first().isDirectory &&
@@ -1026,7 +1027,10 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
                         else selectedItems.firstOrNull()?.let { vm.extractArchive(it) }
                         selectedUris = emptySet()
                     },
-                    onRename = { renameItem = selectedItems.firstOrNull(); selectedUris = emptySet() },
+                    onRename = {
+                        if (selectedItems.size == 1) renameItem = selectedItems.firstOrNull() else batchRename = selectedItems
+                        selectedUris = emptySet()
+                    },
                     onDetails = { details = selectedItems.firstOrNull(); selectedUris = emptySet() },
                     onShare = { appScope.launch { shareItems(context, selectedItems, vm) }; selectedUris = emptySet() },
                     onDelete = { deleteItems = selectedItems; selectedUris = emptySet() },
@@ -1197,6 +1201,13 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
         }
         "file" -> NameDialog(stringResource(R.string.new_file), stringResource(R.string.file_name_hint), onDismiss = { createDialog = null }) {
             vm.createFile(it); createDialog = null
+        }
+    }
+
+    batchRename?.let { items ->
+        BatchRenameDialog(items, vm.siblingNames(items), onDismiss = { batchRename = null }) { entries ->
+            vm.batchRename(items, entries)
+            batchRename = null
         }
     }
 

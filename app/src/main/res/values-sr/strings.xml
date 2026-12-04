@@ -629,4 +629,17 @@
     <string name="compare_different">Друга величина</string>
     <string name="compare_type_mismatch">Датотека и фасцикла</string>
     <string name="compare_same_short">Исти</string>
+    <string name="rename_many_title">Преименуј ставке: %1$d</string>
+    <string name="rename_find">Пронађи</string>
+    <string name="rename_replace">Замени са</string>
+    <string name="rename_regex">Регуларни израз</string>
+    <string name="rename_template">Узорак назива</string>
+    <string name="rename_start">Од</string>
+    <string name="rename_template_hint">{name} – назив после замене, {n} – број, {n:3} – број са нулама. Екстензија остаје.</string>
+    <string name="rename_bad_regex">Неисправан регуларни израз</string>
+    <string name="rename_apply">Преименуј (%1$d)</string>
+    <string name="rename_problem_empty">празан назив</string>
+    <string name="rename_problem_invalid">није дозвољен</string>
+    <string name="rename_problem_duplicate">понавља се</string>
+    <string name="rename_problem_exists">већ постоји</string>
 </resources>

@@ -637,4 +637,17 @@ wybierając kartę z paska powyżej.</string>
     <string name="compare_different">Inny rozmiar</string>
     <string name="compare_type_mismatch">Plik i folder</string>
     <string name="compare_same_short">Taki sam</string>
+    <string name="rename_many_title">Zmień nazwy: %1$d</string>
+    <string name="rename_find">Znajdź</string>
+    <string name="rename_replace">Zamień na</string>
+    <string name="rename_regex">Wyrażenie regularne</string>
+    <string name="rename_template">Wzór nazwy</string>
+    <string name="rename_start">Od</string>
+    <string name="rename_template_hint">{name} – nazwa po zamianie, {n} – numer, {n:3} – numer z zerami. Rozszerzenie zostaje.</string>
+    <string name="rename_bad_regex">Błędne wyrażenie regularne</string>
+    <string name="rename_apply">Zmień (%1$d)</string>
+    <string name="rename_problem_empty">pusta nazwa</string>
+    <string name="rename_problem_invalid">niedozwolona</string>
+    <string name="rename_problem_duplicate">powtórzona</string>
+    <string name="rename_problem_exists">już istnieje</string>
 </resources>

@@ -637,4 +637,17 @@
     <string name="compare_different">Другой размер</string>
     <string name="compare_type_mismatch">Файл и папка</string>
     <string name="compare_same_short">Одинаковый</string>
+    <string name="rename_many_title">Переименовать элементы: %1$d</string>
+    <string name="rename_find">Найти</string>
+    <string name="rename_replace">Заменить на</string>
+    <string name="rename_regex">Регулярное выражение</string>
+    <string name="rename_template">Шаблон имени</string>
+    <string name="rename_start">С</string>
+    <string name="rename_template_hint">{name} – имя после замены, {n} – номер, {n:3} – номер с нулями. Расширение сохраняется.</string>
+    <string name="rename_bad_regex">Ошибка в регулярном выражении</string>
+    <string name="rename_apply">Переименовать (%1$d)</string>
+    <string name="rename_problem_empty">пустое имя</string>
+    <string name="rename_problem_invalid">недопустимо</string>
+    <string name="rename_problem_duplicate">повторяется</string>
+    <string name="rename_problem_exists">уже существует</string>
 </resources>

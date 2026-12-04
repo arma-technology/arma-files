@@ -637,4 +637,17 @@
     <string name="compare_different">Інший розмір</string>
     <string name="compare_type_mismatch">Файл і тека</string>
     <string name="compare_same_short">Однаковий</string>
+    <string name="rename_many_title">Перейменувати елементи: %1$d</string>
+    <string name="rename_find">Знайти</string>
+    <string name="rename_replace">Замінити на</string>
+    <string name="rename_regex">Регулярний вираз</string>
+    <string name="rename_template">Шаблон назви</string>
+    <string name="rename_start">Від</string>
+    <string name="rename_template_hint">{name} – назва після заміни, {n} – номер, {n:3} – номер із нулями. Розширення залишається.</string>
+    <string name="rename_bad_regex">Помилка в регулярному виразі</string>
+    <string name="rename_apply">Перейменувати (%1$d)</string>
+    <string name="rename_problem_empty">порожня назва</string>
+    <string name="rename_problem_invalid">недопустима</string>
+    <string name="rename_problem_duplicate">повторюється</string>
+    <string name="rename_problem_exists">вже існує</string>
 </resources>

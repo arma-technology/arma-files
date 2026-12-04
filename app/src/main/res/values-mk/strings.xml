@@ -621,4 +621,17 @@
     <string name="compare_different">Друга големина</string>
     <string name="compare_type_mismatch">Датотека и папка</string>
     <string name="compare_same_short">Ист</string>
+    <string name="rename_many_title">Преименувај ставки: %1$d</string>
+    <string name="rename_find">Најди</string>
+    <string name="rename_replace">Замени со</string>
+    <string name="rename_regex">Регуларен израз</string>
+    <string name="rename_template">Шаблон за име</string>
+    <string name="rename_start">Од</string>
+    <string name="rename_template_hint">{name} – име по замената, {n} – број, {n:3} – број со нули. Наставката останува.</string>
+    <string name="rename_bad_regex">Погрешен регуларен израз</string>
+    <string name="rename_apply">Преименувај (%1$d)</string>
+    <string name="rename_problem_empty">празно име</string>
+    <string name="rename_problem_invalid">не е дозволено</string>
+    <string name="rename_problem_duplicate">се повторува</string>
+    <string name="rename_problem_exists">веќе постои</string>
 </resources>

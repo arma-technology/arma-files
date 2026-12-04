@@ -629,4 +629,17 @@ izvēloties cilni joslā augšā.</string>
     <string name="compare_different">Cits izmērs</string>
     <string name="compare_type_mismatch">Fails un mape</string>
     <string name="compare_same_short">Vienāds</string>
+    <string name="rename_many_title">Pārdēvēt vienumus: %1$d</string>
+    <string name="rename_find">Atrast</string>
+    <string name="rename_replace">Aizstāt ar</string>
+    <string name="rename_regex">Regulārā izteiksme</string>
+    <string name="rename_template">Nosaukuma veidne</string>
+    <string name="rename_start">No</string>
+    <string name="rename_template_hint">{name} – nosaukums pēc aizstāšanas, {n} – numurs, {n:3} – numurs ar nullēm. Paplašinājums paliek.</string>
+    <string name="rename_bad_regex">Kļūdaina regulārā izteiksme</string>
+    <string name="rename_apply">Pārdēvēt (%1$d)</string>
+    <string name="rename_problem_empty">tukšs nosaukums</string>
+    <string name="rename_problem_invalid">nav atļauts</string>
+    <string name="rename_problem_duplicate">atkārtojas</string>
+    <string name="rename_problem_exists">jau eksistē</string>
 </resources>

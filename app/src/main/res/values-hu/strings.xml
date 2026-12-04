@@ -621,4 +621,17 @@ a fenti sávon egy lap kiválasztásával.</string>
     <string name="compare_different">Más méret</string>
     <string name="compare_type_mismatch">Fájl és mappa</string>
     <string name="compare_same_short">Egyforma</string>
+    <string name="rename_many_title">Elemek átnevezése: %1$d</string>
+    <string name="rename_find">Keresés</string>
+    <string name="rename_replace">Csere erre</string>
+    <string name="rename_regex">Reguláris kifejezés</string>
+    <string name="rename_template">Névminta</string>
+    <string name="rename_start">Ettől</string>
+    <string name="rename_template_hint">{name} – név a csere után, {n} – szám, {n:3} – szám nullákkal. A kiterjesztés marad.</string>
+    <string name="rename_bad_regex">Hibás reguláris kifejezés</string>
+    <string name="rename_apply">Átnevezés (%1$d)</string>
+    <string name="rename_problem_empty">üres név</string>
+    <string name="rename_problem_invalid">nem engedélyezett</string>
+    <string name="rename_problem_duplicate">ismétlődik</string>
+    <string name="rename_problem_exists">már létezik</string>
 </resources>

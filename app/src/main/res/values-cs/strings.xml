@@ -637,4 +637,17 @@ výběrem karty v liště nahoře.</string>
     <string name="compare_different">Jiná velikost</string>
     <string name="compare_type_mismatch">Soubor a složka</string>
     <string name="compare_same_short">Stejný</string>
+    <string name="rename_many_title">Přejmenovat položky: %1$d</string>
+    <string name="rename_find">Najít</string>
+    <string name="rename_replace">Nahradit</string>
+    <string name="rename_regex">Regulární výraz</string>
+    <string name="rename_template">Vzor názvu</string>
+    <string name="rename_start">Od</string>
+    <string name="rename_template_hint">{name} – název po nahrazení, {n} – číslo, {n:3} – číslo s nulami. Přípona zůstává.</string>
+    <string name="rename_bad_regex">Chybný regulární výraz</string>
+    <string name="rename_apply">Přejmenovat (%1$d)</string>
+    <string name="rename_problem_empty">prázdný název</string>
+    <string name="rename_problem_invalid">nepovolený</string>
+    <string name="rename_problem_duplicate">opakuje se</string>
+    <string name="rename_problem_exists">už existuje</string>
 </resources>
