@@ -571,13 +571,13 @@ a fenti sávon egy lap kiválasztásával.</string>
     <string name="donate_button">Hívj meg minket egy kávéra</string>
     <string name="donate_note">Az ARMA Files ingyenes és reklámmentes. Ha hasznos számodra, támogathatod a fejlesztését.</string>
     <string name="common_close">Bezárás</string>
-    <string name="offline_held">Törlés felfüggesztve: %1$d fájl — döntés előtt ellenőrizd</string>
-    <string name="offline_held_text">A szinkronizálás %1$d fájlt törölne a telefonon, mert eltűntek a szerverről. Ellenőrizd az alkalmazásban, mielőtt engedélyezed.</string>
+    <string name="offline_held">Törlés felfüggesztve — döntés előtt ellenőrizd: %1$d</string>
+    <string name="offline_held_text">A szinkronizálás törölné a telefonon a szerverről eltűnt fájlokat. Ellenőrizd az alkalmazásban, mielőtt engedélyezed. Fájlok: %1$d</string>
     <string name="offline_held_title">Törlés felfüggesztve: %1$s</string>
     <string name="offline_held_show">Megjelenítés</string>
     <string name="offline_held_delete">Törlés mégis</string>
     <string name="offline_held_confirm_title">Törlöd a másolatokat a telefonról?</string>
-    <string name="offline_held_confirm_text">%1$d fájl eltűnt a szerverről ebből: „%2$s”. A telefonon lévő másolatok az offline kukába kerülnek (30 napig).</string>
+    <string name="offline_held_confirm_text">A szerverről eltűnt fájlok itt: „%2$s”: %1$d. A telefonon lévő másolatok az offline kukába kerülnek (30 napig).</string>
     <string name="offline_sync_now">Szinkronizálás most</string>
     <string name="offline_preview">Mi fog változni?</string>
     <string name="offline_preview_title">Mi fog változni: %1$s</string>

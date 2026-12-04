@@ -571,13 +571,13 @@
     <string name="donate_button">Почести нè со кафе</string>
     <string name="donate_note">ARMA Files е бесплатна и без реклами. Ако ти е корисна, можеш да го поддржиш нејзиниот развој.</string>
     <string name="common_close">Затвори</string>
-    <string name="offline_held">Бришењето е паузирано: %1$d датотеки — проверете пред да одлучите</string>
-    <string name="offline_held_text">Синхронизацијата би избришала %1$d датотеки во телефонот бидејќи исчезнаа од серверот. Проверете во апликацијата пред да дозволите.</string>
+    <string name="offline_held">Бришењето е паузирано — проверете пред да одлучите: %1$d</string>
+    <string name="offline_held_text">Синхронизацијата би избришала во телефонот датотеки што исчезнаа од серверот. Проверете во апликацијата пред да дозволите. Датотеки: %1$d</string>
     <string name="offline_held_title">Паузирано бришење: %1$s</string>
     <string name="offline_held_show">Прикажи</string>
     <string name="offline_held_delete">Сепак избриши</string>
     <string name="offline_held_confirm_title">Да се избришат копиите од телефонот?</string>
-    <string name="offline_held_confirm_text">%1$d датотеки од „%2$s“ исчезнаа од серверот. Копиите во телефонот одат во корпата за офлајн копии (30 дена).</string>
+    <string name="offline_held_confirm_text">Датотеки што исчезнаа од серверот во „%2$s“: %1$d. Копиите во телефонот одат во корпата за офлајн копии (30 дена).</string>
     <string name="offline_sync_now">Синхронизирај сега</string>
     <string name="offline_preview">Што ќе се промени?</string>
     <string name="offline_preview_title">Што ќе се промени: %1$s</string>

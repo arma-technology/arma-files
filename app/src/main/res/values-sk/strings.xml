@@ -585,13 +585,13 @@ výberom karty v lište hore.</string>
     <string name="donate_button">Kúpte nám kávu</string>
     <string name="donate_note">ARMA Files je zadarmo a bez reklám. Ak vám pomáha, môžete podporiť jej vývoj.</string>
     <string name="common_close">Zavrieť</string>
-    <string name="offline_held">Mazanie pozastavené: %1$d súborov — skontrolujte pred rozhodnutím</string>
-    <string name="offline_held_text">Synchronizácia by v telefóne zmazala %1$d súborov, pretože zmizli zo servera. Skontrolujte to v aplikácii, kým ju povolíte.</string>
+    <string name="offline_held">Mazanie pozastavené — skontrolujte pred rozhodnutím: %1$d</string>
+    <string name="offline_held_text">Synchronizácia by v telefóne zmazala súbory, ktoré zmizli zo servera. Skontrolujte to v aplikácii, kým ju povolíte. Súborov: %1$d</string>
     <string name="offline_held_title">Mazanie pozastavené: %1$s</string>
     <string name="offline_held_show">Zobraziť</string>
     <string name="offline_held_delete">Napriek tomu zmazať</string>
     <string name="offline_held_confirm_title">Zmazať kópie z telefónu?</string>
-    <string name="offline_held_confirm_text">%1$d súborov z „%2$s“ zmizlo zo servera. Kópie v telefóne sa presunú do koša offline kópií (30 dní).</string>
+    <string name="offline_held_confirm_text">Súbory, ktoré zmizli zo servera v „%2$s“: %1$d. Kópie v telefóne sa presunú do koša offline kópií (30 dní).</string>
     <string name="offline_sync_now">Synchronizovať teraz</string>
     <string name="offline_preview">Čo sa zmení?</string>
     <string name="offline_preview_title">Čo sa zmení: %1$s</string>

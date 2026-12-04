@@ -585,13 +585,13 @@
     <string name="donate_button">Пригостіть нас кавою</string>
     <string name="donate_note">ARMA Files безкоштовна і без реклами. Якщо застосунок вам корисний, ви можете підтримати його розвиток.</string>
     <string name="common_close">Закрити</string>
-    <string name="offline_held">Видалення призупинено: %1$d файлів — перевірте, перш ніж вирішувати</string>
-    <string name="offline_held_text">Синхронізація видалила б на телефоні %1$d файлів, бо вони зникли з сервера. Перевірте в застосунку, перш ніж дозволити.</string>
+    <string name="offline_held">Видалення призупинено — перевірте, перш ніж вирішувати: %1$d</string>
+    <string name="offline_held_text">Синхронізація видалила б на телефоні файли, що зникли з сервера. Перевірте в застосунку, перш ніж дозволити. Файлів: %1$d</string>
     <string name="offline_held_title">Видалення призупинено: %1$s</string>
     <string name="offline_held_show">Показати</string>
     <string name="offline_held_delete">Усе одно видалити</string>
     <string name="offline_held_confirm_title">Видалити копії з телефона?</string>
-    <string name="offline_held_confirm_text">%1$d файлів із «%2$s» зникли з сервера. Копії на телефоні потраплять до кошика офлайн-копій (30 днів).</string>
+    <string name="offline_held_confirm_text">Файли, що зникли з сервера в «%2$s»: %1$d. Копії на телефоні потраплять до кошика офлайн-копій (30 днів).</string>
     <string name="offline_sync_now">Синхронізувати зараз</string>
     <string name="offline_preview">Що зміниться?</string>
     <string name="offline_preview_title">Що зміниться: %1$s</string>

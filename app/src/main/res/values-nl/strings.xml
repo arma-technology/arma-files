@@ -571,13 +571,13 @@ door bovenaan een tabblad te kiezen.</string>
     <string name="donate_button">Trakteer ons op koffie</string>
     <string name="donate_note">ARMA Files is gratis en zonder advertenties. Heb je er iets aan, dan kun je de ontwikkeling steunen.</string>
     <string name="common_close">Sluiten</string>
-    <string name="offline_held">Verwijderen gepauzeerd: %1$d bestanden — controleer voordat je beslist</string>
-    <string name="offline_held_text">Synchroniseren zou %1$d bestanden op de telefoon verwijderen omdat ze van de server zijn verdwenen. Controleer dit in de app voordat je het toestaat.</string>
+    <string name="offline_held">Verwijderen gepauzeerd — controleer voordat je beslist: %1$d</string>
+    <string name="offline_held_text">Synchroniseren zou bestanden op de telefoon verwijderen die van de server zijn verdwenen. Controleer dit in de app voordat je het toestaat. Bestanden: %1$d</string>
     <string name="offline_held_title">Verwijderen gepauzeerd: %1$s</string>
     <string name="offline_held_show">Tonen</string>
     <string name="offline_held_delete">Toch verwijderen</string>
     <string name="offline_held_confirm_title">Kopieën van de telefoon verwijderen?</string>
-    <string name="offline_held_confirm_text">%1$d bestanden uit ‘%2$s’ zijn van de server verdwenen. De kopieën op de telefoon gaan naar de offline prullenbak (30 dagen).</string>
+    <string name="offline_held_confirm_text">Van de server verdwenen bestanden in ‘%2$s’: %1$d. De kopieën op de telefoon gaan naar de offline prullenbak (30 dagen).</string>
     <string name="offline_sync_now">Nu synchroniseren</string>
     <string name="offline_preview">Wat verandert er?</string>
     <string name="offline_preview_title">Wat verandert er: %1$s</string>

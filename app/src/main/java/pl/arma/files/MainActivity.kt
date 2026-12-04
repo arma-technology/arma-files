@@ -1616,6 +1616,8 @@ private fun OfflineEntryRow(
                 Text(entry.name, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val status = when {
                     progress != null -> stringResource(R.string.offline_syncing, formatSize(progress.bytes))
+                    // Wstrzymane usunięcie to ostrzeżenie, nie błąd — bez „Błąd synchronizacji”.
+                    entry.heldDeletions > 0 && entry.error != null -> entry.error
                     entry.error != null -> stringResource(R.string.offline_failed, entry.error)
                     entry.lastSync > 0 -> stringResource(R.string.offline_synced, formatDate(entry.lastSync), formatSize(entry.bytes))
                     else -> stringResource(R.string.offline_never)

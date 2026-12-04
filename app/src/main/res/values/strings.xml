@@ -572,13 +572,13 @@ by picking a tab in the bar above.</string>
     <string name="donate_button">Buy us a coffee</string>
     <string name="donate_note">ARMA Files is free and ad-free. If it helps you, you can support its development.</string>
     <string name="common_close">Close</string>
-    <string name="offline_held">Deletion paused: %1$d files — check before deciding</string>
-    <string name="offline_held_text">Syncing would delete %1$d files on the phone because they disappeared from the server. Check in the app before allowing it.</string>
+    <string name="offline_held">Deletions paused — check before deciding: %1$d</string>
+    <string name="offline_held_text">Syncing would delete files on the phone that disappeared from the server. Check in the app before allowing it. Files: %1$d</string>
     <string name="offline_held_title">Deletion paused: %1$s</string>
     <string name="offline_held_show">Show</string>
     <string name="offline_held_delete">Delete anyway</string>
     <string name="offline_held_confirm_title">Delete copies from the phone?</string>
-    <string name="offline_held_confirm_text">%1$d files from “%2$s” are gone from the server. The copies on the phone go to the offline trash (kept 30 days).</string>
+    <string name="offline_held_confirm_text">Files gone from the server in “%2$s”: %1$d. The copies on the phone go to the offline trash (kept 30 days).</string>
     <string name="offline_sync_now">Sync now</string>
     <string name="offline_preview">What will change?</string>
     <string name="offline_preview_title">What will change: %1$s</string>

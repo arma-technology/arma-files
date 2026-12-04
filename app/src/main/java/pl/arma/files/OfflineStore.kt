@@ -702,7 +702,10 @@ class OfflineStore(
                     }
                     if (!changed) {
                         val files = file.walkTopDown().filter { it.isFile }.toList()
-                        run.defer(SyncAction(path, SyncKind.DELETE_LOCAL, files.sumOf { it.length() }, files.size.coerceAtLeast(1)))
+                        val bytes = files.sumOf { it.length() }
+                        run.defer(SyncAction(path, SyncKind.DELETE_LOCAL, bytes, files.size.coerceAtLeast(1)))
+                        // Rozmiar kopii liczy wszystko, a zwolnione miejsce odejmuje się po usunięciu.
+                        total += bytes
                     } else {
                         file.walkTopDown().filter { it.isFile }.forEach { f ->
                             val p = path + f.path.removePrefix(file.path).replace(File.separatorChar, '/')

@@ -571,13 +571,13 @@ valides ülal ribal vahelehe.</string>
     <string name="donate_button">Osta meile kohv</string>
     <string name="donate_note">ARMA Files on tasuta ja reklaamideta. Kui see on sulle kasulik, saad selle arendust toetada.</string>
     <string name="common_close">Sulge</string>
-    <string name="offline_held">Kustutamine peatatud: %1$d faili — kontrolli enne otsustamist</string>
-    <string name="offline_held_text">Sünkroonimine kustutaks telefonist %1$d faili, sest need kadusid serverist. Kontrolli rakenduses, enne kui lubad.</string>
+    <string name="offline_held">Kustutamine peatatud — kontrolli enne otsustamist: %1$d</string>
+    <string name="offline_held_text">Sünkroonimine kustutaks telefonist failid, mis kadusid serverist. Kontrolli rakenduses, enne kui lubad. Faile: %1$d</string>
     <string name="offline_held_title">Kustutamine peatatud: %1$s</string>
     <string name="offline_held_show">Näita</string>
     <string name="offline_held_delete">Kustuta ikkagi</string>
     <string name="offline_held_confirm_title">Kas kustutada koopiad telefonist?</string>
-    <string name="offline_held_confirm_text">%1$d faili kaustast „%2$s” kadus serverist. Telefonis olevad koopiad lähevad võrguühenduseta koopiate prügikasti (30 päeva).</string>
+    <string name="offline_held_confirm_text">Serverist kadunud failid kaustas „%2$s”: %1$d. Telefonis olevad koopiad lähevad võrguühenduseta koopiate prügikasti (30 päeva).</string>
     <string name="offline_sync_now">Sünkrooni kohe</string>
     <string name="offline_preview">Mis muutub?</string>
     <string name="offline_preview_title">Mis muutub: %1$s</string>

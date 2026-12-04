@@ -578,13 +578,13 @@ alegând o filă din bara de sus.</string>
     <string name="donate_button">Cumpără-ne o cafea</string>
     <string name="donate_note">ARMA Files este gratuită și fără reclame. Dacă îți este utilă, poți sprijini dezvoltarea ei.</string>
     <string name="common_close">Închide</string>
-    <string name="offline_held">Ștergere suspendată: %1$d fișiere — verifică înainte să decizi</string>
-    <string name="offline_held_text">Sincronizarea ar șterge %1$d fișiere de pe telefon, pentru că au dispărut de pe server. Verifică în aplicație înainte să permiți.</string>
+    <string name="offline_held">Ștergere suspendată — verifică înainte să decizi: %1$d</string>
+    <string name="offline_held_text">Sincronizarea ar șterge de pe telefon fișierele dispărute de pe server. Verifică în aplicație înainte să permiți. Fișiere: %1$d</string>
     <string name="offline_held_title">Ștergere suspendată: %1$s</string>
     <string name="offline_held_show">Arată</string>
     <string name="offline_held_delete">Șterge totuși</string>
     <string name="offline_held_confirm_title">Ștergi copiile de pe telefon?</string>
-    <string name="offline_held_confirm_text">%1$d fișiere din „%2$s” au dispărut de pe server. Copiile de pe telefon ajung în coșul copiilor offline (30 de zile).</string>
+    <string name="offline_held_confirm_text">Fișiere dispărute de pe server în „%2$s”: %1$d. Copiile de pe telefon ajung în coșul copiilor offline (30 de zile).</string>
     <string name="offline_sync_now">Sincronizează acum</string>
     <string name="offline_preview">Ce se va schimba?</string>
     <string name="offline_preview_title">Ce se va schimba: %1$s</string>

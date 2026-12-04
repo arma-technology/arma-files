@@ -585,13 +585,13 @@ wybierając kartę z paska powyżej.</string>
     <string name="donate_button">Postaw nam kawę</string>
     <string name="donate_note">ARMA Files jest darmowa i bez reklam. Jeśli Ci się przydaje, możesz wesprzeć jej rozwój.</string>
     <string name="common_close">Zamknij</string>
-    <string name="offline_held">Wstrzymano usunięcie: %1$d plików — sprawdź, zanim zdecydujesz</string>
-    <string name="offline_held_text">Synchronizacja usunęłaby w telefonie %1$d plików, bo zniknęły z serwera. Sprawdź w aplikacji, zanim na to pozwolisz.</string>
+    <string name="offline_held">Wstrzymane usunięcia — sprawdź, zanim zdecydujesz: %1$d</string>
+    <string name="offline_held_text">Synchronizacja usunęłaby w telefonie pliki, które zniknęły z serwera. Sprawdź w aplikacji, zanim na to pozwolisz. Plików: %1$d</string>
     <string name="offline_held_title">Wstrzymane usuwanie: %1$s</string>
     <string name="offline_held_show">Pokaż</string>
     <string name="offline_held_delete">Usuń mimo to</string>
     <string name="offline_held_confirm_title">Usunąć kopie z telefonu?</string>
-    <string name="offline_held_confirm_text">%1$d plików z „%2$s” zniknęło z serwera. Kopie w telefonie trafią do kosza kopii offline (30 dni).</string>
+    <string name="offline_held_confirm_text">Pliki, które zniknęły z serwera w „%2$s”: %1$d. Kopie w telefonie trafią do kosza kopii offline (30 dni).</string>
     <string name="offline_sync_now">Synchronizuj teraz</string>
     <string name="offline_preview">Co się zmieni?</string>
     <string name="offline_preview_title">Co się zmieni: %1$s</string>

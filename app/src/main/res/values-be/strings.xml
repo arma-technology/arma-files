@@ -585,13 +585,13 @@
     <string name="donate_button">Пачастуйце нас кавай</string>
     <string name="donate_note">ARMA Files бясплатная і без рэкламы. Калі праграма вам карысная, вы можаце падтрымаць яе распрацоўку.</string>
     <string name="common_close">Закрыць</string>
-    <string name="offline_held">Выдаленне прыпынена: %1$d файлаў — праверце, перш чым вырашаць</string>
-    <string name="offline_held_text">Сінхранізацыя выдаліла б на тэлефоне %1$d файлаў, бо яны зніклі з сервера. Праверце ў праграме, перш чым дазволіць.</string>
+    <string name="offline_held">Выдаленне прыпынена — праверце, перш чым вырашаць: %1$d</string>
+    <string name="offline_held_text">Сінхранізацыя выдаліла б на тэлефоне файлы, што зніклі з сервера. Праверце ў праграме, перш чым дазволіць. Файлаў: %1$d</string>
     <string name="offline_held_title">Выдаленне прыпынена: %1$s</string>
     <string name="offline_held_show">Паказаць</string>
     <string name="offline_held_delete">Усё роўна выдаліць</string>
     <string name="offline_held_confirm_title">Выдаліць копіі з тэлефона?</string>
-    <string name="offline_held_confirm_text">%1$d файлаў з «%2$s» зніклі з сервера. Копіі на тэлефоне трапяць у сметніцу афлайн-копій (30 дзён).</string>
+    <string name="offline_held_confirm_text">Файлы, што зніклі з сервера ў «%2$s»: %1$d. Копіі на тэлефоне трапяць у сметніцу афлайн-копій (30 дзён).</string>
     <string name="offline_sync_now">Сінхранізаваць зараз</string>
     <string name="offline_preview">Што зменіцца?</string>
     <string name="offline_preview_title">Што зменіцца: %1$s</string>

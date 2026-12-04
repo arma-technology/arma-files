@@ -578,13 +578,13 @@ izvēloties cilni joslā augšā.</string>
     <string name="donate_button">Uzsauciet mums kafiju</string>
     <string name="donate_note">ARMA Files ir bez maksas un bez reklāmām. Ja tā jums noder, varat atbalstīt tās izstrādi.</string>
     <string name="common_close">Aizvērt</string>
-    <string name="offline_held">Dzēšana apturēta: %1$d faili — pārbaudiet pirms lēmuma</string>
-    <string name="offline_held_text">Sinhronizācija tālrunī izdzēstu %1$d failus, jo tie pazuduši no servera. Pārbaudiet lietotnē, pirms atļaujat.</string>
+    <string name="offline_held">Dzēšana apturēta — pārbaudiet pirms lēmuma: %1$d</string>
+    <string name="offline_held_text">Sinhronizācija tālrunī izdzēstu failus, kas pazuduši no servera. Pārbaudiet lietotnē, pirms atļaujat. Faili: %1$d</string>
     <string name="offline_held_title">Dzēšana apturēta: %1$s</string>
     <string name="offline_held_show">Rādīt</string>
     <string name="offline_held_delete">Tomēr dzēst</string>
     <string name="offline_held_confirm_title">Dzēst kopijas no tālruņa?</string>
-    <string name="offline_held_confirm_text">%1$d faili no “%2$s” pazuduši no servera. Kopijas tālrunī nonāks bezsaistes kopiju atkritnē (30 dienas).</string>
+    <string name="offline_held_confirm_text">No servera pazudušie faili mapē “%2$s”: %1$d. Kopijas tālrunī nonāks bezsaistes kopiju atkritnē (30 dienas).</string>
     <string name="offline_sync_now">Sinhronizēt tagad</string>
     <string name="offline_preview">Kas mainīsies?</string>
     <string name="offline_preview_title">Kas mainīsies: %1$s</string>

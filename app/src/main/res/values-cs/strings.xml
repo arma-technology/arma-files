@@ -585,13 +585,13 @@ výběrem karty v liště nahoře.</string>
     <string name="donate_button">Kupte nám kávu</string>
     <string name="donate_note">ARMA Files je zdarma a bez reklam. Pokud vám pomáhá, můžete podpořit její vývoj.</string>
     <string name="common_close">Zavřít</string>
-    <string name="offline_held">Mazání pozastaveno: %1$d souborů — zkontrolujte, než se rozhodnete</string>
-    <string name="offline_held_text">Synchronizace by v telefonu smazala %1$d souborů, protože zmizely ze serveru. Zkontrolujte to v aplikaci, než ji povolíte.</string>
+    <string name="offline_held">Mazání pozastaveno — zkontrolujte, než se rozhodnete: %1$d</string>
+    <string name="offline_held_text">Synchronizace by v telefonu smazala soubory, které zmizely ze serveru. Zkontrolujte to v aplikaci, než ji povolíte. Souborů: %1$d</string>
     <string name="offline_held_title">Mazání pozastaveno: %1$s</string>
     <string name="offline_held_show">Zobrazit</string>
     <string name="offline_held_delete">Přesto smazat</string>
     <string name="offline_held_confirm_title">Smazat kopie z telefonu?</string>
-    <string name="offline_held_confirm_text">%1$d souborů z „%2$s“ zmizelo ze serveru. Kopie v telefonu se přesunou do koše offline kopií (30 dní).</string>
+    <string name="offline_held_confirm_text">Soubory, které zmizely ze serveru v „%2$s“: %1$d. Kopie v telefonu se přesunou do koše offline kopií (30 dní).</string>
     <string name="offline_sync_now">Synchronizovat nyní</string>
     <string name="offline_preview">Co se změní?</string>
     <string name="offline_preview_title">Co se změní: %1$s</string>

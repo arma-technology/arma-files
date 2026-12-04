@@ -571,13 +571,13 @@ duke zgjedhur një skedë në shiritin sipër.</string>
     <string name="donate_button">Na qeras një kafe</string>
     <string name="donate_note">ARMA Files është falas dhe pa reklama. Nëse të ndihmon, mund të mbështesësh zhvillimin e saj.</string>
     <string name="common_close">Mbyll</string>
-    <string name="offline_held">Fshirja u pezullua: %1$d skedarë — kontrollo para se të vendosësh</string>
-    <string name="offline_held_text">Sinkronizimi do të fshinte %1$d skedarë në telefon, sepse u zhdukën nga serveri. Kontrolloje në aplikacion para se ta lejosh.</string>
+    <string name="offline_held">Fshirja u pezullua — kontrollo para se të vendosësh: %1$d</string>
+    <string name="offline_held_text">Sinkronizimi do të fshinte në telefon skedarët që u zhdukën nga serveri. Kontrolloje në aplikacion para se ta lejosh. Skedarë: %1$d</string>
     <string name="offline_held_title">Fshirja u pezullua: %1$s</string>
     <string name="offline_held_show">Shfaq</string>
     <string name="offline_held_delete">Fshi gjithsesi</string>
     <string name="offline_held_confirm_title">Të fshihen kopjet nga telefoni?</string>
-    <string name="offline_held_confirm_text">%1$d skedarë nga “%2$s” u zhdukën nga serveri. Kopjet në telefon shkojnë në koshin e kopjeve jashtë linje (30 ditë).</string>
+    <string name="offline_held_confirm_text">Skedarë të zhdukur nga serveri në “%2$s”: %1$d. Kopjet në telefon shkojnë në koshin e kopjeve jashtë linje (30 ditë).</string>
     <string name="offline_sync_now">Sinkronizo tani</string>
     <string name="offline_preview">Çfarë do të ndryshojë?</string>
     <string name="offline_preview_title">Çfarë do të ndryshojë: %1$s</string>

@@ -585,13 +585,13 @@ z izbiro zavihka v vrstici zgoraj.</string>
     <string name="donate_button">Častite nas s kavo</string>
     <string name="donate_note">ARMA Files je brezplačna in brez oglasov. Če vam pomaga, lahko podprete njen razvoj.</string>
     <string name="common_close">Zapri</string>
-    <string name="offline_held">Brisanje ustavljeno: %1$d datotek — preverite, preden se odločite</string>
-    <string name="offline_held_text">Sinhronizacija bi v telefonu izbrisala %1$d datotek, ker so izginile s strežnika. Preverite v aplikaciji, preden dovolite.</string>
+    <string name="offline_held">Brisanje ustavljeno — preverite, preden se odločite: %1$d</string>
+    <string name="offline_held_text">Sinhronizacija bi v telefonu izbrisala datoteke, ki so izginile s strežnika. Preverite v aplikaciji, preden dovolite. Datotek: %1$d</string>
     <string name="offline_held_title">Brisanje ustavljeno: %1$s</string>
     <string name="offline_held_show">Pokaži</string>
     <string name="offline_held_delete">Vseeno izbriši</string>
     <string name="offline_held_confirm_title">Izbrišem kopije s telefona?</string>
-    <string name="offline_held_confirm_text">%1$d datotek iz »%2$s« je izginilo s strežnika. Kopije v telefonu gredo v koš kopij brez povezave (30 dni).</string>
+    <string name="offline_held_confirm_text">Datoteke, ki so izginile s strežnika v »%2$s«: %1$d. Kopije v telefonu gredo v koš kopij brez povezave (30 dni).</string>
     <string name="offline_sync_now">Sinhroniziraj zdaj</string>
     <string name="offline_preview">Kaj se bo spremenilo?</string>
     <string name="offline_preview_title">Kaj se bo spremenilo: %1$s</string>

@@ -578,13 +578,13 @@ odabirom kartice na traci iznad.</string>
     <string name="donate_button">Počasti nas kavom</string>
     <string name="donate_note">ARMA Files je besplatna i bez oglasa. Ako ti pomaže, možeš podržati njezin razvoj.</string>
     <string name="common_close">Zatvori</string>
-    <string name="offline_held">Brisanje pauzirano: %1$d datoteka — provjerite prije odluke</string>
-    <string name="offline_held_text">Sinkronizacija bi u telefonu izbrisala %1$d datoteka jer su nestale s poslužitelja. Provjerite u aplikaciji prije nego što dopustite.</string>
+    <string name="offline_held">Brisanje pauzirano — provjerite prije odluke: %1$d</string>
+    <string name="offline_held_text">Sinkronizacija bi u telefonu izbrisala datoteke koje su nestale s poslužitelja. Provjerite u aplikaciji prije nego što dopustite. Datoteka: %1$d</string>
     <string name="offline_held_title">Brisanje pauzirano: %1$s</string>
     <string name="offline_held_show">Prikaži</string>
     <string name="offline_held_delete">Ipak izbriši</string>
     <string name="offline_held_confirm_title">Izbrisati kopije s telefona?</string>
-    <string name="offline_held_confirm_text">%1$d datoteka iz „%2$s” nestalo je s poslužitelja. Kopije u telefonu idu u koš offline kopija (30 dana).</string>
+    <string name="offline_held_confirm_text">Datoteke nestale s poslužitelja u „%2$s”: %1$d. Kopije u telefonu idu u koš offline kopija (30 dana).</string>
     <string name="offline_sync_now">Sinkroniziraj sada</string>
     <string name="offline_preview">Što će se promijeniti?</string>
     <string name="offline_preview_title">Što će se promijeniti: %1$s</string>

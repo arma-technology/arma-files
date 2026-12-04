@@ -585,13 +585,13 @@ pasirinkę skirtuką viršutinėje juostoje.</string>
     <string name="donate_button">Pavaišinkite mus kava</string>
     <string name="donate_note">ARMA Files yra nemokama ir be reklamų. Jei ji jums naudinga, galite paremti jos kūrimą.</string>
     <string name="common_close">Uždaryti</string>
-    <string name="offline_held">Trynimas sustabdytas: %1$d failų — patikrinkite prieš nuspręsdami</string>
-    <string name="offline_held_text">Sinchronizavimas telefone ištrintų %1$d failų, nes jie dingo iš serverio. Patikrinkite programėlėje prieš leisdami.</string>
+    <string name="offline_held">Trynimas sustabdytas — patikrinkite prieš nuspręsdami: %1$d</string>
+    <string name="offline_held_text">Sinchronizavimas telefone ištrintų failus, dingusius iš serverio. Patikrinkite programėlėje prieš leisdami. Failų: %1$d</string>
     <string name="offline_held_title">Trynimas sustabdytas: %1$s</string>
     <string name="offline_held_show">Rodyti</string>
     <string name="offline_held_delete">Vis tiek ištrinti</string>
     <string name="offline_held_confirm_title">Ištrinti kopijas iš telefono?</string>
-    <string name="offline_held_confirm_text">%1$d failų iš „%2$s“ dingo iš serverio. Kopijos telefone keliauja į neprisijungus kopijų šiukšlinę (30 dienų).</string>
+    <string name="offline_held_confirm_text">Iš serverio dingę failai „%2$s“: %1$d. Kopijos telefone keliauja į neprisijungus kopijų šiukšlinę (30 dienų).</string>
     <string name="offline_sync_now">Sinchronizuoti dabar</string>
     <string name="offline_preview">Kas pasikeis?</string>
     <string name="offline_preview_title">Kas pasikeis: %1$s</string>
