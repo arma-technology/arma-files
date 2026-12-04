@@ -650,4 +650,16 @@
     <string name="rename_problem_invalid">недапушчальная</string>
     <string name="rename_problem_duplicate">паўтараецца</string>
     <string name="rename_problem_exists">ужо існуе</string>
+    <string name="webdav_title">Сервер WebDAV</string>
+    <string name="webdav_hint">Тэлефон як сеткавы дыск для камп’ютара ў той самай сетцы</string>
+    <string name="webdav_running">Сервер WebDAV працуе</string>
+    <string name="webdav_stop">Спыніць</string>
+    <string name="webdav_idle">Выключыцца праз 15 хвілін без актыўнасці.</string>
+    <string name="webdav_failed">Не ўдалося запусціць: %1$s</string>
+    <string name="webdav_login">Лагін: %1$s</string>
+    <string name="webdav_password">Пароль: %1$s</string>
+    <string name="webdav_new_password">Новы пароль</string>
+    <string name="webdav_port">Порт</string>
+    <string name="webdav_shares">Агульныя папкі</string>
+    <string name="webdav_security">Выкарыстоўвайце толькі ў давернай сетцы (дом, офіс, Tailscale): злучэнне не шыфруецца. Правадніку Windows для ўваходу без HTTPS патрэбна змена ў рэестры; WinSCP, rclone, macOS і Linux працуюць адразу.</string>
 </resources>

@@ -642,4 +642,16 @@ izvēloties cilni joslā augšā.</string>
     <string name="rename_problem_invalid">nav atļauts</string>
     <string name="rename_problem_duplicate">atkārtojas</string>
     <string name="rename_problem_exists">jau eksistē</string>
+    <string name="webdav_title">WebDAV serveris</string>
+    <string name="webdav_hint">Tālrunis kā tīkla disks datoram tajā pašā tīklā</string>
+    <string name="webdav_running">WebDAV serveris darbojas</string>
+    <string name="webdav_stop">Apturēt</string>
+    <string name="webdav_idle">Izslēdzas pēc 15 minūtēm bez aktivitātes.</string>
+    <string name="webdav_failed">Neizdevās palaist: %1$s</string>
+    <string name="webdav_login">Lietotājs: %1$s</string>
+    <string name="webdav_password">Parole: %1$s</string>
+    <string name="webdav_new_password">Jauna parole</string>
+    <string name="webdav_port">Ports</string>
+    <string name="webdav_shares">Koplietotās mapes</string>
+    <string name="webdav_security">Lietojiet tikai uzticamā tīklā (mājas, birojs, Tailscale): savienojums nav šifrēts. Windows Explorer pieteikšanai bez HTTPS vajag reģistra izmaiņas; WinSCP, rclone, macOS un Linux darbojas uzreiz.</string>
 </resources>

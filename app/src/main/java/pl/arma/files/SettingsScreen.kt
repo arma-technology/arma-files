@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -125,6 +126,7 @@ fun SettingsScreen(
         item { StorageCard(trashBytes, onEmptyTrash, indexProgress.running, onStorageChanged) }
         item { IndexCard(indexProgress, indexedFiles, onBuildIndex, onCancelIndex) }
         item { OfflineSettingsCard() }
+        item { WebDavCard() }
         item { CacheCard() }
         item { LanguageCard() }
         item { AboutCard() }
@@ -826,4 +828,78 @@ fun sourceIcon(type: SourceType): ImageVector = when (type) {
     SourceType.DROPBOX -> Icons.Default.Inventory2
     SourceType.FTP -> Icons.Default.Language
     SourceType.SMB -> Icons.Default.Storage
+}
+
+/** Telefon jako dysk sieciowy: serwer WebDAV dla komputera w tej samej sieci. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WebDavCard() {
+    val context = LocalContext.current
+    val settings = remember { WebDavSettings(context) }
+    val state by WebDavService.state.collectAsStateWithLifecycle()
+    var password by remember { mutableStateOf(settings.password) }
+    var port by remember { mutableStateOf(settings.port.toString()) }
+    var shares by remember { mutableStateOf(settings.shared) }
+    Surface(
+        modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.Lan, null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.webdav_title), fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.webdav_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(
+                    checked = state.running,
+                    onCheckedChange = { on -> if (on) WebDavService.start(context) else WebDavService.stop(context) },
+                    enabled = shares.isNotEmpty()
+                )
+            }
+            if (state.running) {
+                state.addresses.forEach { address ->
+                    Text(address, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                }
+                Text(stringResource(R.string.webdav_idle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            state.error?.let { Text(stringResource(R.string.webdav_failed, it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+            Text(stringResource(R.string.webdav_login, settings.user))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.webdav_password, password), modifier = Modifier.weight(1f))
+                TextButton(onClick = {
+                    password = pl.arma.files.net.WebDavServer.randomPassword()
+                    settings.password = password
+                }, enabled = !state.running) { Text(stringResource(R.string.webdav_new_password)) }
+            }
+            OutlinedTextField(
+                value = port,
+                onValueChange = { value ->
+                    port = value.filter(Char::isDigit).take(5)
+                    port.toIntOrNull()?.takeIf { it in 1024..65535 }?.let { settings.port = it }
+                },
+                label = { Text(stringResource(R.string.webdav_port)) },
+                singleLine = true,
+                enabled = !state.running,
+                modifier = Modifier.width(140.dp)
+            )
+            Text(stringResource(R.string.webdav_shares), style = MaterialTheme.typography.labelLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                WebDavSettings.Share.entries.forEach { share ->
+                    FilterChip(
+                        selected = share in shares,
+                        enabled = !state.running,
+                        onClick = {
+                            shares = if (share in shares) shares - share else shares + share
+                            settings.shared = shares
+                        },
+                        label = { Text(share.label) }
+                    )
+                }
+            }
+            Text(stringResource(R.string.webdav_security), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
 }

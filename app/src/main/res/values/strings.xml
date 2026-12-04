@@ -635,4 +635,16 @@ by picking a tab in the bar above.</string>
     <string name="rename_problem_invalid">not allowed</string>
     <string name="rename_problem_duplicate">duplicate</string>
     <string name="rename_problem_exists">already exists</string>
+    <string name="webdav_title">WebDAV server</string>
+    <string name="webdav_hint">The phone as a network drive for a computer on the same network</string>
+    <string name="webdav_running">WebDAV server is running</string>
+    <string name="webdav_stop">Stop</string>
+    <string name="webdav_idle">Turns off after 15 minutes without activity.</string>
+    <string name="webdav_failed">Could not start: %1$s</string>
+    <string name="webdav_login">Login: %1$s</string>
+    <string name="webdav_password">Password: %1$s</string>
+    <string name="webdav_new_password">New password</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Shared folders</string>
+    <string name="webdav_security">Use only on trusted networks (home, office, Tailscale): the connection is not encrypted. Windows Explorer needs a registry change to log in without HTTPS; WinSCP, rclone, macOS and Linux work out of the box.</string>
 </resources>

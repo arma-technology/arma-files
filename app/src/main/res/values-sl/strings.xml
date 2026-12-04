@@ -650,4 +650,16 @@ z izbiro zavihka v vrstici zgoraj.</string>
     <string name="rename_problem_invalid">ni dovoljeno</string>
     <string name="rename_problem_duplicate">se ponavlja</string>
     <string name="rename_problem_exists">že obstaja</string>
+    <string name="webdav_title">Strežnik WebDAV</string>
+    <string name="webdav_hint">Telefon kot omrežni disk za računalnik v istem omrežju</string>
+    <string name="webdav_running">Strežnik WebDAV deluje</string>
+    <string name="webdav_stop">Ustavi</string>
+    <string name="webdav_idle">Izklopi se po 15 minutah brez dejavnosti.</string>
+    <string name="webdav_failed">Zagon ni uspel: %1$s</string>
+    <string name="webdav_login">Prijava: %1$s</string>
+    <string name="webdav_password">Geslo: %1$s</string>
+    <string name="webdav_new_password">Novo geslo</string>
+    <string name="webdav_port">Vrata</string>
+    <string name="webdav_shares">Deljene mape</string>
+    <string name="webdav_security">Uporabljajte le v zaupanja vrednem omrežju (dom, pisarna, Tailscale): povezava ni šifrirana. Raziskovalec Windows za prijavo brez HTTPS potrebuje spremembo registra; WinSCP, rclone, macOS in Linux delujejo takoj.</string>
 </resources>

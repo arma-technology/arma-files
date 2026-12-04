@@ -634,4 +634,16 @@ valides ülal ribal vahelehe.</string>
     <string name="rename_problem_invalid">pole lubatud</string>
     <string name="rename_problem_duplicate">kordub</string>
     <string name="rename_problem_exists">on juba olemas</string>
+    <string name="webdav_title">WebDAV-server</string>
+    <string name="webdav_hint">Telefon võrgukettana sama võrgu arvutile</string>
+    <string name="webdav_running">WebDAV-server töötab</string>
+    <string name="webdav_stop">Peata</string>
+    <string name="webdav_idle">Lülitub välja pärast 15 minutit tegevusetust.</string>
+    <string name="webdav_failed">Käivitamine ebaõnnestus: %1$s</string>
+    <string name="webdav_login">Kasutaja: %1$s</string>
+    <string name="webdav_password">Parool: %1$s</string>
+    <string name="webdav_new_password">Uus parool</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Jagatud kaustad</string>
+    <string name="webdav_security">Kasuta ainult usaldusväärses võrgus (kodu, kontor, Tailscale): ühendus pole krüpteeritud. Windowsi Explorer vajab HTTPS-ita sisselogimiseks registrimuudatust; WinSCP, rclone, macOS ja Linux töötavad kohe.</string>
 </resources>

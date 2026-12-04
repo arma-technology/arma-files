@@ -634,4 +634,16 @@ door bovenaan een tabblad te kiezen.</string>
     <string name="rename_problem_invalid">niet toegestaan</string>
     <string name="rename_problem_duplicate">dubbel</string>
     <string name="rename_problem_exists">bestaat al</string>
+    <string name="webdav_title">WebDAV-server</string>
+    <string name="webdav_hint">De telefoon als netwerkschijf voor een computer in hetzelfde netwerk</string>
+    <string name="webdav_running">WebDAV-server actief</string>
+    <string name="webdav_stop">Stoppen</string>
+    <string name="webdav_idle">Schakelt uit na 15 minuten zonder activiteit.</string>
+    <string name="webdav_failed">Starten mislukt: %1$s</string>
+    <string name="webdav_login">Login: %1$s</string>
+    <string name="webdav_password">Wachtwoord: %1$s</string>
+    <string name="webdav_new_password">Nieuw wachtwoord</string>
+    <string name="webdav_port">Poort</string>
+    <string name="webdav_shares">Gedeelde mappen</string>
+    <string name="webdav_security">Gebruik alleen in een vertrouwd netwerk (thuis, kantoor, Tailscale): de verbinding is niet versleuteld. Windows Verkenner heeft een registerwijziging nodig om zonder HTTPS in te loggen; WinSCP, rclone, macOS en Linux werken meteen.</string>
 </resources>

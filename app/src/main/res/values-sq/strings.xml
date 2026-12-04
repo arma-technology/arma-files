@@ -634,4 +634,16 @@ duke zgjedhur një skedë në shiritin sipër.</string>
     <string name="rename_problem_invalid">i palejuar</string>
     <string name="rename_problem_duplicate">përsëritet</string>
     <string name="rename_problem_exists">ekziston tashmë</string>
+    <string name="webdav_title">Serveri WebDAV</string>
+    <string name="webdav_hint">Telefoni si disk rrjeti për një kompjuter në të njëjtin rrjet</string>
+    <string name="webdav_running">Serveri WebDAV po punon</string>
+    <string name="webdav_stop">Ndalo</string>
+    <string name="webdav_idle">Fiket pas 15 minutash pa aktivitet.</string>
+    <string name="webdav_failed">Nisja dështoi: %1$s</string>
+    <string name="webdav_login">Hyrja: %1$s</string>
+    <string name="webdav_password">Fjalëkalimi: %1$s</string>
+    <string name="webdav_new_password">Fjalëkalim i ri</string>
+    <string name="webdav_port">Porta</string>
+    <string name="webdav_shares">Dosjet e ndara</string>
+    <string name="webdav_security">Përdore vetëm në rrjet të besuar (shtëpi, zyrë, Tailscale): lidhja nuk është e enkriptuar. Windows Explorer kërkon ndryshim në regjistër për hyrje pa HTTPS; WinSCP, rclone, macOS dhe Linux punojnë menjëherë.</string>
 </resources>

@@ -650,4 +650,16 @@ výberom karty v lište hore.</string>
     <string name="rename_problem_invalid">nepovolený</string>
     <string name="rename_problem_duplicate">opakuje sa</string>
     <string name="rename_problem_exists">už existuje</string>
+    <string name="webdav_title">Server WebDAV</string>
+    <string name="webdav_hint">Telefón ako sieťový disk pre počítač v rovnakej sieti</string>
+    <string name="webdav_running">Server WebDAV beží</string>
+    <string name="webdav_stop">Zastaviť</string>
+    <string name="webdav_idle">Vypne sa po 15 minútach bez aktivity.</string>
+    <string name="webdav_failed">Spustenie zlyhalo: %1$s</string>
+    <string name="webdav_login">Prihlásenie: %1$s</string>
+    <string name="webdav_password">Heslo: %1$s</string>
+    <string name="webdav_new_password">Nové heslo</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Zdieľané priečinky</string>
+    <string name="webdav_security">Používajte len v dôveryhodnej sieti (domov, kancelária, Tailscale): spojenie nie je šifrované. Prieskumník Windows potrebuje na prihlásenie bez HTTPS zmenu v registri; WinSCP, rclone, macOS a Linux fungujú hneď.</string>
 </resources>

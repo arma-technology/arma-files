@@ -650,4 +650,16 @@ wybierając kartę z paska powyżej.</string>
     <string name="rename_problem_invalid">niedozwolona</string>
     <string name="rename_problem_duplicate">powtórzona</string>
     <string name="rename_problem_exists">już istnieje</string>
+    <string name="webdav_title">Serwer WebDAV</string>
+    <string name="webdav_hint">Telefon jako dysk sieciowy dla komputera w tej samej sieci</string>
+    <string name="webdav_running">Serwer WebDAV działa</string>
+    <string name="webdav_stop">Zatrzymaj</string>
+    <string name="webdav_idle">Wyłączy się po 15 minutach bez aktywności.</string>
+    <string name="webdav_failed">Nie udało się uruchomić: %1$s</string>
+    <string name="webdav_login">Login: %1$s</string>
+    <string name="webdav_password">Hasło: %1$s</string>
+    <string name="webdav_new_password">Nowe hasło</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Udostępnione foldery</string>
+    <string name="webdav_security">Używaj tylko w zaufanej sieci (dom, biuro, Tailscale): połączenie nie jest szyfrowane. Eksplorator Windows wymaga zmiany w rejestrze, żeby logować się bez HTTPS; WinSCP, rclone, macOS i Linux działają od razu.</string>
 </resources>

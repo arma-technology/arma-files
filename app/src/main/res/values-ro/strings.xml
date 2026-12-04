@@ -642,4 +642,16 @@ alegând o filă din bara de sus.</string>
     <string name="rename_problem_invalid">nepermis</string>
     <string name="rename_problem_duplicate">repetat</string>
     <string name="rename_problem_exists">există deja</string>
+    <string name="webdav_title">Server WebDAV</string>
+    <string name="webdav_hint">Telefonul ca unitate de rețea pentru un computer din aceeași rețea</string>
+    <string name="webdav_running">Serverul WebDAV rulează</string>
+    <string name="webdav_stop">Oprește</string>
+    <string name="webdav_idle">Se oprește după 15 minute fără activitate.</string>
+    <string name="webdav_failed">Pornirea a eșuat: %1$s</string>
+    <string name="webdav_login">Utilizator: %1$s</string>
+    <string name="webdav_password">Parolă: %1$s</string>
+    <string name="webdav_new_password">Parolă nouă</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Dosare partajate</string>
+    <string name="webdav_security">Folosește doar într-o rețea de încredere (acasă, birou, Tailscale): conexiunea nu este criptată. Windows Explorer are nevoie de o modificare în registru pentru autentificare fără HTTPS; WinSCP, rclone, macOS și Linux funcționează imediat.</string>
 </resources>

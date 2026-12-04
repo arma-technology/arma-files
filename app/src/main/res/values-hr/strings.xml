@@ -642,4 +642,16 @@ odabirom kartice na traci iznad.</string>
     <string name="rename_problem_invalid">nije dopušten</string>
     <string name="rename_problem_duplicate">ponavlja se</string>
     <string name="rename_problem_exists">već postoji</string>
+    <string name="webdav_title">WebDAV poslužitelj</string>
+    <string name="webdav_hint">Telefon kao mrežni disk za računalo u istoj mreži</string>
+    <string name="webdav_running">WebDAV poslužitelj radi</string>
+    <string name="webdav_stop">Zaustavi</string>
+    <string name="webdav_idle">Isključuje se nakon 15 minuta bez aktivnosti.</string>
+    <string name="webdav_failed">Pokretanje nije uspjelo: %1$s</string>
+    <string name="webdav_login">Prijava: %1$s</string>
+    <string name="webdav_password">Lozinka: %1$s</string>
+    <string name="webdav_new_password">Nova lozinka</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Dijeljene mape</string>
+    <string name="webdav_security">Koristite samo u pouzdanoj mreži (dom, ured, Tailscale): veza nije šifrirana. Windows Explorer traži promjenu u registru za prijavu bez HTTPS-a; WinSCP, rclone, macOS i Linux rade odmah.</string>
 </resources>

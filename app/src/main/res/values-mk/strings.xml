@@ -634,4 +634,16 @@
     <string name="rename_problem_invalid">не е дозволено</string>
     <string name="rename_problem_duplicate">се повторува</string>
     <string name="rename_problem_exists">веќе постои</string>
+    <string name="webdav_title">WebDAV сервер</string>
+    <string name="webdav_hint">Телефонот како мрежен диск за компјутер во истата мрежа</string>
+    <string name="webdav_running">WebDAV серверот работи</string>
+    <string name="webdav_stop">Запри</string>
+    <string name="webdav_idle">Се исклучува по 15 минути без активност.</string>
+    <string name="webdav_failed">Не успеа стартувањето: %1$s</string>
+    <string name="webdav_login">Најава: %1$s</string>
+    <string name="webdav_password">Лозинка: %1$s</string>
+    <string name="webdav_new_password">Нова лозинка</string>
+    <string name="webdav_port">Порта</string>
+    <string name="webdav_shares">Споделени папки</string>
+    <string name="webdav_security">Користете само во доверлива мрежа (дом, канцеларија, Tailscale): врската не е шифрирана. Windows Explorer бара промена во регистарот за најава без HTTPS; WinSCP, rclone, macOS и Linux работат веднаш.</string>
 </resources>

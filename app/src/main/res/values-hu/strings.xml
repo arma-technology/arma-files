@@ -634,4 +634,16 @@ a fenti sávon egy lap kiválasztásával.</string>
     <string name="rename_problem_invalid">nem engedélyezett</string>
     <string name="rename_problem_duplicate">ismétlődik</string>
     <string name="rename_problem_exists">már létezik</string>
+    <string name="webdav_title">WebDAV-szerver</string>
+    <string name="webdav_hint">A telefon hálózati meghajtóként az azonos hálózatban lévő számítógéphez</string>
+    <string name="webdav_running">A WebDAV-szerver fut</string>
+    <string name="webdav_stop">Leállítás</string>
+    <string name="webdav_idle">15 perc tétlenség után kikapcsol.</string>
+    <string name="webdav_failed">Nem sikerült elindítani: %1$s</string>
+    <string name="webdav_login">Felhasználó: %1$s</string>
+    <string name="webdav_password">Jelszó: %1$s</string>
+    <string name="webdav_new_password">Új jelszó</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Megosztott mappák</string>
+    <string name="webdav_security">Csak megbízható hálózatban használd (otthon, iroda, Tailscale): a kapcsolat nincs titkosítva. A Windows Intézőnek HTTPS nélküli bejelentkezéshez beállításjegyzék-módosítás kell; a WinSCP, az rclone, a macOS és a Linux azonnal működik.</string>
 </resources>

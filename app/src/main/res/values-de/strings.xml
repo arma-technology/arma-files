@@ -634,4 +634,16 @@ indem du oben einen Tab auswählst.</string>
     <string name="rename_problem_invalid">nicht erlaubt</string>
     <string name="rename_problem_duplicate">doppelt</string>
     <string name="rename_problem_exists">existiert bereits</string>
+    <string name="webdav_title">WebDAV-Server</string>
+    <string name="webdav_hint">Das Telefon als Netzlaufwerk für einen Computer im selben Netz</string>
+    <string name="webdav_running">WebDAV-Server läuft</string>
+    <string name="webdav_stop">Stoppen</string>
+    <string name="webdav_idle">Schaltet sich nach 15 Minuten ohne Aktivität ab.</string>
+    <string name="webdav_failed">Start fehlgeschlagen: %1$s</string>
+    <string name="webdav_login">Login: %1$s</string>
+    <string name="webdav_password">Passwort: %1$s</string>
+    <string name="webdav_new_password">Neues Passwort</string>
+    <string name="webdav_port">Port</string>
+    <string name="webdav_shares">Freigegebene Ordner</string>
+    <string name="webdav_security">Nur in vertrauenswürdigen Netzen verwenden (Zuhause, Büro, Tailscale): Die Verbindung ist nicht verschlüsselt. Der Windows-Explorer braucht für die Anmeldung ohne HTTPS eine Registry-Änderung; WinSCP, rclone, macOS und Linux funktionieren sofort.</string>
 </resources>

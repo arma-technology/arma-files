@@ -650,4 +650,16 @@ pasirinkę skirtuką viršutinėje juostoje.</string>
     <string name="rename_problem_invalid">neleidžiamas</string>
     <string name="rename_problem_duplicate">kartojasi</string>
     <string name="rename_problem_exists">jau yra</string>
+    <string name="webdav_title">WebDAV serveris</string>
+    <string name="webdav_hint">Telefonas kaip tinklo diskas tame pačiame tinkle esančiam kompiuteriui</string>
+    <string name="webdav_running">WebDAV serveris veikia</string>
+    <string name="webdav_stop">Sustabdyti</string>
+    <string name="webdav_idle">Išsijungia po 15 minučių be veiklos.</string>
+    <string name="webdav_failed">Nepavyko paleisti: %1$s</string>
+    <string name="webdav_login">Prisijungimas: %1$s</string>
+    <string name="webdav_password">Slaptažodis: %1$s</string>
+    <string name="webdav_new_password">Naujas slaptažodis</string>
+    <string name="webdav_port">Prievadas</string>
+    <string name="webdav_shares">Bendrinami aplankai</string>
+    <string name="webdav_security">Naudokite tik patikimame tinkle (namai, biuras, Tailscale): ryšys nešifruojamas. „Windows Explorer“ prisijungimui be HTTPS reikia registro pakeitimo; WinSCP, rclone, macOS ir Linux veikia iš karto.</string>
 </resources>
