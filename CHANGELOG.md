@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.3
+
+- LibreDWG (odczyt DWG) budowany z oficjalnego repozytorium, z przypiętego
+  commitu — wcześniejsze nocne wydanie zniknęło z sieci; działanie bez zmian
+- Wersja do zgłoszenia w F-Droid
+
 ## 0.12.2
 
 - Komentarze PDF: usuwanie znów działa (wcześniej przycisk kosza nic nie

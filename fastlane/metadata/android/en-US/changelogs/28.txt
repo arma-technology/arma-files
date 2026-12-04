@@ -1,0 +1,1 @@
+• DWG reading built from official LibreDWG sources; no functional changes

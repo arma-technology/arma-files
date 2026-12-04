@@ -1,0 +1,1 @@
+• Odczyt DWG budowany z oficjalnych źródeł LibreDWG; bez zmian w działaniu
