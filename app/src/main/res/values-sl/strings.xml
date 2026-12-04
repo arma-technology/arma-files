@@ -620,4 +620,21 @@ z izbiro zavihka v vrstici zgoraj.</string>
         <item quantity="few">%1$d datoteke</item>
         <item quantity="other">%1$d datotek</item>
     </plurals>
+    <string name="panes_compare">Primerjaj podokni</string>
+    <string name="compare_title">Primerjava map</string>
+    <string name="compare_progress">Primerjano: %1$d</string>
+    <string name="compare_failed">Primerjava ni uspela: %1$s</string>
+    <string name="compare_truncated">Ustavljeno po %1$d elementih — ostalo primerjajte v manjši mapi.</string>
+    <string name="compare_identical">Mapi sta enaki (datotek: %1$d).</string>
+    <string name="compare_copy_left">Kopiraj (%1$d)</string>
+    <string name="compare_copy_right">Kopiraj (%1$d)</string>
+    <string name="compare_same">Enake: %1$d</string>
+    <string name="compare_folder">mapa</string>
+    <string name="compare_only_left">Samo levo</string>
+    <string name="compare_only_right">Samo desno</string>
+    <string name="compare_newer_left">Novejša levo</string>
+    <string name="compare_newer_right">Novejša desno</string>
+    <string name="compare_different">Druga velikost</string>
+    <string name="compare_type_mismatch">Datoteka in mapa</string>
+    <string name="compare_same_short">Enaka</string>
 </resources>

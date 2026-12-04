@@ -620,4 +620,21 @@ pasirinkę skirtuką viršutinėje juostoje.</string>
         <item quantity="many">%1$d failo</item>
         <item quantity="other">%1$d failų</item>
     </plurals>
+    <string name="panes_compare">Palyginti skydelius</string>
+    <string name="compare_title">Aplankų palyginimas</string>
+    <string name="compare_progress">Palyginta: %1$d</string>
+    <string name="compare_failed">Nepavyko palyginti: %1$s</string>
+    <string name="compare_truncated">Sustabdyta po %1$d elementų — likusius palyginkite mažesniame aplanke.</string>
+    <string name="compare_identical">Aplankai vienodi (failų: %1$d).</string>
+    <string name="compare_copy_left">Kopijuoti (%1$d)</string>
+    <string name="compare_copy_right">Kopijuoti (%1$d)</string>
+    <string name="compare_same">Vienodi: %1$d</string>
+    <string name="compare_folder">aplankas</string>
+    <string name="compare_only_left">Tik kairėje</string>
+    <string name="compare_only_right">Tik dešinėje</string>
+    <string name="compare_newer_left">Naujesnis kairėje</string>
+    <string name="compare_newer_right">Naujesnis dešinėje</string>
+    <string name="compare_different">Kitas dydis</string>
+    <string name="compare_type_mismatch">Failas ir aplankas</string>
+    <string name="compare_same_short">Vienodas</string>
 </resources>

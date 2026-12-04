@@ -620,4 +620,21 @@
         <item quantity="many">%1$d файлаў</item>
         <item quantity="other">%1$d файла</item>
     </plurals>
+    <string name="panes_compare">Параўнаць панэлі</string>
+    <string name="compare_title">Параўнанне папак</string>
+    <string name="compare_progress">Параўнана: %1$d</string>
+    <string name="compare_failed">Не ўдалося параўнаць: %1$s</string>
+    <string name="compare_truncated">Спынена пасля %1$d элементаў — астатняе параўнайце ў меншай папцы.</string>
+    <string name="compare_identical">Папкі аднолькавыя (файлаў: %1$d).</string>
+    <string name="compare_copy_left">Капіяваць (%1$d)</string>
+    <string name="compare_copy_right">Капіяваць (%1$d)</string>
+    <string name="compare_same">Аднолькавыя: %1$d</string>
+    <string name="compare_folder">папка</string>
+    <string name="compare_only_left">Толькі злева</string>
+    <string name="compare_only_right">Толькі справа</string>
+    <string name="compare_newer_left">Навейшы злева</string>
+    <string name="compare_newer_right">Навейшы справа</string>
+    <string name="compare_different">Іншы памер</string>
+    <string name="compare_type_mismatch">Файл і папка</string>
+    <string name="compare_same_short">Аднолькавы</string>
 </resources>

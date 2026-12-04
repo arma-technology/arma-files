@@ -612,4 +612,21 @@ odabirom kartice na traci iznad.</string>
         <item quantity="few">%1$d datoteke</item>
         <item quantity="other">%1$d datoteka</item>
     </plurals>
+    <string name="panes_compare">Uporedi panele</string>
+    <string name="compare_title">Poređenje mapa</string>
+    <string name="compare_progress">Upoređeno: %1$d</string>
+    <string name="compare_failed">Poređenje nije uspjelo: %1$s</string>
+    <string name="compare_truncated">Zaustavljeno nakon %1$d stavki — ostatak uporedite u manjoj mapi.</string>
+    <string name="compare_identical">Mape su iste (datoteka: %1$d).</string>
+    <string name="compare_copy_left">Kopiraj (%1$d)</string>
+    <string name="compare_copy_right">Kopiraj (%1$d)</string>
+    <string name="compare_same">Isti: %1$d</string>
+    <string name="compare_folder">mapa</string>
+    <string name="compare_only_left">Samo lijevo</string>
+    <string name="compare_only_right">Samo desno</string>
+    <string name="compare_newer_left">Noviji lijevo</string>
+    <string name="compare_newer_right">Noviji desno</string>
+    <string name="compare_different">Druga veličina</string>
+    <string name="compare_type_mismatch">Datoteka i mapa</string>
+    <string name="compare_same_short">Isti</string>
 </resources>

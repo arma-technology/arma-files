@@ -612,4 +612,21 @@
         <item quantity="few">%1$d датотеке</item>
         <item quantity="other">%1$d датотека</item>
     </plurals>
+    <string name="panes_compare">Упореди панеле</string>
+    <string name="compare_title">Поређење фасцикли</string>
+    <string name="compare_progress">Упоређено: %1$d</string>
+    <string name="compare_failed">Поређење није успело: %1$s</string>
+    <string name="compare_truncated">Заустављено после %1$d ставки — остатак упоредите у мањој фасцикли.</string>
+    <string name="compare_identical">Фасцикле су исте (датотека: %1$d).</string>
+    <string name="compare_copy_left">Копирај (%1$d)</string>
+    <string name="compare_copy_right">Копирај (%1$d)</string>
+    <string name="compare_same">Исти: %1$d</string>
+    <string name="compare_folder">фасцикла</string>
+    <string name="compare_only_left">Само лево</string>
+    <string name="compare_only_right">Само десно</string>
+    <string name="compare_newer_left">Новији лево</string>
+    <string name="compare_newer_right">Новији десно</string>
+    <string name="compare_different">Друга величина</string>
+    <string name="compare_type_mismatch">Датотека и фасцикла</string>
+    <string name="compare_same_short">Исти</string>
 </resources>

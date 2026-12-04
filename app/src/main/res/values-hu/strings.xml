@@ -604,4 +604,21 @@ a fenti sávon egy lap kiválasztásával.</string>
         <item quantity="one">%1$d fájl</item>
         <item quantity="other">%1$d fájl</item>
     </plurals>
+    <string name="panes_compare">Panelek összevetése</string>
+    <string name="compare_title">Mappák összevetése</string>
+    <string name="compare_progress">Összevetve: %1$d</string>
+    <string name="compare_failed">Az összevetés nem sikerült: %1$s</string>
+    <string name="compare_truncated">Leállt %1$d elem után — a többit kisebb mappában vesd össze.</string>
+    <string name="compare_identical">A mappák egyformák (fájlok: %1$d).</string>
+    <string name="compare_copy_left">Másolás (%1$d)</string>
+    <string name="compare_copy_right">Másolás (%1$d)</string>
+    <string name="compare_same">Egyforma: %1$d</string>
+    <string name="compare_folder">mappa</string>
+    <string name="compare_only_left">Csak bal oldalt</string>
+    <string name="compare_only_right">Csak jobb oldalt</string>
+    <string name="compare_newer_left">Bal oldalt újabb</string>
+    <string name="compare_newer_right">Jobb oldalt újabb</string>
+    <string name="compare_different">Más méret</string>
+    <string name="compare_type_mismatch">Fájl és mappa</string>
+    <string name="compare_same_short">Egyforma</string>
 </resources>

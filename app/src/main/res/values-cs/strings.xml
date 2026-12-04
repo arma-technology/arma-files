@@ -620,4 +620,21 @@ výběrem karty v liště nahoře.</string>
         <item quantity="many">%1$d souboru</item>
         <item quantity="other">%1$d souborů</item>
     </plurals>
+    <string name="panes_compare">Porovnat panely</string>
+    <string name="compare_title">Porovnání složek</string>
+    <string name="compare_progress">Porovnáno: %1$d</string>
+    <string name="compare_failed">Porovnání se nezdařilo: %1$s</string>
+    <string name="compare_truncated">Zastaveno po %1$d položkách — zbytek porovnejte v menší složce.</string>
+    <string name="compare_identical">Složky jsou stejné (souborů: %1$d).</string>
+    <string name="compare_copy_left">Kopírovat (%1$d)</string>
+    <string name="compare_copy_right">Kopírovat (%1$d)</string>
+    <string name="compare_same">Stejné: %1$d</string>
+    <string name="compare_folder">složka</string>
+    <string name="compare_only_left">Jen vlevo</string>
+    <string name="compare_only_right">Jen vpravo</string>
+    <string name="compare_newer_left">Novější vlevo</string>
+    <string name="compare_newer_right">Novější vpravo</string>
+    <string name="compare_different">Jiná velikost</string>
+    <string name="compare_type_mismatch">Soubor a složka</string>
+    <string name="compare_same_short">Stejný</string>
 </resources>

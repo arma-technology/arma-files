@@ -604,4 +604,21 @@
         <item quantity="one">%1$d файл</item>
         <item quantity="other">%1$d файла</item>
     </plurals>
+    <string name="panes_compare">Сравняване на панелите</string>
+    <string name="compare_title">Сравнение на папки</string>
+    <string name="compare_progress">Сравнени: %1$d</string>
+    <string name="compare_failed">Сравнението не успя: %1$s</string>
+    <string name="compare_truncated">Спряно след %1$d елемента — сравнете останалото в по-малка папка.</string>
+    <string name="compare_identical">Папките са еднакви (файлове: %1$d).</string>
+    <string name="compare_copy_left">Копиране (%1$d)</string>
+    <string name="compare_copy_right">Копиране (%1$d)</string>
+    <string name="compare_same">Еднакви: %1$d</string>
+    <string name="compare_folder">папка</string>
+    <string name="compare_only_left">Само вляво</string>
+    <string name="compare_only_right">Само вдясно</string>
+    <string name="compare_newer_left">По-нов вляво</string>
+    <string name="compare_newer_right">По-нов вдясно</string>
+    <string name="compare_different">Различен размер</string>
+    <string name="compare_type_mismatch">Файл и папка</string>
+    <string name="compare_same_short">Еднакъв</string>
 </resources>

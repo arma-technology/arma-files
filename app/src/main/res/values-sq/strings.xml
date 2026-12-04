@@ -604,4 +604,21 @@ duke zgjedhur një skedë në shiritin sipër.</string>
         <item quantity="one">%1$d skedar</item>
         <item quantity="other">%1$d skedarë</item>
     </plurals>
+    <string name="panes_compare">Krahaso panelet</string>
+    <string name="compare_title">Krahasimi i dosjeve</string>
+    <string name="compare_progress">U krahasuan: %1$d</string>
+    <string name="compare_failed">Krahasimi dështoi: %1$s</string>
+    <string name="compare_truncated">U ndal pas %1$d elementeve — krahaso pjesën tjetër në një dosje më të vogël.</string>
+    <string name="compare_identical">Dosjet janë të njëjta (skedarë: %1$d).</string>
+    <string name="compare_copy_left">Kopjo (%1$d)</string>
+    <string name="compare_copy_right">Kopjo (%1$d)</string>
+    <string name="compare_same">Të njëjtë: %1$d</string>
+    <string name="compare_folder">dosje</string>
+    <string name="compare_only_left">Vetëm majtas</string>
+    <string name="compare_only_right">Vetëm djathtas</string>
+    <string name="compare_newer_left">Më i ri majtas</string>
+    <string name="compare_newer_right">Më i ri djathtas</string>
+    <string name="compare_different">Madhësi tjetër</string>
+    <string name="compare_type_mismatch">Skedar dhe dosje</string>
+    <string name="compare_same_short">I njëjtë</string>
 </resources>

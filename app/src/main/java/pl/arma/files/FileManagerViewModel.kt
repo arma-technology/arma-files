@@ -44,6 +44,7 @@ import pl.arma.files.net.DiscoveredHost
 import pl.arma.files.net.LanScanner
 import pl.arma.files.net.RemoteAccount
 import pl.arma.files.net.RemoteType
+import pl.arma.files.ops.ConflictAction
 import pl.arma.files.ops.ConflictDecision
 import pl.arma.files.ops.Operation
 import pl.arma.files.ops.PaneRules
@@ -693,6 +694,29 @@ class FileManagerViewModel(app: Application) : AndroidViewModel(app) {
         enqueue(kind, items, target)
     }
 
+    /** Foldery obu paneli do porównania: lewy (aktywny) i prawy; null, gdy któregoś brak. */
+    fun panesToCompare(): Pair<Uri, Uri>? {
+        val left = active().currentDir ?: return null
+        val right = secondary()?.currentDir ?: return null
+        return left to right
+    }
+
+    suspend fun compareFolders(left: Uri, right: Uri, onProgress: (Int) -> Unit): Result<FolderCompare.Result> =
+        withContext(Dispatchers.IO) {
+            runCatching { FolderCompare { repo.listChildren(it) }.compare(left, right, onProgress) }
+        }
+
+    /**
+     * Kopiuje wybrane wiersze porównania w jedną stronę; starsza wersja po
+     * drugiej stronie jest zastępowana bez pytania — to właśnie wybrano.
+     */
+    fun copyCompared(rows: List<FolderCompare.Row>, toRight: Boolean) {
+        rows.groupBy { if (toRight) it.rightParent else it.leftParent }.forEach { (target, group) ->
+            val sources = group.mapNotNull { if (toRight) it.left else it.right }
+            if (sources.isNotEmpty()) enqueue(OperationKind.COPY, sources, target, conflictPolicy = ConflictAction.REPLACE)
+        }
+    }
+
     fun openDirectoryInSecondary(item: FileItem) {
         val pane = secondary() ?: return
         pane.rememberPlace()
@@ -1286,9 +1310,10 @@ class FileManagerViewModel(app: Application) : AndroidViewModel(app) {
         kind: OperationKind,
         items: List<FileItem>,
         target: Uri?,
-        trashSources: List<FileItem>? = null
+        trashSources: List<FileItem>? = null,
+        conflictPolicy: ConflictAction? = null
     ): String {
-        val id = engine.enqueue(kind, items, target)
+        val id = engine.enqueue(kind, items, target, conflictPolicy)
         // Start z widocznego ekranu, bo tylko wtedy Android 12+ pozwala
         // podnieść usługę pierwszoplanową.
         FileOperationService.start(getApplication())

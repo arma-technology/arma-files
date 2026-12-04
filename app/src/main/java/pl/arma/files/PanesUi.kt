@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.DriveFileMove
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +51,8 @@ fun SecondaryPane(
     onMoveHere: () -> Unit,
     onSwap: () -> Unit,
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCompare: (() -> Unit)? = null
 ) {
     Surface(
         modifier = modifier,
@@ -70,6 +72,9 @@ fun SecondaryPane(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
+                if (onCompare != null && dir != null) {
+                    IconButton(onClick = onCompare) { Icon(Icons.Default.CompareArrows, stringResource(R.string.panes_compare)) }
+                }
                 IconButton(onClick = onSwap) { Icon(Icons.Default.SwapHoriz, stringResource(R.string.panes_swap)) }
                 IconButton(onClick = onClose) { Icon(Icons.Default.Close, stringResource(R.string.panes_close)) }
             }

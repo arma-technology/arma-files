@@ -248,6 +248,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
     val searchStatus by vm.searchStatus.collectAsStateWithLifecycle()
     var conflictsOf by remember { mutableStateOf<String?>(null) }
     var offlineTool by remember { mutableStateOf<Pair<String, OfflineTool>?>(null) }
+    var compareDirs by remember { mutableStateOf<Pair<Uri, Uri>?>(null) }
     val secondaryFiles by vm.secondaryFiles.collectAsStateWithLifecycle()
     val secondaryDir by vm.secondaryDir.collectAsStateWithLifecycle()
     val accountTestResult by vm.accountTestResult.collectAsStateWithLifecycle()
@@ -970,6 +971,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
                 onMoveHere = { vm.sendToOtherPane(selectedItems, move = true); selectedUris = emptySet() },
                 onSwap = vm::swapPanes,
                 onClose = { vm.setDualPane(false) },
+                onCompare = { compareDirs = vm.panesToCompare() },
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
         }
@@ -1261,6 +1263,8 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
 
     val identityChange by vm.identityChange.collectAsStateWithLifecycle()
     identityChange?.let { change -> IdentityChangeDialog(change, onTrust = vm::trustIdentity, onReject = vm::rejectIdentity) }
+
+    compareDirs?.let { (left, right) -> FolderCompareDialog(left, right, vm, onDismiss = { compareDirs = null }) }
 
     offlineTool?.let { (id, tool) ->
         val entry = offlineEntries.firstOrNull { it.id == id }

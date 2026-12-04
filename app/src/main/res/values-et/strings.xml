@@ -604,4 +604,21 @@ valides ülal ribal vahelehe.</string>
         <item quantity="one">%1$d fail</item>
         <item quantity="other">%1$d faili</item>
     </plurals>
+    <string name="panes_compare">Võrdle paane</string>
+    <string name="compare_title">Kaustade võrdlus</string>
+    <string name="compare_progress">Võrreldud: %1$d</string>
+    <string name="compare_failed">Võrdlemine ebaõnnestus: %1$s</string>
+    <string name="compare_truncated">Peatatud pärast %1$d üksust — ülejäänu võrdle väiksemas kaustas.</string>
+    <string name="compare_identical">Kaustad on samad (faile: %1$d).</string>
+    <string name="compare_copy_left">Kopeeri (%1$d)</string>
+    <string name="compare_copy_right">Kopeeri (%1$d)</string>
+    <string name="compare_same">Samad: %1$d</string>
+    <string name="compare_folder">kaust</string>
+    <string name="compare_only_left">Ainult vasakul</string>
+    <string name="compare_only_right">Ainult paremal</string>
+    <string name="compare_newer_left">Vasakul uuem</string>
+    <string name="compare_newer_right">Paremal uuem</string>
+    <string name="compare_different">Erinev suurus</string>
+    <string name="compare_type_mismatch">Fail ja kaust</string>
+    <string name="compare_same_short">Sama</string>
 </resources>

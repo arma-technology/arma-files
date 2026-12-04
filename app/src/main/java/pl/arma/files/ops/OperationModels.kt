@@ -65,7 +65,9 @@ data class Operation(
     val status: OperationStatus = OperationStatus.QUEUED,
     val progress: OperationProgress = OperationProgress(),
     val error: String? = null,
-    val skipped: Int = 0
+    val skipped: Int = 0,
+    /** Z góry podjęta decyzja o konfliktach nazw — bez pytania, np. przy porównaniu folderów. */
+    val conflictPolicy: ConflictAction? = null
 ) {
     val label: String
         get() = when (kind) {

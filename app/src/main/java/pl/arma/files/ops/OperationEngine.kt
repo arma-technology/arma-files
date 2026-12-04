@@ -56,13 +56,15 @@ class OperationEngine(
     fun enqueue(
         kind: OperationKind,
         sources: List<FileItem>,
-        targetParent: Uri?
+        targetParent: Uri?,
+        conflictPolicy: ConflictAction? = null
     ): String {
         val operation = Operation(
             id = UUID.randomUUID().toString(),
             kind = kind,
             sources = sources,
-            targetParent = targetParent
+            targetParent = targetParent,
+            conflictPolicy = conflictPolicy
         )
         _operations.update { it + operation }
         startWorker()
@@ -124,7 +126,7 @@ class OperationEngine(
         val operation = _operations.value.firstOrNull { it.id == id } ?: return
         patch(id) { it.copy(status = OperationStatus.RUNNING) }
 
-        val context = RunContext(id, operation.kind)
+        val context = RunContext(id, operation.kind, operation.conflictPolicy)
         val startedAt = now()
         try {
             val plan = plan(operation.sources)
@@ -395,12 +397,12 @@ class OperationEngine(
      * Stan jednego uruchomienia: pamięć nazw zajętych w katalogach docelowych,
      * decyzja „zastosuj do wszystkich" i lista par źródło→cel do cofania.
      */
-    private inner class RunContext(val operationId: String, val kind: OperationKind) {
+    private inner class RunContext(val operationId: String, val kind: OperationKind, policy: ConflictAction? = null) {
         val pairs = mutableListOf<Pair<String, String>>()
         /** Elementy utworzone w katalogu docelowym — do sprzątania po przerwaniu. */
         val created = mutableListOf<FileItem>()
         var skipped = 0
-        private var blanket: ConflictAction? = null
+        private var blanket: ConflictAction? = policy
         private val names = mutableMapOf<String, MutableMap<String, FileItem>>()
 
         suspend fun namesIn(parent: Uri): Map<String, FileItem> = names.getOrPut(parent.toString()) {
