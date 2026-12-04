@@ -24,6 +24,11 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.AddLocationAlt
 import androidx.compose.material.icons.filled.OpenWith
 import androidx.compose.material.icons.filled.Close
+import kotlin.math.abs
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.CropSquare
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.ui.graphics.asImageBitmap
@@ -211,6 +216,12 @@ internal fun DrawScope.drawCursor(
     val at = p.toScreen(cursor.page, cursor.snap.x, cursor.snap.y)
 
     val first = state.firstPoint
+    if (first != null && state.placement == Placement.RECTANGLE && first.page == cursor.page) {
+        // Podgląd zakreślenia od pierwszego narożnika do celownika.
+        val a = p.toScreen(first.page, first.snap.x, first.snap.y)
+        val color = Color(0xFF000000 or state.rectangleColor.toLong())
+        drawRect(color, Offset(minOf(a.x, at.x), minOf(a.y, at.y)), Size(abs(at.x - a.x), abs(at.y - a.y)), style = Stroke(2.dp.toPx()))
+    }
     if (first != null && state.placement == Placement.MEASURE) {
         val a = p.toScreen(first.page, first.snap.x, first.snap.y)
         val guide = state.guide?.takeIf { it.page == first.page && state.pickingGuide == null }
@@ -780,6 +791,75 @@ internal fun CommentMovePanel(enabled: Boolean, onCancel: () -> Unit, onMove: ()
                 Icon(Icons.Default.OpenWith, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.viewer_move_here), maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Zakreślenie obszaru: dwa narożniki wskazane celownikiem, kolor i opcjonalny opis. */
+@Composable
+internal fun RectanglePanel(
+    state: SheetViewerState,
+    document: SheetDocument,
+    cursor: PagePoint?,
+    scope: kotlinx.coroutines.CoroutineScope,
+    onDone: () -> Unit
+) {
+    val context = LocalContext.current
+    var text by remember { mutableStateOf("") }
+    val first = state.firstPoint
+    Column(
+        Modifier.widthIn(max = 560.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(
+            stringResource(if (first == null) R.string.viewer_rect_first else R.string.viewer_rect_second),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            RECTANGLE_COLORS.forEach { rgb ->
+                val selected = state.rectangleColor == rgb
+                Box(
+                    Modifier
+                        .size(if (selected) 30.dp else 24.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF000000 or rgb.toLong()))
+                        .clickable { state.rectangleColor = rgb }
+                )
+            }
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it },
+                placeholder = { Text(stringResource(R.string.viewer_rect_note)) },
+                singleLine = true,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onDone) { Text(stringResource(R.string.viewer_cancel)) }
+            Spacer(Modifier.weight(1f))
+            Button(
+                onClick = {
+                    val point = cursor ?: return@Button
+                    if (first == null || first.page != point.page) {
+                        state.firstPoint = point
+                    } else {
+                        val color = state.rectangleColor
+                        val author = ViewerPreferences.author(context)
+                        scope.launch {
+                            runCatching { document.addRectangle(point.page, first.snap.x, first.snap.y, point.snap.x, point.snap.y, color, text.trim(), author) }
+                                .onSuccess { state.message = context.getString(R.string.viewer_comment_added) }
+                                .onFailure { state.message = context.getString(R.string.viewer_comment_failed, it.message.orEmpty()) }
+                        }
+                        onDone()
+                    }
+                },
+                enabled = cursor != null
+            ) {
+                Icon(Icons.Default.CropSquare, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(if (first == null) R.string.viewer_rect_corner1 else R.string.viewer_rect_corner2), maxLines = 1)
             }
         }
     }

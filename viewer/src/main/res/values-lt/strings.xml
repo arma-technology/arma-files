@@ -181,4 +181,15 @@
     <string name="viewer_photo_remove">Pašalinti nuotrauką</string>
     <string name="viewer_photo_show">Rodyti nuotrauką</string>
     <string name="viewer_photo_missing">Nepavyko nuskaityti nuotraukos</string>
+    <string name="viewer_reply_hint">Atsakymas…</string>
+    <string name="viewer_reply_send">Siųsti</string>
+    <string name="viewer_reply">Atsakyti</string>
+    <string name="viewer_resolved">Išspręsta</string>
+    <string name="viewer_hide_resolved">Slėpti išspręstus</string>
+    <string name="viewer_add_rectangle">Pažymėti sritį</string>
+    <string name="viewer_rect_first">Nutaikykite taikiklį į pirmąjį kampą</string>
+    <string name="viewer_rect_second">Nutaikykite taikiklį į priešingą kampą</string>
+    <string name="viewer_rect_note">Pastaba (neprivaloma)</string>
+    <string name="viewer_rect_corner1">Pirmas kampas</string>
+    <string name="viewer_rect_corner2">Priešingas kampas</string>
 </resources>

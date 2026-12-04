@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Fénykép eltávolítása</string>
     <string name="viewer_photo_show">Fénykép megjelenítése</string>
     <string name="viewer_photo_missing">A fénykép nem olvasható</string>
+    <string name="viewer_reply_hint">Válasz…</string>
+    <string name="viewer_reply_send">Küldés</string>
+    <string name="viewer_reply">Válasz</string>
+    <string name="viewer_resolved">Elintézve</string>
+    <string name="viewer_hide_resolved">Elintézettek elrejtése</string>
+    <string name="viewer_add_rectangle">Terület kijelölése</string>
+    <string name="viewer_rect_first">Állítsd a célkeresztet az első sarokra</string>
+    <string name="viewer_rect_second">Állítsd a célkeresztet a szemközti sarokra</string>
+    <string name="viewer_rect_note">Megjegyzés (nem kötelező)</string>
+    <string name="viewer_rect_corner1">Első sarok</string>
+    <string name="viewer_rect_corner2">Szemközti sarok</string>
 </resources>

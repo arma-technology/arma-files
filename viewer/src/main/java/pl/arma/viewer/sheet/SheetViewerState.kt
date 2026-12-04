@@ -28,7 +28,7 @@ internal class SheetDetail(val image: ImageBitmap, val region: RenderBudget.Regi
 /** Punkt pomiaru razem ze stroną, na której leży. */
 internal data class PagePoint(val page: Int, val snap: SnapResult)
 
-internal enum class Placement { NONE, MEASURE, COMMENT, MOVE_COMMENT }
+internal enum class Placement { NONE, MEASURE, COMMENT, MOVE_COMMENT, RECTANGLE }
 
 internal enum class GuideMode { PARALLEL, PERPENDICULAR }
 
@@ -132,6 +132,8 @@ class SheetViewerState internal constructor() {
     internal var selectedComment by mutableStateOf<String?>(null)
     /** Komentarz przenoszony celownikiem ([Placement.MOVE_COMMENT]). */
     internal var movingComment by mutableStateOf<String?>(null)
+    /** Kolor zakreślenia prostokątem (RGB). */
+    internal var rectangleColor by mutableIntStateOf(RECTANGLE_COLORS.first())
     internal var message by mutableStateOf<String?>(null)
 
     /** Skala obowiązująca na stronie: wybrana, wykryta, albo ostatnio użyta. */
@@ -174,3 +176,6 @@ fun rememberSheetViewerState(key: Any, open: suspend (Context) -> SheetDocument)
     }
     return state
 }
+
+/** Kolory zakreśleń: czerwony, pomarańczowy, niebieski, zielony. */
+internal val RECTANGLE_COLORS = listOf(0xE53935, 0xFB8C00, 0x1E88E5, 0x43A047)

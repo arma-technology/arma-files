@@ -180,4 +180,15 @@
     <string name="viewer_photo_remove">Elimină fotografia</string>
     <string name="viewer_photo_show">Arată fotografia</string>
     <string name="viewer_photo_missing">Fotografia nu a putut fi citită</string>
+    <string name="viewer_reply_hint">Răspuns…</string>
+    <string name="viewer_reply_send">Trimite</string>
+    <string name="viewer_reply">Răspunde</string>
+    <string name="viewer_resolved">Rezolvat</string>
+    <string name="viewer_hide_resolved">Ascunde rezolvatele</string>
+    <string name="viewer_add_rectangle">Marchează o zonă</string>
+    <string name="viewer_rect_first">Țintește cu cătarea primul colț</string>
+    <string name="viewer_rect_second">Țintește cu cătarea colțul opus</string>
+    <string name="viewer_rect_note">Notă (opțional)</string>
+    <string name="viewer_rect_corner1">Primul colț</string>
+    <string name="viewer_rect_corner2">Colțul opus</string>
 </resources>

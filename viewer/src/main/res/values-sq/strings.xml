@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Hiq foton</string>
     <string name="viewer_photo_show">Shfaq foton</string>
     <string name="viewer_photo_missing">Fotoja nuk u lexua</string>
+    <string name="viewer_reply_hint">Përgjigje…</string>
+    <string name="viewer_reply_send">Dërgo</string>
+    <string name="viewer_reply">Përgjigju</string>
+    <string name="viewer_resolved">E zgjidhur</string>
+    <string name="viewer_hide_resolved">Fshih të zgjidhurat</string>
+    <string name="viewer_add_rectangle">Shëno një zonë</string>
+    <string name="viewer_rect_first">Vendos shënjestrën te këndi i parë</string>
+    <string name="viewer_rect_second">Vendos shënjestrën te këndi i kundërt</string>
+    <string name="viewer_rect_note">Shënim (opsional)</string>
+    <string name="viewer_rect_corner1">Këndi i parë</string>
+    <string name="viewer_rect_corner2">Këndi i kundërt</string>
 </resources>

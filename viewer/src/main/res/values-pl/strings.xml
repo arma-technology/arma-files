@@ -181,4 +181,15 @@
     <string name="viewer_photo_remove">Usuń zdjęcie</string>
     <string name="viewer_photo_show">Pokaż zdjęcie</string>
     <string name="viewer_photo_missing">Nie udało się odczytać zdjęcia</string>
+    <string name="viewer_reply_hint">Odpowiedź…</string>
+    <string name="viewer_reply_send">Wyślij</string>
+    <string name="viewer_reply">Odpowiedz</string>
+    <string name="viewer_resolved">Załatwione</string>
+    <string name="viewer_hide_resolved">Ukryj załatwione</string>
+    <string name="viewer_add_rectangle">Zakreśl obszar</string>
+    <string name="viewer_rect_first">Ustaw celownik w pierwszym narożniku</string>
+    <string name="viewer_rect_second">Ustaw celownik w przeciwległym narożniku</string>
+    <string name="viewer_rect_note">Opis (opcjonalnie)</string>
+    <string name="viewer_rect_corner1">Pierwszy narożnik</string>
+    <string name="viewer_rect_corner2">Przeciwległy narożnik</string>
 </resources>

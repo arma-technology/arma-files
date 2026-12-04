@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Foto entfernen</string>
     <string name="viewer_photo_show">Foto anzeigen</string>
     <string name="viewer_photo_missing">Foto konnte nicht gelesen werden</string>
+    <string name="viewer_reply_hint">Antwort…</string>
+    <string name="viewer_reply_send">Senden</string>
+    <string name="viewer_reply">Antworten</string>
+    <string name="viewer_resolved">Erledigt</string>
+    <string name="viewer_hide_resolved">Erledigte ausblenden</string>
+    <string name="viewer_add_rectangle">Bereich markieren</string>
+    <string name="viewer_rect_first">Fadenkreuz auf die erste Ecke setzen</string>
+    <string name="viewer_rect_second">Fadenkreuz auf die gegenüberliegende Ecke setzen</string>
+    <string name="viewer_rect_note">Notiz (optional)</string>
+    <string name="viewer_rect_corner1">Erste Ecke</string>
+    <string name="viewer_rect_corner2">Gegenüberliegende Ecke</string>
 </resources>

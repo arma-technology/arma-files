@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Отстрани ја фотографијата</string>
     <string name="viewer_photo_show">Прикажи ја фотографијата</string>
     <string name="viewer_photo_missing">Фотографијата не може да се прочита</string>
+    <string name="viewer_reply_hint">Одговор…</string>
+    <string name="viewer_reply_send">Испрати</string>
+    <string name="viewer_reply">Одговори</string>
+    <string name="viewer_resolved">Решено</string>
+    <string name="viewer_hide_resolved">Скриј ги решените</string>
+    <string name="viewer_add_rectangle">Означи област</string>
+    <string name="viewer_rect_first">Поставете го нишанот на првиот агол</string>
+    <string name="viewer_rect_second">Поставете го нишанот на спротивниот агол</string>
+    <string name="viewer_rect_note">Белешка (опционално)</string>
+    <string name="viewer_rect_corner1">Прв агол</string>
+    <string name="viewer_rect_corner2">Спротивен агол</string>
 </resources>

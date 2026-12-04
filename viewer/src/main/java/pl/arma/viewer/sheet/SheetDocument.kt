@@ -75,6 +75,19 @@ interface SheetDocument : Closeable {
         throw UnsupportedOperationException()
     }
 
+    suspend fun addReply(parentId: String, text: String, author: String) {
+        throw UnsupportedOperationException()
+    }
+
+    suspend fun setResolved(id: String, resolved: Boolean, author: String) {
+        throw UnsupportedOperationException()
+    }
+
+    /** Prostokąt w kolorze [color] (RGB) między dwoma punktami strony. */
+    suspend fun addRectangle(page: Int, x1: Float, y1: Float, x2: Float, y2: Float, color: Int, text: String, author: String) {
+        throw UnsupportedOperationException()
+    }
+
     /** Obraz zdjęcia przypiętego jako komentarz [id]. */
     suspend fun commentImage(id: String): android.graphics.Bitmap? = null
 
@@ -134,5 +147,11 @@ data class SheetComment(
     /** Dodany w tej sesji i jeszcze niezapisany. */
     val pending: Boolean = false,
     /** Zdjęcie przypięte do rysunku. */
-    val photo: Boolean = false
+    val photo: Boolean = false,
+    /** Odpowiedź w wątku komentarza o tym identyfikatorze. */
+    val replyTo: String? = null,
+    /** Ukryty wpis stanu (np. „załatwione”) — nie pokazuje się jako komentarz. */
+    val status: Boolean = false,
+    /** Komentarz oznaczony jako załatwiony. */
+    val resolved: Boolean = false
 )

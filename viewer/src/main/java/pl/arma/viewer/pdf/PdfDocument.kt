@@ -232,6 +232,19 @@ class PdfDocument private constructor(
 
     override suspend fun commentImage(id: String): android.graphics.Bitmap? = structure.commentImage(id)
 
+    override suspend fun addReply(parentId: String, text: String, author: String) {
+        structure.addReply(parentId, text, author)
+    }
+
+    override suspend fun setResolved(id: String, resolved: Boolean, author: String) {
+        structure.setResolved(id, resolved, author)
+    }
+
+    override suspend fun addRectangle(page: Int, x1: Float, y1: Float, x2: Float, y2: Float, color: Int, text: String, author: String) {
+        structure.addRectangle(page, x1, y1, x2, y2, color, text, author)
+        refreshRendering()
+    }
+
     override suspend fun deleteComment(id: String) {
         structure.deleteComment(id)
         refreshRendering()

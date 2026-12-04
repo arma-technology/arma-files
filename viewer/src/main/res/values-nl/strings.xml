@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Foto verwijderen</string>
     <string name="viewer_photo_show">Foto tonen</string>
     <string name="viewer_photo_missing">Foto kon niet worden gelezen</string>
+    <string name="viewer_reply_hint">Antwoord…</string>
+    <string name="viewer_reply_send">Versturen</string>
+    <string name="viewer_reply">Antwoorden</string>
+    <string name="viewer_resolved">Afgehandeld</string>
+    <string name="viewer_hide_resolved">Afgehandelde verbergen</string>
+    <string name="viewer_add_rectangle">Gebied markeren</string>
+    <string name="viewer_rect_first">Richt het vizier op de eerste hoek</string>
+    <string name="viewer_rect_second">Richt het vizier op de tegenoverliggende hoek</string>
+    <string name="viewer_rect_note">Notitie (optioneel)</string>
+    <string name="viewer_rect_corner1">Eerste hoek</string>
+    <string name="viewer_rect_corner2">Tegenoverliggende hoek</string>
 </resources>

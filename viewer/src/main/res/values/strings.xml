@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Remove photo</string>
     <string name="viewer_photo_show">Show photo</string>
     <string name="viewer_photo_missing">Could not read the photo</string>
+    <string name="viewer_reply_hint">Reply…</string>
+    <string name="viewer_reply_send">Send</string>
+    <string name="viewer_reply">Reply</string>
+    <string name="viewer_resolved">Resolved</string>
+    <string name="viewer_hide_resolved">Hide resolved</string>
+    <string name="viewer_add_rectangle">Mark an area</string>
+    <string name="viewer_rect_first">Aim the crosshair at the first corner</string>
+    <string name="viewer_rect_second">Aim the crosshair at the opposite corner</string>
+    <string name="viewer_rect_note">Note (optional)</string>
+    <string name="viewer_rect_corner1">First corner</string>
+    <string name="viewer_rect_corner2">Opposite corner</string>
 </resources>

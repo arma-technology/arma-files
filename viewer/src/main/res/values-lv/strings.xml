@@ -180,4 +180,15 @@
     <string name="viewer_photo_remove">Noņemt fotoattēlu</string>
     <string name="viewer_photo_show">Rādīt fotoattēlu</string>
     <string name="viewer_photo_missing">Neizdevās nolasīt fotoattēlu</string>
+    <string name="viewer_reply_hint">Atbilde…</string>
+    <string name="viewer_reply_send">Sūtīt</string>
+    <string name="viewer_reply">Atbildēt</string>
+    <string name="viewer_resolved">Atrisināts</string>
+    <string name="viewer_hide_resolved">Slēpt atrisinātos</string>
+    <string name="viewer_add_rectangle">Iezīmēt apgabalu</string>
+    <string name="viewer_rect_first">Novietojiet mērķekli pirmajā stūrī</string>
+    <string name="viewer_rect_second">Novietojiet mērķekli pretējā stūrī</string>
+    <string name="viewer_rect_note">Piezīme (nav obligāta)</string>
+    <string name="viewer_rect_corner1">Pirmais stūris</string>
+    <string name="viewer_rect_corner2">Pretējais stūris</string>
 </resources>

@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Eemalda foto</string>
     <string name="viewer_photo_show">Näita fotot</string>
     <string name="viewer_photo_missing">Fotot ei õnnestunud lugeda</string>
+    <string name="viewer_reply_hint">Vastus…</string>
+    <string name="viewer_reply_send">Saada</string>
+    <string name="viewer_reply">Vasta</string>
+    <string name="viewer_resolved">Lahendatud</string>
+    <string name="viewer_hide_resolved">Peida lahendatud</string>
+    <string name="viewer_add_rectangle">Märgi ala</string>
+    <string name="viewer_rect_first">Suuna sihik esimesse nurka</string>
+    <string name="viewer_rect_second">Suuna sihik vastasnurka</string>
+    <string name="viewer_rect_note">Märkus (valikuline)</string>
+    <string name="viewer_rect_corner1">Esimene nurk</string>
+    <string name="viewer_rect_corner2">Vastasnurk</string>
 </resources>

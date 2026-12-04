@@ -180,4 +180,15 @@
     <string name="viewer_photo_remove">Ukloni fotografiju</string>
     <string name="viewer_photo_show">Prikaži fotografiju</string>
     <string name="viewer_photo_missing">Fotografija se ne može pročitati</string>
+    <string name="viewer_reply_hint">Odgovor…</string>
+    <string name="viewer_reply_send">Pošalji</string>
+    <string name="viewer_reply">Odgovori</string>
+    <string name="viewer_resolved">Riješeno</string>
+    <string name="viewer_hide_resolved">Sakrij riješene</string>
+    <string name="viewer_add_rectangle">Označi područje</string>
+    <string name="viewer_rect_first">Postavite nišan na prvi kut</string>
+    <string name="viewer_rect_second">Postavite nišan na suprotni kut</string>
+    <string name="viewer_rect_note">Napomena (neobavezno)</string>
+    <string name="viewer_rect_corner1">Prvi kut</string>
+    <string name="viewer_rect_corner2">Suprotni kut</string>
 </resources>

@@ -26,10 +26,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddComment
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CropSquare
+import androidx.compose.material3.FilterChip
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.OpenWith
 import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.automirrored.filled.Reply
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -39,6 +43,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.draw.scale
+import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -103,8 +109,14 @@ private fun CommentsPanel(
     comments: List<SheetComment>,
     onShowComment: (SheetComment) -> Unit
 ) {
+    val top = comments.filter { it.replyTo == null && !it.status }
+    val replyCount = comments.filter { it.replyTo != null && !it.status }.groupingBy { it.replyTo }.eachCount()
+    val authors = top.mapNotNull { it.author }.distinct().sorted()
+    var author by remember { mutableStateOf<String?>(null) }
+    var hideResolved by remember { mutableStateOf(false) }
+    val shown = top.filter { (author == null || it.author == author) && !(hideResolved && it.resolved) }
     Column(Modifier.fillMaxHeight()) {
-        PanelHeader(stringResource(R.string.viewer_comments_count, comments.size), onClose = { state.commentsOpen = false })
+        PanelHeader(stringResource(R.string.viewer_comments_count, top.size), onClose = { state.commentsOpen = false })
         if (document.canAnnotate) {
             TextButton(
                 onClick = {
@@ -117,9 +129,42 @@ private fun CommentsPanel(
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.viewer_add_comment))
             }
+            TextButton(
+                onClick = {
+                    state.commentsOpen = false
+                    state.startPlacement(Placement.RECTANGLE)
+                },
+                modifier = Modifier.padding(horizontal = 8.dp)
+            ) {
+                Icon(Icons.Default.CropSquare, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.viewer_add_rectangle))
+            }
+        }
+        // Filtr po autorze i ukrywanie załatwionych — przy uwagach od kilku osób.
+        if (authors.size > 1 || top.any { it.resolved }) {
+            androidx.compose.foundation.lazy.LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+            ) {
+                if (top.any { it.resolved }) {
+                    item {
+                        FilterChip(
+                            selected = hideResolved,
+                            onClick = { hideResolved = !hideResolved },
+                            label = { Text(stringResource(R.string.viewer_hide_resolved)) }
+                        )
+                    }
+                }
+                if (authors.size > 1) {
+                    items(authors) { name ->
+                        FilterChip(selected = author == name, onClick = { author = if (author == name) null else name }, label = { Text(name) })
+                    }
+                }
+            }
         }
         HorizontalDivider()
-        if (comments.isEmpty()) {
+        if (shown.isEmpty()) {
             Text(
                 stringResource(R.string.viewer_no_comments),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -127,7 +172,7 @@ private fun CommentsPanel(
             )
         }
         LazyColumn(Modifier.fillMaxWidth()) {
-            items(comments, key = { it.id }) { comment ->
+            items(shown, key = { it.id }) { comment ->
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -145,6 +190,15 @@ private fun CommentsPanel(
                         )
                         if (comment.pending) {
                             Text(stringResource(R.string.viewer_unsaved), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+                        }
+                        replyCount[comment.id]?.let { count ->
+                            Spacer(Modifier.width(6.dp))
+                            Icon(Icons.AutoMirrored.Filled.Reply, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(count.toString(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (comment.resolved) {
+                            Spacer(Modifier.width(6.dp))
+                            Icon(Icons.Default.CheckCircle, stringResource(R.string.viewer_resolved), Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
                         }
                     }
                     val meta = listOfNotNull(comment.author, comment.modified).joinToString(" · ")
@@ -216,8 +270,12 @@ internal fun CommentBubble(
     onMove: () -> Unit,
     onDelete: () -> Unit,
     onDismiss: () -> Unit,
-    onShowPhoto: () -> Unit = {}
+    onShowPhoto: () -> Unit = {},
+    replies: List<SheetComment> = emptyList(),
+    onReply: ((String) -> Unit)? = null,
+    onResolved: ((Boolean) -> Unit)? = null
 ) {
+    var reply by remember(comment.id) { mutableStateOf<String?>(null) }
     Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.BottomCenter) {
         Surface(
             shape = RoundedCornerShape(16.dp),
@@ -241,11 +299,54 @@ internal fun CommentBubble(
                     }
                     IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, stringResource(R.string.viewer_close)) }
                 }
-                Text(
-                    comment.text ?: stringResource(R.string.viewer_no_content),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())
-                )
+                Column(Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(comment.text ?: stringResource(R.string.viewer_no_content), style = MaterialTheme.typography.bodyMedium)
+                    // Wątek: odpowiedzi pod komentarzem, z autorem i datą.
+                    replies.forEach { r ->
+                        Row {
+                            Spacer(Modifier.width(12.dp))
+                            Column {
+                                Text(
+                                    listOfNotNull(r.author, r.modified).joinToString(" · "),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(r.text.orEmpty(), style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+                val draft = reply
+                if (draft != null && onReply != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        OutlinedTextField(
+                            value = draft,
+                            onValueChange = { reply = it },
+                            placeholder = { Text(stringResource(R.string.viewer_reply_hint)) },
+                            maxLines = 3,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(onClick = { onReply(draft.trim()); reply = null }, enabled = draft.isNotBlank()) {
+                            Text(stringResource(R.string.viewer_reply_send))
+                        }
+                    }
+                } else if (onReply != null || onResolved != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (onReply != null) {
+                            TextButton(onClick = { reply = "" }) {
+                                Icon(Icons.AutoMirrored.Filled.Reply, null, Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(stringResource(R.string.viewer_reply))
+                            }
+                        }
+                        Spacer(Modifier.weight(1f))
+                        if (onResolved != null) {
+                            Text(stringResource(R.string.viewer_resolved), style = MaterialTheme.typography.labelLarge)
+                            Spacer(Modifier.width(6.dp))
+                            Switch(checked = comment.resolved, onCheckedChange = onResolved, modifier = Modifier.scale(.8f))
+                        }
+                    }
+                }
             }
         }
     }

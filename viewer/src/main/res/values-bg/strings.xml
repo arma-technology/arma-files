@@ -179,4 +179,15 @@
     <string name="viewer_photo_remove">Премахни снимката</string>
     <string name="viewer_photo_show">Покажи снимката</string>
     <string name="viewer_photo_missing">Снимката не може да бъде прочетена</string>
+    <string name="viewer_reply_hint">Отговор…</string>
+    <string name="viewer_reply_send">Изпрати</string>
+    <string name="viewer_reply">Отговори</string>
+    <string name="viewer_resolved">Решено</string>
+    <string name="viewer_hide_resolved">Скрий решените</string>
+    <string name="viewer_add_rectangle">Огради област</string>
+    <string name="viewer_rect_first">Насочете мерника към първия ъгъл</string>
+    <string name="viewer_rect_second">Насочете мерника към срещуположния ъгъл</string>
+    <string name="viewer_rect_note">Бележка (по избор)</string>
+    <string name="viewer_rect_corner1">Първи ъгъл</string>
+    <string name="viewer_rect_corner2">Срещуположен ъгъл</string>
 </resources>

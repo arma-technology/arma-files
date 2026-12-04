@@ -181,4 +181,15 @@
     <string name="viewer_photo_remove">Odstrani fotografijo</string>
     <string name="viewer_photo_show">Pokaži fotografijo</string>
     <string name="viewer_photo_missing">Fotografije ni bilo mogoče prebrati</string>
+    <string name="viewer_reply_hint">Odgovor…</string>
+    <string name="viewer_reply_send">Pošlji</string>
+    <string name="viewer_reply">Odgovori</string>
+    <string name="viewer_resolved">Rešeno</string>
+    <string name="viewer_hide_resolved">Skrij rešene</string>
+    <string name="viewer_add_rectangle">Označi območje</string>
+    <string name="viewer_rect_first">Merek postavite v prvi kot</string>
+    <string name="viewer_rect_second">Merek postavite v nasprotni kot</string>
+    <string name="viewer_rect_note">Opomba (neobvezno)</string>
+    <string name="viewer_rect_corner1">Prvi kot</string>
+    <string name="viewer_rect_corner2">Nasprotni kot</string>
 </resources>

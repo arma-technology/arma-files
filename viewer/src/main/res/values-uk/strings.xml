@@ -181,4 +181,15 @@
     <string name="viewer_photo_remove">Прибрати фото</string>
     <string name="viewer_photo_show">Показати фото</string>
     <string name="viewer_photo_missing">Не вдалося прочитати фото</string>
+    <string name="viewer_reply_hint">Відповідь…</string>
+    <string name="viewer_reply_send">Надіслати</string>
+    <string name="viewer_reply">Відповісти</string>
+    <string name="viewer_resolved">Вирішено</string>
+    <string name="viewer_hide_resolved">Сховати вирішені</string>
+    <string name="viewer_add_rectangle">Виділити ділянку</string>
+    <string name="viewer_rect_first">Наведіть приціл на перший кут</string>
+    <string name="viewer_rect_second">Наведіть приціл на протилежний кут</string>
+    <string name="viewer_rect_note">Примітка (необов’язково)</string>
+    <string name="viewer_rect_corner1">Перший кут</string>
+    <string name="viewer_rect_corner2">Протилежний кут</string>
 </resources>

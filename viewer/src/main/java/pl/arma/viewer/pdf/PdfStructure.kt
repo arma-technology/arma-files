@@ -25,6 +25,7 @@ import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationMarkup
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationText
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDBorderStyleDictionary
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationRubberStamp
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationSquareCircle
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAppearanceDictionary
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAppearanceStream
 import com.tom_roush.pdfbox.pdmodel.PDResources
@@ -112,6 +113,19 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
     private fun refreshComments(d: PDDocument) {
         annotationsById.clear()
         val list = mutableListOf<SheetComment>()
+        // Stan „załatwione” to osobna, ukryta odpowiedź ze /StateModel /Review
+        // (jak w Acrobacie); liczy się ostatnia według daty.
+        val states = HashMap<COSDictionary, Pair<Long, String>>()
+        d.pages.forEach { page ->
+            for (annotation in runCatching { page.annotations }.getOrDefault(emptyList())) {
+                val parent = replyParent(annotation) ?: continue
+                val state = statusOf(annotation) ?: continue
+                // Daty PDF „D:RRRRMMDDGGmmSS” porównują się jako liczby.
+                val time = annotation.modifiedDate?.filter { it.isDigit() }?.take(14)?.toLongOrNull() ?: 0L
+                val previous = states[parent]
+                if (previous == null || time >= previous.first) states[parent] = time to state
+            }
+        }
         d.pages.forEachIndexed { pageIndex, page ->
             val frame = frames[pageIndex]
             for (annotation in runCatching { page.annotations }.getOrDefault(emptyList())) {
@@ -131,7 +145,10 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
                         ?: (annotation as? PDAnnotationMarkup)?.subject?.takeIf { it.isNotBlank() },
                     modified = formatPdfDate(annotation.modifiedDate),
                     pending = id in pendingIds,
-                    photo = isPhoto(annotation)
+                    photo = isPhoto(annotation),
+                    replyTo = replyParent(annotation)?.let { identityIds.getOrPut(it) { "c${nextId++}" } },
+                    status = statusOf(annotation) != null,
+                    resolved = states[annotation.cosObject]?.second in RESOLVED_STATES
                 )
             }
         }
@@ -225,6 +242,79 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
 
     private fun isPhoto(annotation: PDAnnotation): Boolean = annotation.cosObject.getBoolean(PHOTO_KEY, false)
 
+    private fun replyParent(annotation: PDAnnotation): COSDictionary? =
+        annotation.cosObject.getDictionaryObject(IRT) as? COSDictionary
+
+    private fun statusOf(annotation: PDAnnotation): String? =
+        if ((annotation.cosObject.getString(STATE_MODEL) ?: annotation.cosObject.getNameAsString(STATE_MODEL)) == null) null
+        else annotation.cosObject.getString(STATE) ?: annotation.cosObject.getNameAsString(STATE)
+
+    /** Odpowiedź w wątku komentarza [parentId] (pole In Reply To, czytane też przez Acrobata). */
+    suspend fun addReply(parentId: String, text: String, author: String) = locked {
+        val d = ensureLoaded()
+        val (pageIndex, parent) = annotationsById[parentId] ?: return@locked
+        val reply = PDAnnotationText().apply {
+            rectangle = parent.rectangle
+            contents = text
+            titlePopup = author
+            creationDate = Calendar.getInstance()
+            setModifiedDate(Calendar.getInstance())
+            cosObject.setItem(IRT, parent.cosObject)
+            cosObject.setName(COSName.getPDFName("RT"), "R")
+        }
+        attach(d, pageIndex, reply)
+    }
+
+    /**
+     * Oznacza komentarz jako załatwiony (albo zdejmuje oznaczenie): ukryta
+     * odpowiedź ze stanem Review/Completed, tak jak zapisuje to Acrobat.
+     */
+    suspend fun setResolved(id: String, resolved: Boolean, author: String) = locked {
+        val d = ensureLoaded()
+        val (pageIndex, parent) = annotationsById[id] ?: return@locked
+        val page = d.getPage(pageIndex)
+        val status = PDAnnotationText().apply {
+            rectangle = parent.rectangle
+            contents = if (resolved) "Completed" else "None"
+            titlePopup = author
+            creationDate = Calendar.getInstance()
+            setModifiedDate(Calendar.getInstance())
+            cosObject.setItem(IRT, parent.cosObject)
+            cosObject.setString(STATE_MODEL, "Review")
+            cosObject.setString(STATE, if (resolved) "Completed" else "None")
+            isHidden = true
+            isNoView = true
+        }
+        page.annotations = page.annotations + status
+        identityIds[status.cosObject] = "c${nextId++}"
+        dirty.value = true
+        refreshComments(d)
+    }
+
+    /** Zakreślenie obszaru prostokątem między punktami ([x1], [y1]) a ([x2], [y2]). */
+    suspend fun addRectangle(page: Int, x1: Float, y1: Float, x2: Float, y2: Float, color: Int, text: String, author: String) = locked {
+        val d = ensureLoaded()
+        val frame = frames[page]
+        val (ax, ay) = frame.fromView(x1, y1)
+        val (bx, by) = frame.fromView(x2, y2)
+        val width = 1.5f
+        val square = PDAnnotationSquareCircle(PDAnnotationSquareCircle.SUB_TYPE_SQUARE).apply {
+            rectangle = PDRectangle(min(ax, bx) - width, min(ay, by) - width, abs(bx - ax) + 2 * width, abs(by - ay) + 2 * width)
+            contents = text
+            titlePopup = author
+            this.color = PDColor(
+                floatArrayOf(((color shr 16) and 0xFF) / 255f, ((color shr 8) and 0xFF) / 255f, (color and 0xFF) / 255f),
+                PDDeviceRGB.INSTANCE
+            )
+            borderStyle = PDBorderStyleDictionary().apply { this.width = width }
+            creationDate = Calendar.getInstance()
+            setModifiedDate(Calendar.getInstance())
+            isPrinted = true
+            constructAppearances(d)
+        }
+        attach(d, page, square)
+    }
+
     suspend fun addMeasurement(measurement: Measurement, caption: String, author: String) = locked {
         val d = ensureLoaded()
         val frame = frames[measurement.page]
@@ -269,7 +359,11 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
         val (pageIndex, annotation) = annotationsById[id] ?: return@locked
         val page = d.getPage(pageIndex)
         val popup = (annotation as? PDAnnotationMarkup)?.popup
-        page.annotations = page.annotations.filterNot { it.cosObject === annotation.cosObject || (popup != null && it.cosObject === popup.cosObject) }
+        page.annotations = page.annotations.filterNot {
+            it.cosObject === annotation.cosObject || (popup != null && it.cosObject === popup.cosObject) ||
+                // Odpowiedzi i stany usuwanego komentarza znikają razem z nim.
+                replyParent(it) === annotation.cosObject
+        }
         pendingIds -= id
         dirty.value = true
         refreshComments(d)
@@ -407,6 +501,8 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
     private fun flattenable(annotation: PDAnnotation, d: PDDocument? = null): Boolean {
         if (annotation is PDAnnotationLink || annotation.subtype == "Popup" || isShxText(annotation)) return false
         if (annotation.isHidden || annotation.isNoView) return false
+        // Odpowiedź należy do wątku komentarza — nie rysuje własnej ikony.
+        if (replyParent(annotation) != null) return false
         if (annotation.normalAppearanceStream != null) return true
         // Część programów zapisuje komentarze bez wyglądu — PdfBox umie go
         // zbudować dla typowych adnotacji.
@@ -696,6 +792,10 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
         private const val PHOTO_MAX = 220f
         /** Własny klucz adnotacji: pieczątka jest zdjęciem z ARMA Files. */
         private val PHOTO_KEY: COSName = COSName.getPDFName("ArmaPhoto")
+        private val IRT: COSName = COSName.getPDFName("IRT")
+        private val STATE_MODEL: COSName = COSName.getPDFName("StateModel")
+        private val STATE: COSName = COSName.getPDFName("State")
+        private val RESOLVED_STATES = setOf("Completed", "Accepted")
         private const val CURVE_STEPS = 8
 
         @Volatile

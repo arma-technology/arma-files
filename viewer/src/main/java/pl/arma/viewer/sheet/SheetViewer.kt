@@ -577,6 +577,8 @@ private fun DocumentView(
     }
 
     val comments by document.comments.collectAsState()
+    // Na rysunku i w liczniku tylko komentarze główne: odpowiedzi i stany należą do wątków.
+    val topComments = remember(comments) { comments.filter { it.replyTo == null && !it.status } }
     val layers by document.layers.collectAsState()
     val dirty by document.dirty.collectAsState()
 
@@ -606,7 +608,7 @@ private fun DocumentView(
             zoomPercent = zoomPercent,
             maxZoomPercent = (maxZoom() * 100).roundToInt(),
             minZoomPercent = (minZoom() * 100).roundToInt(),
-            commentCount = comments.size,
+            commentCount = topComments.size,
             hasLayers = layers.isNotEmpty(),
             dirty = dirty && save != null,
             onPrevious = { showPage(currentPage - 2) },
@@ -769,7 +771,7 @@ private fun DocumentView(
                                                 val hit = projection()?.let { p ->
                                                     val (page, ux, uy) = p.toPage(position.x, position.y)
                                                     val tolerance = with(density) { 12.dp.toPx() } * p.unitsPerPixel(page)
-                                                    comments.lastOrNull { c ->
+                                                    topComments.lastOrNull { c ->
                                                         c.page == page && ux >= c.rect.left - tolerance && ux <= c.rect.right + tolerance &&
                                                             uy >= c.rect.top - tolerance && uy <= c.rect.bottom + tolerance
                                                     }
@@ -830,7 +832,7 @@ private fun DocumentView(
                         }
                     }
                 }
-                drawCommentMarks(p, comments, state.selectedComment, first..last)
+                drawCommentMarks(p, topComments, state.selectedComment, first..last)
                 drawMeasurements(p, state, first..last, overlay)
                 if (state.placement != Placement.NONE) drawCursor(p, state, cursor, pickLine, aimPx(), overlay)
             }
@@ -881,6 +883,13 @@ private fun DocumentView(
                 onClose = { state.startPlacement(Placement.NONE) }
             )
             Placement.COMMENT -> CommentPlacementPanel(
+                state = state,
+                document = document,
+                cursor = cursor,
+                scope = scope,
+                onDone = { state.startPlacement(Placement.NONE) }
+            )
+            Placement.RECTANGLE -> RectanglePanel(
                 state = state,
                 document = document,
                 cursor = cursor,
@@ -959,7 +968,20 @@ private fun DocumentView(
                             photoShown = runCatching { document.commentImage(comment.id) }.getOrNull()
                             if (photoShown == null) state.message = context.getString(R.string.viewer_photo_missing)
                         }
-                    }
+                    },
+                    replies = comments.filter { it.replyTo == comment.id && !it.status },
+                    onReply = if (document.canAnnotate && save != null) { text ->
+                        scope.launch {
+                            runCatching { document.addReply(comment.id, text, ViewerPreferences.author(context)) }
+                                .onFailure { state.message = context.getString(R.string.viewer_comment_failed, it.message.orEmpty()) }
+                        }
+                    } else null,
+                    onResolved = if (document.canAnnotate && save != null) { on ->
+                        scope.launch {
+                            runCatching { document.setResolved(comment.id, on, ViewerPreferences.author(context)) }
+                                .onFailure { state.message = context.getString(R.string.viewer_comment_failed, it.message.orEmpty()) }
+                        }
+                    } else null
                 )
             }
         }

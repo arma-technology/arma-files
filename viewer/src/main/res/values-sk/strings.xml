@@ -181,4 +181,15 @@
     <string name="viewer_photo_remove">Odstrániť fotografiu</string>
     <string name="viewer_photo_show">Zobraziť fotografiu</string>
     <string name="viewer_photo_missing">Fotografiu sa nepodarilo načítať</string>
+    <string name="viewer_reply_hint">Odpoveď…</string>
+    <string name="viewer_reply_send">Odoslať</string>
+    <string name="viewer_reply">Odpovedať</string>
+    <string name="viewer_resolved">Vybavené</string>
+    <string name="viewer_hide_resolved">Skryť vybavené</string>
+    <string name="viewer_add_rectangle">Označiť oblasť</string>
+    <string name="viewer_rect_first">Umiestnite zameriavač do prvého rohu</string>
+    <string name="viewer_rect_second">Umiestnite zameriavač do protiľahlého rohu</string>
+    <string name="viewer_rect_note">Poznámka (voliteľne)</string>
+    <string name="viewer_rect_corner1">Prvý roh</string>
+    <string name="viewer_rect_corner2">Protiľahlý roh</string>
 </resources>
