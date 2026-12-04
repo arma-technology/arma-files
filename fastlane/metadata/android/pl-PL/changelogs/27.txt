@@ -1,0 +1,4 @@
+• Komentarze PDF: usuwanie i przenoszenie
+• Rysunek nie znika po obrocie z otwartym wyszukiwaniem
+• Pomiar i wyszukiwanie nie nachodzą na siebie
+• Przyciski zdjęcia i filmu dłużej po stuknięciu

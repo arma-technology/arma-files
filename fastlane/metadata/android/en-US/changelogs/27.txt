@@ -1,0 +1,4 @@
+• PDF comments: delete and move
+• Drawing no longer goes blank after rotating with search open
+• Measuring and search no longer overlap
+• Photo and video controls stay longer after a tap

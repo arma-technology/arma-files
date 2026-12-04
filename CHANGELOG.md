@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.2
+
+- Komentarze PDF: usuwanie znów działa (wcześniej przycisk kosza nic nie
+  robił), nowe „Przenieś komentarz” — celownik wskazuje nowe miejsce, także
+  na innej stronie
+- Rysunek nie robi się czarny po obrocie telefonu z otwartym wyszukiwaniem
+- Pomiar, komentowanie i wyszukiwanie wykluczają się zamiast nachodzić na
+  siebie
+- Zdjęcie i film na całym ekranie: po otwarciu przyciski znikają po 2 s,
+  a przywołane stuknięciem zostają 4 s
+
 ## 0.12.1
 
 - Budowanie ze źródeł dla F-Droid: biblioteki natywne (LibreDWG, libarchive)
