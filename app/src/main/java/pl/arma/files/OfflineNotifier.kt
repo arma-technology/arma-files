@@ -84,6 +84,33 @@ class OfflineNotifier(private val context: Context) {
     fun cancel(entry: OfflineStore.Entry, conflict: OfflineStore.Conflict) {
         NotificationManagerCompat.from(context).cancel(id(entry, conflict))
     }
+
+    private fun heldId(entry: OfflineStore.Entry) = ("held/" + entry.id).hashCode()
+
+    /** Bezpiecznik wstrzymał usunięcia — decyzja w aplikacji, przy wpisie offline. */
+    fun showHeld(entry: OfflineStore.Entry, count: Int) {
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        ensureChannel()
+        val open = PendingIntent.getActivity(
+            context, heldId(entry),
+            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val body = context.getString(R.string.offline_held_text, count)
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.stat_notify_sync)
+            .setContentTitle(context.getString(R.string.offline_held_title, entry.name))
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        runCatching { NotificationManagerCompat.from(context).notify(heldId(entry), notification) }
+    }
+
+    fun cancelHeld(entry: OfflineStore.Entry) {
+        NotificationManagerCompat.from(context).cancel(heldId(entry))
+    }
 }
 
 /** Wybór wersji naciśnięty w powiadomieniu. */

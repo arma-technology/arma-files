@@ -247,6 +247,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
     val searchRemote by vm.searchRemote.collectAsStateWithLifecycle()
     val searchStatus by vm.searchStatus.collectAsStateWithLifecycle()
     var conflictsOf by remember { mutableStateOf<String?>(null) }
+    var offlineTool by remember { mutableStateOf<Pair<String, OfflineTool>?>(null) }
     val secondaryFiles by vm.secondaryFiles.collectAsStateWithLifecycle()
     val secondaryDir by vm.secondaryDir.collectAsStateWithLifecycle()
     val accountTestResult by vm.accountTestResult.collectAsStateWithLifecycle()
@@ -685,6 +686,9 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
                         },
                         onRemoveOffline = vm::removeOfflineEntry,
                         onConflicts = { conflictsOf = it.id },
+                        onOfflineTool = { entry, tool ->
+                            if (tool == OfflineTool.SYNC) vm.syncOfflineEntry(entry) else offlineTool = entry.id to tool
+                        },
                         onSyncOffline = vm::syncOffline,
                         onGrantAccess = ::requestBroadStorageAccess,
                         onAddFolder = { pinPicker.launch(null) },
@@ -1258,6 +1262,12 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
     val identityChange by vm.identityChange.collectAsStateWithLifecycle()
     identityChange?.let { change -> IdentityChangeDialog(change, onTrust = vm::trustIdentity, onReject = vm::rejectIdentity) }
 
+    offlineTool?.let { (id, tool) ->
+        val entry = offlineEntries.firstOrNull { it.id == id }
+        if (entry == null) LaunchedEffect(id) { offlineTool = null }
+        else OfflineToolDialog(entry, tool, vm, onDismiss = { offlineTool = null })
+    }
+
     conflictsOf?.let { id ->
         val entry = offlineEntries.firstOrNull { it.id == id }
         // Ostatnia rozbieżność rozstrzygnięta — okno zamyka się samo, ale nie w trakcie kompozycji.
@@ -1393,6 +1403,7 @@ private fun ComputerHome(
     onOpenOffline: (OfflineStore.Entry) -> Unit,
     onRemoveOffline: (OfflineStore.Entry) -> Unit,
     onConflicts: (OfflineStore.Entry) -> Unit,
+    onOfflineTool: (OfflineStore.Entry, OfflineTool) -> Unit,
     onSyncOffline: () -> Unit,
     onGrantAccess: () -> Unit,
     onAddFolder: () -> Unit,
@@ -1570,7 +1581,8 @@ private fun ComputerHome(
                     entry, offlineProgress[entry.id],
                     onOpen = { onOpenOffline(entry) },
                     onRemove = { onRemoveOffline(entry) },
-                    onConflicts = { onConflicts(entry) }
+                    onConflicts = { onConflicts(entry) },
+                    onTool = { onOfflineTool(entry, it) }
                 )
             }
         }
@@ -1583,7 +1595,8 @@ private fun OfflineEntryRow(
     progress: OfflineStore.Progress?,
     onOpen: () -> Unit,
     onRemove: () -> Unit,
-    onConflicts: () -> Unit
+    onConflicts: () -> Unit,
+    onTool: (OfflineTool) -> Unit
 ) {
     var menu by remember { mutableStateOf(false) }
     Surface(
@@ -1615,6 +1628,18 @@ private fun OfflineEntryRow(
                     overflow = TextOverflow.Ellipsis
                 )
                 if (progress != null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 4.dp))
+                if (entry.heldDeletions > 0 && progress == null) {
+                    // Bezpiecznik wstrzymał usunięcia: najpierw sprawdzić, potem zdecydować.
+                    Row {
+                        TextButton(onClick = { onTool(OfflineTool.HISTORY) }, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                            Text(stringResource(R.string.offline_held_show))
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        TextButton(onClick = { onTool(OfflineTool.CONFIRM_DELETE) }, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                            Text(stringResource(R.string.offline_held_delete), color = MaterialTheme.colorScheme.error)
+                        }
+                    }
+                }
                 if (entry.conflicts.isNotEmpty()) {
                     TextButton(onClick = onConflicts, contentPadding = PaddingValues(horizontal = 0.dp)) {
                         Icon(Icons.Default.Warning, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
@@ -1629,6 +1654,23 @@ private fun OfflineEntryRow(
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.common_options)) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.offline_sync_now)) },
+                        leadingIcon = { Icon(Icons.Default.Sync, null) },
+                        enabled = progress == null,
+                        onClick = { menu = false; onTool(OfflineTool.SYNC) }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.offline_preview)) },
+                        leadingIcon = { Icon(Icons.Default.Preview, null) },
+                        enabled = progress == null,
+                        onClick = { menu = false; onTool(OfflineTool.PREVIEW) }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.offline_history)) },
+                        leadingIcon = { Icon(Icons.Default.History, null) },
+                        onClick = { menu = false; onTool(OfflineTool.HISTORY) }
+                    )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.offline_remove)) },
                         leadingIcon = { Icon(Icons.Default.CloudOff, null) },
@@ -3382,7 +3424,7 @@ internal fun meta(item: FileItem): String {
     }
 }
 
-private fun formatDate(timestamp: Long): String {
+internal fun formatDate(timestamp: Long): String {
     if (timestamp <= 0) return ""
     return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(timestamp))
 }

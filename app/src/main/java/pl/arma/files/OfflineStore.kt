@@ -58,7 +58,9 @@ class OfflineStore(
         val lastSync: Long = 0L,
         val bytes: Long = 0L,
         val error: String? = null,
-        val conflicts: List<Conflict> = emptyList()
+        val conflicts: List<Conflict> = emptyList(),
+        /** Usunięcia wstrzymane przez bezpiecznik — czekają na decyzję użytkownika. */
+        val heldDeletions: Int = 0
     ) {
         val uri: Uri get() = Uri.parse(source)
     }
@@ -89,6 +91,7 @@ class OfflineStore(
     private val appRoot = File(context.filesDir, "offline")
     private val registry = File(context.filesDir, "offline.json")
     private val bases = File(context.filesDir, "offline-base")
+    val history = OfflineHistory(File(context.filesDir, "offline-history"))
     private val prefs = context.getSharedPreferences("offline", Context.MODE_PRIVATE)
     private val lock = Mutex()
     val notifier = OfflineNotifier(context)
@@ -219,7 +222,8 @@ class OfflineStore(
                 lastSync = o.optLong("sync"),
                 bytes = o.optLong("bytes"),
                 error = o.optString("error").ifBlank { null },
-                conflicts = conflicts
+                conflicts = conflicts,
+                heldDeletions = o.optInt("held")
             )
         }
     }.getOrDefault(emptyList())
@@ -229,7 +233,7 @@ class OfflineStore(
         list.forEach { e ->
             array.put(JSONObject().apply {
                 put("id", e.id); put("source", e.source); put("name", e.name); put("dir", e.isDirectory)
-                put("path", e.dir); put("sync", e.lastSync); put("bytes", e.bytes); put("error", e.error ?: "")
+                put("path", e.dir); put("sync", e.lastSync); put("bytes", e.bytes); put("error", e.error ?: ""); put("held", e.heldDeletions)
                 put("conflicts", JSONArray().apply {
                     e.conflicts.forEach { c ->
                         put(JSONObject().apply {
@@ -427,7 +431,9 @@ class OfflineStore(
         scope.launch {
             removed.forEach {
                 File(it.dir).deleteRecursively()
+                trashRoot(it).deleteRecursively()
                 File(bases, "${it.id}.json").delete()
+                history.delete(it.id)
             }
         }
     }
@@ -463,7 +469,31 @@ class OfflineStore(
     /** Wpisy czekające na swoją kolej; trwająca synchronizacja już do nich nie należy. */
     private val queued = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
-    private suspend fun runSync(id: String) {
+    /**
+     * Usuwa w telefonie to, co wstrzymał bezpiecznik — użytkownik potwierdził,
+     * że na serwerze naprawdę tego już nie ma.
+     */
+    fun confirmDeletions(id: String) {
+        scope.launch { runSync(id, allowMassDelete = true) }
+    }
+
+    /**
+     * Co zrobiłaby synchronizacja, bez wykonywania czegokolwiek: lista
+     * pobrań, wysłań, usunięć i rozbieżności.
+     */
+    suspend fun preview(id: String): Result<List<SyncAction>> = withContext(Dispatchers.IO) {
+        lock.withLock {
+            val entry = _entries.value.firstOrNull { it.id == id } ?: return@withLock Result.success(emptyList())
+            val run = SyncRun(dryRun = true)
+            runCatching {
+                mirror(entry, mutableListOf(), Skipped(), run)
+                // Wstrzymane usunięcia są już w akcjach jako HELD; pozostałe dopisujemy.
+                run.actions + (if (run.held > 0) emptyList() else run.deletions)
+            }
+        }
+    }
+
+    private suspend fun runSync(id: String, allowMassDelete: Boolean = false) {
         // Wpis synchronizuje się raz naraz, a za trwającą synchronizacją czeka
         // najwyżej jedna następna: zobaczy wszystko, co zmieniło się w trakcie,
         // więc kolejne prośby są zbędne. Czekanie nie ma limitu — wcześniej wpis,
@@ -479,24 +509,49 @@ class OfflineStore(
                 waiting = false
                 _progress.update { it + (id to Progress(0, 0)) }
                 val entry = _entries.value.firstOrNull { it.id == id } ?: return@withLock
+                val start = System.currentTimeMillis()
                 val conflicts = mutableListOf<Conflict>()
                 val skipped = Skipped()
-                val result = runCatching { mirror(entry, conflicts, skipped) }
-                val complete = result.isSuccess && skipped.items.isEmpty()
+                val run = SyncRun(dryRun = false, allowMassDelete = allowMassDelete)
+                val result = runCatching { mirror(entry, conflicts, skipped, run) }
+                val complete = result.isSuccess && skipped.items.isEmpty() && run.held == 0
                 val previous = entry.conflicts.map { it.path }.toSet()
+                val held = if (result.isSuccess) run.held else entry.heldDeletions
                 change { list ->
                     list.map {
                         if (it.id != id) it
                         else result.fold(
                             onSuccess = { bytes ->
-                                if (complete) it.copy(lastSync = System.currentTimeMillis(), bytes = bytes, error = null, conflicts = conflicts)
-                                // Reszta folderu jest aktualna; wpis zostaje z błędem i spróbuje ponownie.
-                                else it.copy(bytes = bytes, error = skipped.describe(), conflicts = conflicts)
+                                when {
+                                    complete -> it.copy(lastSync = System.currentTimeMillis(), bytes = bytes, error = null, conflicts = conflicts, heldDeletions = 0)
+                                    // Reszta folderu jest aktualna; wpis zostaje z ostrzeżeniem.
+                                    run.held > 0 -> it.copy(
+                                        lastSync = System.currentTimeMillis(), bytes = bytes, conflicts = conflicts, heldDeletions = run.held,
+                                        error = text(R.string.offline_held, run.held)
+                                    )
+                                    else -> it.copy(bytes = bytes, error = skipped.describe(), conflicts = conflicts, heldDeletions = 0)
+                                }
                             },
                             onFailure = { error -> it.copy(error = error.message ?: error::class.java.simpleName) }
                         )
                     }
                 }
+                history.append(
+                    id,
+                    SyncRecord(
+                        start = start,
+                        end = System.currentTimeMillis(),
+                        result = when {
+                            result.isFailure -> SyncResult.FAILED
+                            run.held > 0 -> SyncResult.BLOCKED
+                            skipped.items.isNotEmpty() -> SyncResult.PARTIAL
+                            else -> SyncResult.OK
+                        },
+                        counts = run.counts,
+                        actions = run.actions,
+                        message = result.exceptionOrNull()?.let { it.message ?: it::class.java.simpleName }
+                    )
+                )
                 val failures = attempts[id]?.second ?: 0
                 attempts[id] = System.currentTimeMillis() to (if (complete) 0 else failures + 1)
                 if (result.isSuccess) {
@@ -506,6 +561,8 @@ class OfflineStore(
                     fresh.forEach { notifier.show(updated, it) }
                     if (fresh.isNotEmpty()) _newConflicts.tryEmit(id)
                     entry.conflicts.filter { old -> conflicts.none { it.path == old.path } }.forEach { notifier.cancel(entry, it) }
+                    if (held > 0 && entry.heldDeletions == 0) notifier.showHeld(updated, held)
+                    if (held == 0) notifier.cancelHeld(entry)
                 }
             }
         } finally {
@@ -529,11 +586,13 @@ class OfflineStore(
         }
     }
 
-    private inline fun tolerating(path: String, skipped: Skipped, isFile: Boolean, block: () -> Long): Long = try {
+    private inline fun tolerating(path: String, skipped: Skipped, run: SyncRun, isFile: Boolean, block: () -> Long): Long = try {
         block().also { if (isFile) skipped.streak = 0 }
     } catch (error: Exception) {
         if (++skipped.streak >= MAX_FAILURES_IN_A_ROW) throw error
-        skipped.items += path to (error.message ?: error::class.java.simpleName)
+        val reason = error.message ?: error::class.java.simpleName
+        skipped.items += path to reason
+        run.record(SyncAction(path, SyncKind.SKIPPED, detail = reason))
         0L
     }
 
@@ -546,20 +605,63 @@ class OfflineStore(
         !wifiOnly || capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
 
     /** Zwraca łączny rozmiar kopii. */
-    private fun mirror(entry: Entry, conflicts: MutableList<Conflict>, skipped: Skipped): Long {
+    private fun mirror(entry: Entry, conflicts: MutableList<Conflict>, skipped: Skipped, run: SyncRun): Long {
         val states = readBases(entry)
+        // Ile plików kopia znała przed przebiegiem — miara dla bezpiecznika usuwania.
+        val known = states.size
         try {
-            return if (entry.isDirectory) {
+            if (!run.dryRun) {
                 File(entry.dir).mkdirs()
-                mirrorDir(entry, entry.uri, "", states, conflicts, skipped)
+                pruneTrash(entry)
+            }
+            val total = if (entry.isDirectory) {
+                mirrorDir(entry, entry.uri, "", states, conflicts, skipped, run)
             } else {
-                File(entry.dir).mkdirs()
                 val remote = repo.remoteInfo(entry.uri)
-                syncFile(entry, entry.uri, "", remote, states, conflicts)
+                syncFile(entry, entry.uri, "", remote, states, conflicts, run)
                 localFor(entry, "").takeIf { it.isFile }?.length() ?: 0L
             }
+            return total - applyDeletions(entry, states, known, run)
         } finally {
-            writeBases(entry, states)
+            if (!run.dryRun) writeBases(entry, states)
+        }
+    }
+
+    /**
+     * Usunięcia zebrane w trakcie przebiegu: wykonane na końcu, przez kosz
+     * kopii, i tylko jeśli bezpiecznik ich nie wstrzymał. Zwraca zwolnione bajty.
+     */
+    private fun applyDeletions(entry: Entry, states: MutableMap<String, Base>, known: Int, run: SyncRun): Long {
+        val deleting = run.deletions.sumOf { it.files }
+        if (DeletionGuard.holds(deleting, known, run.serverLooksEmpty, run.allowMassDelete)) {
+            run.held = deleting
+            run.deletions.forEach { run.record(it.copy(kind = SyncKind.HELD)) }
+            return 0L
+        }
+        if (run.dryRun) return 0L
+        val stamp = System.currentTimeMillis()
+        var freed = 0L
+        run.deletions.forEach { action ->
+            val file = localFor(entry, action.path)
+            if (file.exists()) {
+                val target = File(File(trashRoot(entry), stamp.toString()), action.path.ifEmpty { entry.name })
+                target.parentFile?.mkdirs()
+                if (!file.renameTo(target)) file.deleteRecursively()
+                freed += action.bytes
+            }
+            states.keys.removeAll { it == action.path || it.startsWith("${action.path}/") }
+            run.record(action)
+        }
+        return freed
+    }
+
+    /** Kosz kopii obok jej katalogu — na tym samym nośniku, więc przeniesienie to zmiana nazwy. */
+    private fun trashRoot(entry: Entry): File = File(File(File(entry.dir).parentFile, TRASH_DIR), entry.id)
+
+    private fun pruneTrash(entry: Entry) {
+        val cutoff = System.currentTimeMillis() - TRASH_KEEP_MS
+        trashRoot(entry).listFiles()?.forEach { batch ->
+            if ((batch.name.toLongOrNull() ?: 0L) < cutoff) batch.deleteRecursively()
         }
     }
 
@@ -569,19 +671,21 @@ class OfflineStore(
         relative: String,
         states: MutableMap<String, Base>,
         conflicts: MutableList<Conflict>,
-        skipped: Skipped
+        skipped: Skipped,
+        run: SyncRun
     ): Long {
-        val local = localFor(entry, relative).apply { mkdirs() }
+        val local = localFor(entry, relative).apply { if (!run.dryRun) mkdirs() }
         // Nazwa „..” albo z ukośnikiem z listingu serwera nie trafia do kopii w telefonie.
         val children = repo.remoteList(remoteDir).filter { LocalNames.isSafe(it.name) }
+        if (relative.isEmpty() && children.isEmpty() && states.isNotEmpty()) run.serverLooksEmpty = true
         val remoteNames = children.map { it.name }.toSet()
         var total = 0L
         children.forEach { child ->
             val path = if (relative.isEmpty()) child.name else "$relative/${child.name}"
             if (child.isDirectory) {
-                total += tolerating(path, skipped, isFile = false) { mirrorDir(entry, child.uri, path, states, conflicts, skipped) }
+                total += tolerating(path, skipped, run, isFile = false) { mirrorDir(entry, child.uri, path, states, conflicts, skipped, run) }
             } else {
-                tolerating(path, skipped, isFile = true) { syncFile(entry, child.uri, path, child, states, conflicts); 0L }
+                tolerating(path, skipped, run, isFile = true) { syncFile(entry, child.uri, path, child, states, conflicts, run); 0L }
                 total += localFor(entry, path).takeIf { it.isFile }?.length() ?: 0L
             }
         }
@@ -597,23 +701,32 @@ class OfflineStore(
                         states[p]?.let { b -> f.length() != b.localSize || f.lastModified() / 1000 != b.localModified / 1000 } ?: true
                     }
                     if (!changed) {
-                        file.deleteRecursively()
-                        states.keys.removeAll { it == path || it.startsWith("$path/") }
+                        val files = file.walkTopDown().filter { it.isFile }.toList()
+                        run.defer(SyncAction(path, SyncKind.DELETE_LOCAL, files.sumOf { it.length() }, files.size.coerceAtLeast(1)))
                     } else {
                         file.walkTopDown().filter { it.isFile }.forEach { f ->
                             val p = path + f.path.removePrefix(file.path).replace(File.separatorChar, '/')
                             conflicts += Conflict(p, 0, 0, f.length(), f.lastModified(), remoteDeleted = true)
+                            run.record(SyncAction(p, SyncKind.CONFLICT, f.length()))
                         }
                     }
+                } else if (run.dryRun) {
+                    // Folderu jeszcze nie ma na serwerze, więc nie da się go przejść —
+                    // w podglądzie wystarczy, co z niego pojedzie.
+                    run.record(SyncAction(path, SyncKind.CREATE_REMOTE_DIR))
+                    file.walkTopDown().filter { it.isFile && !it.name.endsWith(PART) }.forEach { f ->
+                        run.record(SyncAction(path + f.path.removePrefix(file.path).replace(File.separatorChar, '/'), SyncKind.UPLOAD, f.length()))
+                    }
                 } else {
-                    total += tolerating(path, skipped, isFile = false) {
+                    total += tolerating(path, skipped, run, isFile = false) {
                         val created = repo.remoteCreateFolder(remoteDir, file.name)
-                        mirrorDir(entry, created, path, states, conflicts, skipped)
+                        run.record(SyncAction(path, SyncKind.CREATE_REMOTE_DIR))
+                        mirrorDir(entry, created, path, states, conflicts, skipped, run)
                     }
                 }
             } else {
-                tolerating(path, skipped, isFile = true) {
-                    syncFile(entry, Uri.EMPTY, path, null, states, conflicts, remoteParent = remoteDir)
+                tolerating(path, skipped, run, isFile = true) {
+                    syncFile(entry, Uri.EMPTY, path, null, states, conflicts, run, remoteParent = remoteDir)
                     0L
                 }
                 total += file.takeIf { it.isFile }?.length() ?: 0L
@@ -630,6 +743,7 @@ class OfflineStore(
         remote: FileItem?,
         states: MutableMap<String, Base>,
         conflicts: MutableList<Conflict>,
+        run: SyncRun,
         remoteParent: Uri? = null
     ) {
         val local = localFor(entry, path)
@@ -637,20 +751,32 @@ class OfflineStore(
         val hasLocal = local.isFile
         val remoteChanged = remote != null && (base == null || remote.size != base.remoteSize || !sameSecond(remote.lastModified, base.remoteModified))
         val localChanged = hasLocal && (base == null || local.length() != base.localSize || !sameSecond(local.lastModified(), base.localModified))
+        fun conflict(c: Conflict) {
+            conflicts += c
+            run.record(SyncAction(path, SyncKind.CONFLICT, c.localSize))
+        }
+        fun get(remote: FileItem) {
+            if (!run.dryRun) download(entry, remote, local, path, states)
+            run.record(SyncAction(path, SyncKind.DOWNLOAD, remote.size))
+        }
+        fun put(parent: Uri?, existing: Uri?) {
+            if (!run.dryRun) upload(entry, local, path, states, parent, existing)
+            run.record(SyncAction(path, SyncKind.UPLOAD, local.length()))
+        }
         when {
-            remote != null && !hasLocal -> download(entry, remote, local, path, states)
-            remote == null && hasLocal && base == null -> upload(entry, local, path, states, remoteParent ?: return, null)
+            remote != null && !hasLocal -> get(remote)
+            remote == null && hasLocal && base == null -> put(remoteParent ?: return, null)
             remote == null && hasLocal -> {
-                if (localChanged) conflicts += Conflict(path, 0, 0, local.length(), local.lastModified(), remoteDeleted = true)
-                else { local.delete(); states.remove(path) }
+                if (localChanged) conflict(Conflict(path, 0, 0, local.length(), local.lastModified(), remoteDeleted = true))
+                else run.defer(SyncAction(path, SyncKind.DELETE_LOCAL, local.length()))
             }
             remote == null -> states.remove(path)
             base == null && local.length() == remote.size && (remote.lastModified <= 0 || sameSecond(local.lastModified(), remote.lastModified)) ->
                 states[path] = Base(remote.size, remote.lastModified, local.length(), local.lastModified())
             base == null || (remoteChanged && localChanged) ->
-                conflicts += Conflict(path, remote.size, remote.lastModified, local.length(), local.lastModified())
-            remoteChanged -> download(entry, remote, local, path, states)
-            localChanged -> upload(entry, local, path, states, null, remote.uri)
+                conflict(Conflict(path, remote.size, remote.lastModified, local.length(), local.lastModified()))
+            remoteChanged -> get(remote)
+            localChanged -> put(null, remote.uri)
         }
     }
 
@@ -762,6 +888,9 @@ class OfflineStore(
 
     private companion object {
         const val PART = ".offline-part"
+        /** Kosz kopii offline obok jej katalogu: to, co zniknęło z serwera. */
+        const val TRASH_DIR = ".offline-trash"
+        const val TRASH_KEEP_MS = 30L * 24 * 60 * 60_000
         /** Tyle nieudanych elementów z rzędu przerywa synchronizację wpisu. */
         const val MAX_FAILURES_IN_A_ROW = 3
         /** Kopia niesprawdzana tak długo dogania serwer przy wejściu do aplikacji i po powrocie sieci. */

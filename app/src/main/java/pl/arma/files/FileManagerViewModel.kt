@@ -186,6 +186,15 @@ class FileManagerViewModel(app: Application) : AndroidViewModel(app) {
 
     fun syncOffline() = offlineStore.syncAll()
 
+    fun syncOfflineEntry(entry: OfflineStore.Entry) = offlineStore.sync(entry.id)
+
+    suspend fun previewOffline(entry: OfflineStore.Entry): Result<List<SyncAction>> = offlineStore.preview(entry.id)
+
+    suspend fun offlineHistory(entry: OfflineStore.Entry): List<SyncRecord> =
+        withContext(Dispatchers.IO) { offlineStore.history.read(entry.id) }
+
+    fun confirmOfflineDeletions(entry: OfflineStore.Entry) = offlineStore.confirmDeletions(entry.id)
+
     fun resolveOfflineConflict(entry: OfflineStore.Entry, conflict: OfflineStore.Conflict, choice: OfflineStore.Choice) =
         offlineStore.resolve(entry.id, conflict.path, choice)
 
