@@ -16,6 +16,8 @@
 - Serwer WebDAV: telefon jako dysk sieciowy dla komputera w tej samej sieci
 - FTP: poprawne daty plików (MLSD w UTC zamiast LIST)
 - Kopiowanie zachowuje datę modyfikacji (telefon, FTP, SFTP, SMB)
+- Zgłoszenia z aplikacji idą wprost do autorów (bez konta GitHub); można
+  zostawić e-mail do odpowiedzi — trafia tylko do autorów, nie do zgłoszenia
 
 ## 0.12.3
 
