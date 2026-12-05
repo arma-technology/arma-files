@@ -81,17 +81,32 @@ class FtpBackend(private val pins: CertificatePins = CertificatePins(null)) : Re
         runCatching { if (client.isConnected) client.disconnect() }
     }
 
+    /** Czy serwer konta obsługuje MLSD — sprawdzane raz na połączenie z kontem. */
+    private val mlsd = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
     private fun path(account: RemoteAccount, path: String) =
         RemotePaths.absolute(account.rootPath.ifBlank { homes[account.id] ?: "/" }, path)
 
     override fun list(account: RemoteAccount, path: String): List<RemoteEntry> =
         pool.use(account) { client ->
             val directory = path(account, path)
-            val files = client.listFiles(directory)
+            // MLSD (RFC 3659) podaje czas w UTC z sekundami. LIST podaje go bez
+            // strefy — część serwerów w UTC, część lokalnie — a dla starszych
+            // plików tylko datę, więc daty z FTP bywały przesunięte o godzinę
+            // albo dwie, a porównanie folderów widziało różnice tam, gdzie ich nie ma.
+            val modern = mlsd.getOrPut(account.id) { runCatching { client.hasFeature("MLST") }.getOrDefault(false) }
+            var files = if (modern) client.mlistDir(directory) else client.listFiles(directory)
+            if (modern && !FTPReply.isPositiveCompletion(client.replyCode)) {
+                // Serwer ogłasza MLST, ale MLSD mu nie wychodzi — wracamy do LIST.
+                mlsd[account.id] = false
+                files = client.listFiles(directory)
+            }
             // Nieudany listing commons-net zwraca jako pustą tablicę; bez tego
             // odmowa serwera wyglądała jak pusty katalog.
             if (!FTPReply.isPositiveCompletion(client.replyCode)) throw replyError(client)
             files
+                // Wiersze, których biblioteka nie umiała odczytać, przychodzą jako null.
+                .filterNotNull()
                 .filter { it.name != "." && it.name != ".." }
                 .map {
                     // Dowiązanie może wskazywać katalog; sprawdzamy, czy da się do niego wejść.
