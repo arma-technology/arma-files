@@ -1,0 +1,6 @@
+• Offline: history, change preview, deletion safeguard
+• Compare the folders of both panes
+• Photos and replies in PDF comments, area marking
+• Batch rename
+• WebDAV server: the phone as a network drive
+• Correct FTP file dates

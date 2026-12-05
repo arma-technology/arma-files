@@ -1,0 +1,6 @@
+• Offline: historia, podgląd zmian, bezpiecznik usuwania
+• Porównanie folderów obu paneli
+• Zdjęcia i odpowiedzi w komentarzach PDF, zakreślanie obszaru
+• Zbiorcza zmiana nazw
+• Serwer WebDAV: telefon jako dysk sieciowy
+• Poprawne daty plików z FTP

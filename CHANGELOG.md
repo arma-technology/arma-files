@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.13.0
+
+- Offline: historia synchronizacji, „Co się zmieni?” (podgląd bez zmian),
+  bezpiecznik wstrzymujący masowe usuwanie (ponad połowa plików albo pusty
+  folder na serwerze) i kosz kopii offline na 30 dni
+- Porównanie folderów obu paneli (telefon i serwery w dowolnym zestawieniu)
+  z kopiowaniem zaznaczonych różnic w wybraną stronę
+- Zdjęcia przypięte do rysunku PDF (aparat albo galeria), widoczne w każdym
+  czytniku PDF
+- Komentarze PDF: odpowiedzi w wątkach, „Załatwione” (zgodnie z Acrobatem),
+  filtr po autorze, zakreślanie obszaru prostokątem
+- Zbiorcza zmiana nazw z podglądem: zamiana tekstu lub wyrażenia
+  regularnego, numerowanie
+- Serwer WebDAV: telefon jako dysk sieciowy dla komputera w tej samej sieci
+- FTP: poprawne daty plików (MLSD w UTC zamiast LIST)
+
 ## 0.12.3
 
 - LibreDWG (odczyt DWG) budowany z oficjalnego repozytorium, z przypiętego
