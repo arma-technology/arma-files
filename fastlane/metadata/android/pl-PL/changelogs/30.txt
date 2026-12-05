@@ -1,0 +1,2 @@
+• Powtarzalne budowanie: ta sama wersja i podpis w F-Droid i na GitHubie
+• Mniejszy plik instalacyjny

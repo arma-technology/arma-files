@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.1
+
+- Powtarzalne budowanie: ten sam kod daje bajt w bajt ten sam APK, niezależnie
+  od tego, gdzie i kto go buduje — F-Droid może rozprowadzać wersję podpisaną
+  kluczem ARMA, więc aktualizacje między GitHubem a F-Droid działają
+- Mniejszy APK (ok. 37 MB zamiast 41 MB): biblioteki natywne bez informacji
+  debugowania
+
 ## 0.13.0
 
 - Offline: historia synchronizacji, „Co się zmieni?” (podgląd bez zmian),

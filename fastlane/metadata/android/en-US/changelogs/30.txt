@@ -1,0 +1,2 @@
+• Reproducible builds: the same signed app on F-Droid and GitHub
+• Smaller download
