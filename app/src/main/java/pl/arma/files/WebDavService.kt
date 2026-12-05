@@ -164,6 +164,7 @@ class WebDavService : Service() {
         private const val NOTIFICATION_ID = 1201
         private const val ACTION_STOP = "pl.arma.files.WEBDAV_STOP"
         const val IDLE_MS = 15 * 60_000L
+        private val CELLULAR = listOf("rmnet", "ccmni", "pdp", "seth", "v4-rmnet", "dummy")
 
         private val _state = MutableStateFlow(State())
         val state: StateFlow<State> = _state.asStateFlow()
@@ -177,10 +178,14 @@ class WebDavService : Service() {
             context.stopService(Intent(context, WebDavService::class.java))
         }
 
-        /** Adresy IPv4 telefonu w sieciach lokalnych (Wi-Fi, hotspot, Tailscale). */
+        /**
+         * Adresy IPv4 telefonu w sieciach lokalnych (Wi-Fi, hotspot, Tailscale).
+         * Bez sieci komórkowej (rmnet, ccmni…) — przez nią komputer i tak się
+         * nie połączy, a adres tylko myli.
+         */
         fun localAddresses(): List<String> = runCatching {
             NetworkInterface.getNetworkInterfaces().toList()
-                .filter { it.isUp && !it.isLoopback }
+                .filter { it.isUp && !it.isLoopback && CELLULAR.none { prefix -> it.name.startsWith(prefix) } }
                 .flatMap { it.inetAddresses.toList() }
                 .filterIsInstance<Inet4Address>()
                 .map { it.hostAddress.orEmpty() }

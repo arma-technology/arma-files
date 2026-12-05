@@ -139,7 +139,7 @@ internal class PdfStructure(private val original: File, private val workDir: Fil
                     id = id,
                     page = pageIndex,
                     rect = frame.toView(rect),
-                    type = typeLabel(annotation),
+                    type = if (isPhoto(annotation)) ViewerText.get(R.string.viewer_annot_photo) else typeLabel(annotation),
                     author = (annotation as? PDAnnotationMarkup)?.titlePopup?.takeIf { it.isNotBlank() },
                     text = annotation.contents?.takeIf { it.isNotBlank() }
                         ?: (annotation as? PDAnnotationMarkup)?.subject?.takeIf { it.isNotBlank() },
