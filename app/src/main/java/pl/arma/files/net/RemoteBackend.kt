@@ -27,6 +27,9 @@ interface RemoteBackend {
     fun openInput(account: RemoteAccount, path: String): InputStream
     fun openOutput(account: RemoteAccount, path: String): OutputStream
 
+    /** Ustawia datę modyfikacji (ms od epoki). False = serwer tego nie umie. */
+    fun setModified(account: RemoteAccount, path: String, time: Long): Boolean = false
+
     /** Zmiana nazwy lub przeniesienie po stronie serwera. False = serwer odmówił. */
     fun move(account: RemoteAccount, from: String, to: String): Boolean
 

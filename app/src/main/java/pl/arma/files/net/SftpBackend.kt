@@ -213,6 +213,16 @@ class SftpBackend(
         }
     }
 
+    override fun setModified(account: RemoteAccount, path: String, time: Long): Boolean = runCatching {
+        pool.use(account) { session ->
+            val target = path(account, path)
+            val seconds = time / 1000
+            val atime = runCatching { session.sftp.stat(target).atime }.getOrDefault(seconds)
+            session.sftp.setattr(target, FileAttributes.Builder().withAtimeMtime(atime, seconds).build())
+        }
+        true
+    }.getOrDefault(false)
+
     override fun openOutput(account: RemoteAccount, path: String): OutputStream {
         val session = connect(account)
         val handle = runCatching {

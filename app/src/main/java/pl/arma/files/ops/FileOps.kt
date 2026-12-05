@@ -18,6 +18,9 @@ interface FileOps {
     fun openInput(uri: Uri): InputStream
     fun openOutput(uri: Uri): OutputStream
 
+    /** Data modyfikacji kopii taka jak oryginału; false, gdy miejsce docelowe tego nie umie. */
+    suspend fun setModified(uri: Uri, time: Long): Boolean = false
+
     /**
      * Przeniesienie przez zmianę nazwy, bez przepisywania bajtów — możliwe tylko
      * wtedy, gdy źródło i cel leżą na tym samym nośniku. Zwraca null, gdy się nie

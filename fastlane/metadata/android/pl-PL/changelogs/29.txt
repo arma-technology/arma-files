@@ -3,4 +3,4 @@
 • Zdjęcia i odpowiedzi w komentarzach PDF, zakreślanie obszaru
 • Zbiorcza zmiana nazw
 • Serwer WebDAV: telefon jako dysk sieciowy
-• Poprawne daty plików z FTP
+• Poprawne daty plików z FTP; kopie zachowują datę

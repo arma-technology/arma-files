@@ -3,4 +3,4 @@
 • Photos and replies in PDF comments, area marking
 • Batch rename
 • WebDAV server: the phone as a network drive
-• Correct FTP file dates
+• Correct FTP file dates; copies keep their date

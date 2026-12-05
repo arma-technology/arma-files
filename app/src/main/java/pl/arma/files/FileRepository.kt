@@ -357,6 +357,17 @@ class FileRepository(private val context: Context) : FileOps {
         else -> resolver.openInputStream(uri) ?: throw IOException(text(R.string.err_open_read))
     }
 
+    override suspend fun setModified(uri: Uri, time: Long): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            when {
+                uri.scheme == "file" -> fileFor(uri).setLastModified(time)
+                // Plik z kopią offline pisze się do kopii; jej datę ustawia synchronizacja.
+                remote.isRemote(uri) && offline?.localFile(uri) == null -> remote.setModified(uri, time)
+                else -> false
+            }
+        }.getOrDefault(false)
+    }
+
     override fun openOutput(uri: Uri): OutputStream = when {
         // Plik z kopią offline zapisujemy w kopii; po zamknięciu synchronizacja
         // wysyła go na serwer albo zgłasza rozbieżność, jeśli plik zmienił się

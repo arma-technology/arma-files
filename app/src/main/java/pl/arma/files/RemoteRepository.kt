@@ -166,6 +166,10 @@ class RemoteRepository(
         backend.openOutput(account, path)
     }
 
+    fun setModified(uri: Uri, time: Long): Boolean = withAccount(uri) { backend, account, path ->
+        backend.setModified(account, path, time)
+    }
+
     fun watch(uri: Uri): pl.arma.files.net.RemoteWatch? = withAccount(uri) { backend, account, path ->
         backend.watch(account, path)
     }

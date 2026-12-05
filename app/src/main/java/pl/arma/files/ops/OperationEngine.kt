@@ -260,6 +260,9 @@ class OperationEngine(
             context.remember(targetParent, name, item.copy(uri = created, name = name))
             if (topLevel) context.created += item.copy(uri = created, name = name)
             copyBytes(item, created, context.operationId, name, startedAt)
+            // Kopia z datą oryginału — bez tego porównanie folderów i każdy program
+            // do synchronizacji widziałby świeżo skopiowany plik jako „nowszy”.
+            if (item.lastModified > 0) runCatching { ops.setModified(created, item.lastModified) }
             if (moving && !ops.delete(item)) {
                 throw IOException(text(R.string.err_move_source_left, item.name))
             }

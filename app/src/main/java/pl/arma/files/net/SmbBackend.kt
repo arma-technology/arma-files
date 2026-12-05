@@ -146,6 +146,9 @@ class SmbBackend : RemoteBackend {
         }
     }
 
+    override fun setModified(account: RemoteAccount, path: String, time: Long): Boolean =
+        runCatching { file(account, path).setLastModified(time); true }.getOrDefault(false)
+
     override fun openOutput(account: RemoteAccount, path: String): OutputStream {
         val target = file(account, path)
         return object : FilterOutputStream(SmbFileOutputStream(target, false)) {

@@ -127,6 +127,15 @@ class FtpBackend(private val pins: CertificatePins = CertificatePins(null)) : Re
         return list(account, RemotePaths.parentOf(path)).firstOrNull { it.name == name }
     }
 
+    /** MFMT — data w UTC, jak w MLSD. */
+    override fun setModified(account: RemoteAccount, path: String, time: Long): Boolean = runCatching {
+        pool.use(account) { client ->
+            val stamp = java.text.SimpleDateFormat("yyyyMMddHHmmss", java.util.Locale.US)
+                .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(time))
+            client.setModificationTime(path(account, path), stamp)
+        }
+    }.getOrDefault(false)
+
     override fun createFolder(account: RemoteAccount, path: String) {
         pool.use(account) { client ->
             if (!client.makeDirectory(path(account, path))) {

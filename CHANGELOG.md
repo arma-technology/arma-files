@@ -15,6 +15,7 @@
   regularnego, numerowanie
 - Serwer WebDAV: telefon jako dysk sieciowy dla komputera w tej samej sieci
 - FTP: poprawne daty plików (MLSD w UTC zamiast LIST)
+- Kopiowanie zachowuje datę modyfikacji (telefon, FTP, SFTP, SMB)
 
 ## 0.12.3
 
