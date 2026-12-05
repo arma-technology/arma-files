@@ -19,9 +19,10 @@ fun local(name: String): String? =
 val sourceUrl: String = local("sourceUrl")
     ?: "https://github.com/arma-technology/arma-files"
 
-// Serwer zgłoszeń z karty „O aplikacji” (feedback-server/). Pusty = formularz
-// otwiera gotowe zgłoszenie na GitHubie zamiast wysyłać je bezpośrednio.
-val feedbackUrl: String = local("feedbackUrl") ?: ""
+// Serwer zgłoszeń z karty „O aplikacji” (feedback-server/, wdrożony w wersji
+// PHP na arma-technology.pl). Fork ustawia własny albo pusty (-PfeedbackUrl=):
+// pusty = formularz otwiera gotowe zgłoszenie na GitHubie.
+val feedbackUrl: String = local("feedbackUrl") ?: "https://arma-technology.pl/zgloszenia/"
 
 // Link „Postaw nam kawę” w „O aplikacji” i menu ⋮. Pusty = ukryty, np. dla
 // wersji w Google Play, która nie pozwala kierować do płatności spoza sklepu:
