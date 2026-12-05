@@ -7,6 +7,7 @@
   kluczem ARMA, więc aktualizacje między GitHubem a F-Droid działają
 - Mniejszy APK (ok. 37 MB zamiast 41 MB): biblioteki natywne bez informacji
   debugowania
+- Bez profilu startowego ART, który przy każdym budowaniu wychodził inny
 
 ## 0.13.0
 

@@ -159,3 +159,9 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("androidx.test:core:1.6.1")
 }
+
+// Profil startowy ART (assets/dexopt/baseline.prof) wychodzi z AGP raz tak, raz
+// inaczej przy tym samym kodzie, a F-Droid porównuje APK bajt w bajt z naszym
+// podpisanym wydaniem. Bez profilu aplikacja działa tak samo, tylko pierwszy
+// start po instalacji jest odrobinę wolniejszy.
+tasks.matching { it.name.contains("ArtProfile") }.configureEach { enabled = false }
