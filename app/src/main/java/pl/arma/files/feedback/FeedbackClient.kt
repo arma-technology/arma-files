@@ -18,12 +18,14 @@ class FeedbackClient(
     private val http: OkHttpClient = defaultClient
 ) {
     suspend fun send(report: FeedbackReport): FeedbackResult = withContext(Dispatchers.IO) {
-        val request = Request.Builder()
-            .url(endpoint)
-            .header("X-Arma-Client", "arma-files/$clientVersion")
-            .post(report.toJson().toRequestBody("application/json; charset=utf-8".toMediaType()))
-            .build()
         try {
+            // Budowa zapytania też w try: zły adres z konfiguracji kompilacji
+            // rzucał wyjątek jeszcze przed nim i formularz zamykał aplikację.
+            val request = Request.Builder()
+                .url(endpoint)
+                .header("X-Arma-Client", "arma-files/$clientVersion")
+                .post(report.toJson().toRequestBody("application/json; charset=utf-8".toMediaType()))
+                .build()
             http.newCall(request).execute().use { res ->
                 parseFeedbackResponse(
                     status = res.code,
