@@ -19,6 +19,12 @@ android {
         externalNativeBuild {
             cmake {
                 arguments += "-DANDROID_STL=none"
+                // Powtarzalne budowanie: ścieżki katalogów (projektu i NDK) nie
+                // trafiają do biblioteki, więc F-Droid dostaje te same bajty co my.
+                cFlags += listOf(
+                    "-ffile-prefix-map=${rootDir.absolutePath}=.",
+                    "-ffile-prefix-map=${android.ndkDirectory.absolutePath}=/ndk"
+                )
             }
         }
     }

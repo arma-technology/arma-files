@@ -41,7 +41,7 @@ for pair in aarch64:arm64-v8a x86_64:x86_64; do
   # Ścieżki katalogów budowania nie trafiają do biblioteki — ten sam wynik
   # niezależnie od tego, gdzie i kto buduje.
   CC=$TC/bin/${arch}-linux-android26-clang AR=$TC/bin/llvm-ar RANLIB=$TC/bin/llvm-ranlib \
-    CFLAGS="-O2 -fPIC -ffile-prefix-map=$SRC=libredwg -ffile-prefix-map=$WORK=build" \
+    CFLAGS="-O2 -fPIC -ffile-prefix-map=$SRC=libredwg -ffile-prefix-map=$WORK=build -ffile-prefix-map=$NDK=/ndk" \
     "$SRC/configure" --host=${arch}-linux-android --disable-python --disable-bindings \
     --disable-docs --disable-json --enable-shared=no --enable-static=yes --enable-release -q
   make -j4 -C src -s

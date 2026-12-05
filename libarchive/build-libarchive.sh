@@ -19,7 +19,7 @@ for abi in arm64-v8a x86_64; do
     -DCMAKE_MAKE_PROGRAM="${NINJA:-$(dirname "$CMAKE")/ninja}" \
     -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
     -DANDROID_ABI=$abi -DANDROID_PLATFORM=android-26 -DCMAKE_BUILD_TYPE=MinSizeRel \
-    -DCMAKE_C_FLAGS="-fPIC -ffunction-sections -fdata-sections" \
+    -DCMAKE_C_FLAGS="-fPIC -ffunction-sections -fdata-sections -ffile-prefix-map=$WORK=build -ffile-prefix-map=$NDK=/ndk" \
     -DBUILD_SHARED_LIBS=OFF -DENABLE_TEST=OFF -DENABLE_TAR=OFF -DENABLE_CPIO=OFF \
     -DENABLE_CAT=OFF -DENABLE_UNZIP=OFF -DENABLE_OPENSSL=OFF -DENABLE_MBEDTLS=OFF \
     -DENABLE_NETTLE=OFF -DENABLE_LIBXML2=OFF -DENABLE_EXPAT=OFF -DENABLE_ICONV=OFF \

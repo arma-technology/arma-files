@@ -32,6 +32,9 @@ val donateUrl: String = local("donateUrl") ?: "https://ko-fi.com/armatechnology"
 android {
     namespace = "pl.arma.files"
     compileSdk = 36
+    // Ta sama wersja co w :dwg i :libarchive — bez niej AGP nie znajdował
+    // narzędzia do odchudzania bibliotek i pakował je z informacjami debugowania.
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "pl.arma.files"
