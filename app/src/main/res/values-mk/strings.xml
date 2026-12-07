@@ -311,6 +311,7 @@
     <string name="op_trash">Преместување во корпа</string>
     <string name="open_folder_saf">Отвори папка преку SAF</string>
     <string name="open_in_other_app">Отвори во друга апликација</string>
+    <string name="open_in_short">Отвори во…</string>
     <string name="open_with">Отвори %1$s</string>
     <string name="ops_bytes_of">%1$s од %2$s</string>
     <string name="ops_clear_finished">Исчисти ги завршените</string>

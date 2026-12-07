@@ -311,6 +311,7 @@
     <string name="op_trash">Перамяшчэнне ў сметніцу</string>
     <string name="open_folder_saf">Адкрыць папку праз SAF</string>
     <string name="open_in_other_app">Адкрыць у іншай праграме</string>
+    <string name="open_in_short">Адкрыць у…</string>
     <string name="open_with">Адкрыць %1$s</string>
     <string name="ops_bytes_of">%1$s з %2$s</string>
     <string name="ops_clear_finished">Ачысціць завершаныя</string>

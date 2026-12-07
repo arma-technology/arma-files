@@ -311,6 +311,7 @@ Telefoon: %2$s</string>
     <string name="op_trash">Naar prullenbak verplaatsen</string>
     <string name="open_folder_saf">Map openen via SAF</string>
     <string name="open_in_other_app">Openen in andere app</string>
+    <string name="open_in_short">Openen met…</string>
     <string name="open_with">%1$s openen</string>
     <string name="ops_bytes_of">%1$s van %2$s</string>
     <string name="ops_clear_finished">Voltooide wissen</string>

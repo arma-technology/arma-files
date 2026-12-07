@@ -1033,6 +1033,11 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
                     },
                     onDetails = { details = selectedItems.firstOrNull(); selectedUris = emptySet() },
                     onShare = { appScope.launch { shareItems(context, selectedItems, vm) }; selectedUris = emptySet() },
+                    canOpenWith = selectedItems.size == 1 && !selectedItems.first().isDirectory,
+                    onOpenWith = {
+                        selectedItems.firstOrNull()?.let { item -> appScope.launch { openExternal(context, item, vm, choose = true) } }
+                        selectedUris = emptySet()
+                    },
                     onDelete = { deleteItems = selectedItems; selectedUris = emptySet() },
                     canPin = selectedItems.size == 1 && selectedItems.first().isDirectory,
                     onPin = {
@@ -1058,6 +1063,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
                     if (target.isDirectory || ArchiveFormats.canBrowse(target.name)) { tab = Tab.FILES; query = ""; category = FileCategory.ALL }
                 },
                 share = { target -> appScope.launch { shareItems(context, listOf(target), vm) } },
+                openWith = { target -> peekItem = null; appScope.launch { openExternal(context, target, vm, choose = true) } },
                 shelf = { target -> vm.addToShelf(listOf(target)) },
                 rename = { target -> renameItem = target },
                 delete = { target -> deleteItems = listOf(target) }
@@ -1093,7 +1099,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
                         appScope.launch { shareItems(context, listOf(item), vm) }
                     },
                     ViewerAction(stringResource(R.string.open_in_other_app), Icons.Default.OpenInNew) {
-                        appScope.launch { openExternal(context, item, vm) }
+                        appScope.launch { openExternal(context, item, vm, choose = true) }
                     },
                     ViewerAction(stringResource(R.string.common_properties), Icons.Default.Info) { preview = null; details = item }
                 )
@@ -1165,7 +1171,8 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
             onFavorite = { vm.toggleFavorite(item) },
             onDetails = { preview = null; details = item },
             onShare = { appScope.launch { shareItems(context, listOf(item), vm) } },
-            onOpenExternal = { appScope.launch { openExternal(context, item, vm) } }
+            onOpenExternal = { appScope.launch { openExternal(context, item, vm) } },
+            onOpenWith = { appScope.launch { openExternal(context, item, vm, choose = true) } }
         )
     }
 
@@ -2731,6 +2738,8 @@ private fun MultiSelectionTopBar(
     onRename: () -> Unit,
     onDetails: () -> Unit,
     onShare: () -> Unit,
+    canOpenWith: Boolean,
+    onOpenWith: () -> Unit,
     onDelete: () -> Unit,
     canPin: Boolean,
     onPin: () -> Unit,
@@ -2768,6 +2777,7 @@ private fun MultiSelectionTopBar(
                     if (canRename) DropdownMenuItem(text = { Text(stringResource(R.string.common_properties)) }, leadingIcon = { Icon(Icons.Default.Info, null) }, onClick = { more = false; onDetails() })
                     if (canPin) DropdownMenuItem(text = { Text(stringResource(R.string.pin_to_home)) }, leadingIcon = { Icon(Icons.Default.PushPin, null) }, onClick = { more = false; onPin() })
                     if (canPin) DropdownMenuItem(text = { Text(stringResource(R.string.pinned_open_new_tab)) }, leadingIcon = { Icon(Icons.Default.Tab, null) }, onClick = { more = false; onOpenInNewTab() })
+                    if (canOpenWith) DropdownMenuItem(text = { Text(stringResource(R.string.open_in_other_app)) }, leadingIcon = { Icon(Icons.Default.OpenInNew, null) }, onClick = { more = false; onOpenWith() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.common_share)) }, leadingIcon = { Icon(Icons.Default.Share, null) }, onClick = { more = false; onShare() })
                     if (!readOnly) {
                         HorizontalDivider()
@@ -2793,6 +2803,7 @@ private fun PreviewSheet(
     onDetails: () -> Unit,
     onShare: () -> Unit,
     onOpenExternal: () -> Unit,
+    onOpenWith: () -> Unit,
     viewerState: SheetViewerState? = null,
     onSaveSheet: (suspend (File) -> Unit)? = null
 ) {
@@ -2831,10 +2842,11 @@ private fun PreviewSheet(
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(item.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(meta(item), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(meta(item), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 IconButton(onClick = onFavorite) { Icon(if (favorite) Icons.Default.Star else Icons.Default.StarBorder, stringResource(R.string.nav_favorites)) }
                 IconButton(onClick = onDetails) { Icon(Icons.Default.Info, stringResource(R.string.common_properties)) }
+                IconButton(onClick = onOpenWith) { Icon(Icons.Default.OpenInNew, stringResource(R.string.open_in_other_app)) }
                 IconButton(onClick = onShare) { Icon(Icons.Default.Share, stringResource(R.string.common_share)) }
             }
             HorizontalDivider()
@@ -3483,7 +3495,11 @@ private suspend fun shareItems(context: Context, items: List<FileItem>, vm: File
     runCatching { context.startActivity(Intent.createChooser(intent, context.getString(R.string.common_share))) }
 }
 
-private suspend fun openExternal(context: Context, item: FileItem, vm: FileManagerViewModel) {
+/**
+ * Otwiera plik w innej aplikacji. [choose] = „Otwórz w…”: zawsze lista aplikacji
+ * (bez ARMA Files i bez „Zawsze”), także gdy system ma domyślną dla tego typu.
+ */
+private suspend fun openExternal(context: Context, item: FileItem, vm: FileManagerViewModel, choose: Boolean = false) {
     if (item.isDirectory) return
     val uri = try {
         vm.materializeUri(item)
@@ -3496,6 +3512,15 @@ private suspend fun openExternal(context: Context, item: FileItem, vm: FileManag
     val intent = Intent(Intent.ACTION_VIEW).apply {
         setDataAndType(uri, item.mimeType)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+    }
+    if (choose) {
+        val own = context.packageManager.queryIntentActivities(intent, 0)
+            .filter { it.activityInfo.packageName == context.packageName }
+            .map { android.content.ComponentName(it.activityInfo.packageName, it.activityInfo.name) }
+        val chooser = Intent.createChooser(intent, context.getString(R.string.open_in_other_app))
+            .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, own.toTypedArray())
+        runCatching { context.startActivity(chooser) }
+        return
     }
     runCatching { context.startActivity(intent) }
         .onFailure { runCatching { context.startActivity(Intent.createChooser(intent, context.getString(R.string.open_with, item.name))) } }

@@ -311,6 +311,7 @@
     <string name="op_trash">Премештање у отпад</string>
     <string name="open_folder_saf">Отвори фасциклу преко SAF-а</string>
     <string name="open_in_other_app">Отвори у другој апликацији</string>
+    <string name="open_in_short">Отвори у…</string>
     <string name="open_with">Отвори %1$s</string>
     <string name="ops_bytes_of">%1$s од %2$s</string>
     <string name="ops_clear_finished">Обриши завршене</string>

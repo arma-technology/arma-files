@@ -311,6 +311,7 @@
     <string name="op_trash">Перемещение в корзину</string>
     <string name="open_folder_saf">Открыть папку через SAF</string>
     <string name="open_in_other_app">Открыть в другом приложении</string>
+    <string name="open_in_short">Открыть в…</string>
     <string name="open_with">Открыть %1$s</string>
     <string name="ops_bytes_of">%1$s из %2$s</string>
     <string name="ops_clear_finished">Очистить завершённые</string>

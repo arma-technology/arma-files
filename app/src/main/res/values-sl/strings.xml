@@ -311,6 +311,7 @@ Telefon: %2$s</string>
     <string name="op_trash">Premik v koš</string>
     <string name="open_folder_saf">Odpri mapo prek SAF</string>
     <string name="open_in_other_app">Odpri v drugi aplikaciji</string>
+    <string name="open_in_short">Odpri v…</string>
     <string name="open_with">Odpri %1$s</string>
     <string name="ops_bytes_of">%1$s od %2$s</string>
     <string name="ops_clear_finished">Počisti dokončane</string>

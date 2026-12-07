@@ -52,6 +52,7 @@ import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.OpenInFull
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
@@ -108,6 +109,7 @@ import java.util.Locale
 class PeekActions(
     val open: (FileItem) -> Unit,
     val share: (FileItem) -> Unit,
+    val openWith: (FileItem) -> Unit,
     val shelf: (FileItem) -> Unit,
     val rename: (FileItem) -> Unit,
     val delete: (FileItem) -> Unit
@@ -186,11 +188,12 @@ fun QuickPeek(item: FileItem, vm: FileManagerViewModel, actions: PeekActions, on
                     Spacer(Modifier.height(10.dp))
                     HorizontalDivider()
                     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        PeekAction(Icons.Default.OpenInFull, stringResource(R.string.common_open)) { onDismiss(); actions.open(item) }
-                        if (!item.isDirectory) PeekAction(Icons.Default.Share, stringResource(R.string.common_share)) { actions.share(item) }
-                        PeekAction(Icons.Default.Inbox, stringResource(R.string.shelf_add)) { onDismiss(); actions.shelf(item) }
-                        PeekAction(Icons.Default.DriveFileRenameOutline, stringResource(R.string.common_rename)) { onDismiss(); actions.rename(item) }
-                        PeekAction(Icons.Default.Delete, stringResource(R.string.common_delete)) { onDismiss(); actions.delete(item) }
+                        PeekAction(Icons.Default.OpenInFull, Modifier.weight(1f), stringResource(R.string.common_open)) { onDismiss(); actions.open(item) }
+                        if (!item.isDirectory) PeekAction(Icons.Default.OpenInNew, Modifier.weight(1f), stringResource(R.string.open_in_short)) { actions.openWith(item) }
+                        if (!item.isDirectory) PeekAction(Icons.Default.Share, Modifier.weight(1f), stringResource(R.string.common_share)) { actions.share(item) }
+                        PeekAction(Icons.Default.Inbox, Modifier.weight(1f), stringResource(R.string.shelf_add)) { onDismiss(); actions.shelf(item) }
+                        PeekAction(Icons.Default.DriveFileRenameOutline, Modifier.weight(1f), stringResource(R.string.common_rename)) { onDismiss(); actions.rename(item) }
+                        PeekAction(Icons.Default.Delete, Modifier.weight(1f), stringResource(R.string.common_delete)) { onDismiss(); actions.delete(item) }
                     }
                 }
             }
@@ -199,13 +202,18 @@ fun QuickPeek(item: FileItem, vm: FileManagerViewModel, actions: PeekActions, on
 }
 
 @Composable
-private fun PeekAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+private fun PeekAction(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, label: String, onClick: () -> Unit) {
+    // Równe kolumny: przy sześciu akcjach dłuższe etykiety łamią się na dwie
+    // linie zamiast wypychać ostatni przycisk poza panel.
     Column(
-        Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(horizontal = 6.dp, vertical = 4.dp),
+        modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(icon, label)
-        Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+        Text(
+            label, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), maxLines = 2,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, overflow = TextOverflow.Ellipsis
+        )
     }
 }
 

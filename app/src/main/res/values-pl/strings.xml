@@ -311,6 +311,7 @@ Telefon: %2$s</string>
     <string name="op_trash">Przenoszenie do kosza</string>
     <string name="open_folder_saf">Otwórz folder przez SAF</string>
     <string name="open_in_other_app">Otwórz w innej aplikacji</string>
+    <string name="open_in_short">Otwórz w…</string>
     <string name="open_with">Otwórz %1$s</string>
     <string name="ops_bytes_of">%1$s z %2$s</string>
     <string name="ops_clear_finished">Wyczyść zakończone</string>

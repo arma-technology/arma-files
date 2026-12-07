@@ -311,6 +311,7 @@
     <string name="op_trash">Преместване в кошчето</string>
     <string name="open_folder_saf">Отваряне на папка чрез SAF</string>
     <string name="open_in_other_app">Отваряне в друго приложение</string>
+    <string name="open_in_short">Отваряне с…</string>
     <string name="open_with">Отваряне на %1$s</string>
     <string name="ops_bytes_of">%1$s от %2$s</string>
     <string name="ops_clear_finished">Изчистване на завършените</string>

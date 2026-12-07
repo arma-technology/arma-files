@@ -311,6 +311,7 @@ Telefon: %2$s</string>
     <string name="op_trash">Prügikasti teisaldamine</string>
     <string name="open_folder_saf">Ava kaust SAF-i kaudu</string>
     <string name="open_in_other_app">Ava muus rakenduses</string>
+    <string name="open_in_short">Ava rakendusega…</string>
     <string name="open_with">Ava %1$s</string>
     <string name="ops_bytes_of">%1$s / %2$s</string>
     <string name="ops_clear_finished">Tühjenda lõpetatud</string>

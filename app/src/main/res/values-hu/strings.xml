@@ -311,6 +311,7 @@ Telefon: %2$s</string>
     <string name="op_trash">Áthelyezés a lomtárba</string>
     <string name="open_folder_saf">Mappa megnyitása SAF-on keresztül</string>
     <string name="open_in_other_app">Megnyitás másik alkalmazásban</string>
+    <string name="open_in_short">Megnyitás…</string>
     <string name="open_with">Megnyitás: %1$s</string>
     <string name="ops_bytes_of">%1$s / %2$s</string>
     <string name="ops_clear_finished">Befejezettek törlése</string>

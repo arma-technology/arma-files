@@ -311,6 +311,7 @@ Telefon: %2$s</string>
     <string name="op_trash">Mutare în coș</string>
     <string name="open_folder_saf">Deschide dosar prin SAF</string>
     <string name="open_in_other_app">Deschide în altă aplicație</string>
+    <string name="open_in_short">Deschide cu…</string>
     <string name="open_with">Deschide %1$s</string>
     <string name="ops_bytes_of">%1$s din %2$s</string>
     <string name="ops_clear_finished">Golește cele finalizate</string>

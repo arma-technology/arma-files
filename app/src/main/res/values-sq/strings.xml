@@ -311,6 +311,7 @@ Telefoni: %2$s</string>
     <string name="op_trash">Zhvendosje në kosh</string>
     <string name="open_folder_saf">Hap dosje përmes SAF</string>
     <string name="open_in_other_app">Hape në aplikacion tjetër</string>
+    <string name="open_in_short">Hape me…</string>
     <string name="open_with">Hap %1$s</string>
     <string name="ops_bytes_of">%1$s nga %2$s</string>
     <string name="ops_clear_finished">Pastro të përfunduarat</string>

@@ -311,6 +311,7 @@ Tālrunis: %2$s</string>
     <string name="op_trash">Pārvieto uz miskasti</string>
     <string name="open_folder_saf">Atvērt mapi caur SAF</string>
     <string name="open_in_other_app">Atvērt citā lietotnē</string>
+    <string name="open_in_short">Atvērt ar…</string>
     <string name="open_with">Atvērt %1$s</string>
     <string name="ops_bytes_of">%1$s no %2$s</string>
     <string name="ops_clear_finished">Notīrīt pabeigtās</string>
