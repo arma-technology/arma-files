@@ -465,6 +465,12 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
         selectionSource.filter { it.uri.toString() in selectedUris }
     }
     val selectionMode = selectedUris.isNotEmpty()
+    // Liczby przy kategoriach liczą trafienia wpisanej frazy, a nie cały folder —
+    // inaczej „Wszystko 44” stało obok „Nic tu nie pasuje”.
+    val categorySource = remember(selectionSource, query, globalSearch) {
+        val matcher = NameMatcher(query).takeUnless { globalSearch || it.isEmpty }
+        if (matcher == null) selectionSource else selectionSource.filter { matcher.matches(it.name) }
+    }
 
     // Wynik gestu orbity: puszczenie bez ruchu = szybki podgląd, ruch = akcja z koła.
     val onOrbit: (OrbitResult) -> Unit = { result ->
@@ -777,7 +783,7 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
                         )
 
                         // Przy wyszukiwaniu globalnym kategorie liczą wyniki, a nie folder pod nimi.
-                        CategoryRow(selected = category, source = selectionSource, onSelected = { category = it })
+                        CategoryRow(selected = category, source = categorySource, onSelected = { category = it })
 
                         AnimatedVisibility(clipboard != null && tab == Tab.FILES) {
                             ClipboardCard(payload = clipboard, onPaste = vm::paste, onCancel = vm::clearClipboard)
@@ -876,7 +882,14 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
 
                         Box(Modifier.fillMaxSize()) {
                             if (layerFiles.isEmpty()) {
-                                EmptyFolder(filtered = query.isNotBlank() || category != FileCategory.ALL, tab = tab)
+                                EmptyFolder(
+                                    filtered = query.isNotBlank() || category != FileCategory.ALL,
+                                    tab = tab,
+                                    // Fraza bez trafień w tym folderze: plik może leżeć głębiej.
+                                    onSearchAll = if (query.isNotBlank() && !globalSearch && tab == Tab.FILES) {
+                                        { vm.setGlobalSearch(true) }
+                                    } else null
+                                )
                             } else if (viewMode == ViewMode.LIST) {
                                 LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 88.dp)) {
                                     items(layerFiles, key = { it.uri.toString() }) { item ->
@@ -3270,7 +3283,7 @@ private fun ArchivePasswordDialog(name: String, wrong: Boolean, onDismiss: () ->
 
 
 @Composable
-private fun EmptyFolder(filtered: Boolean, tab: Tab) {
+private fun EmptyFolder(filtered: Boolean, tab: Tab, onSearchAll: (() -> Unit)? = null) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val icon = if (filtered) Icons.Default.SearchOff else when (tab) {
@@ -3289,6 +3302,13 @@ private fun EmptyFolder(filtered: Boolean, tab: Tab) {
                 Icon(icon, null, Modifier.padding(18.dp).size(44.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)
+            if (onSearchAll != null) {
+                FilledTonalButton(onClick = onSearchAll) {
+                    Icon(Icons.Default.TravelExplore, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.search_all_storage))
+                }
+            }
         }
     }
 }
