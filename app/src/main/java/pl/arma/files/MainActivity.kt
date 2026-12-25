@@ -271,6 +271,10 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
     var homeCategory by remember { mutableStateOf<pl.arma.files.index.IndexCategory?>(null) }
     var selectedUris by remember { mutableStateOf<Set<String>>(emptySet()) }
     var preview by remember { mutableStateOf<FileItem?>(null) }
+    // Podgląd pliku otwartego z innej aplikacji (WhatsApp, poczta). Zamknięcie go
+    // wraca do tej aplikacji — wcześniej zostawiało w liście plików ARMA Files,
+    // z której „Wstecz” cofało już tylko po folderach.
+    var openedExternally by remember { mutableStateOf(false) }
     // Szybki podgląd po przytrzymaniu i puszczeniu pliku.
     var peekItem by remember { mutableStateOf<FileItem?>(null) }
     // Miejsce przytrzymania na ekranie — stamtąd wyrasta panel podglądu.
@@ -379,9 +383,17 @@ fun FileManagerApp(vm: FileManagerViewModel = viewModel(), initialUri: Uri? = nu
         if (initialUri != null) {
             vm.itemFromUri(initialUri)?.let {
                 preview = it
+                openedExternally = true
                 vm.addRecent(it)
             }
         }
+    }
+
+    LaunchedEffect(preview == null) {
+        if (preview != null || !openedExternally) return@LaunchedEffect
+        openedExternally = false
+        // „Właściwości” z podglądu też zamykają podgląd — wtedy zostajemy.
+        if (details == null) context.findActivity()?.returnToCaller()
     }
 
     // Pole wyszukiwania zostaje w folderze, w którym je otwarto.
@@ -3544,4 +3556,33 @@ private suspend fun openExternal(context: Context, item: FileItem, vm: FileManag
     }
     runCatching { context.startActivity(intent) }
         .onFailure { runCatching { context.startActivity(Intent.createChooser(intent, context.getString(R.string.open_with, item.name))) } }
+}
+
+private tailrec fun Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+/**
+ * Powrót do aplikacji, która otworzyła plik. Bez nowego zadania (WhatsApp) jesteśmy
+ * w jej zadaniu — wystarczy zamknąć ekran. Z nowym zadaniem system kładzie nas na
+ * wierzch własnego zadania ARMA Files, nad listą plików: wtedy samo zamknięcie
+ * pokazałoby tę listę, więc całe zadanie schodzi w tło.
+ */
+private fun android.app.Activity.returnToCaller() {
+    val am = getSystemService(android.app.ActivityManager::class.java)
+    @Suppress("DEPRECATION")
+    val ownTask = runCatching {
+        am.appTasks.any { task ->
+            val info = task.taskInfo
+            val id = if (android.os.Build.VERSION.SDK_INT >= 29) info.taskId else info.persistentId
+            id == taskId
+        }
+    }.getOrDefault(isTaskRoot)
+    when {
+        !ownTask -> finish()
+        isTaskRoot -> moveTaskToBack(true)
+        else -> { moveTaskToBack(true); finish() }
+    }
 }
