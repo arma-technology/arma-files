@@ -1,0 +1,2 @@
+• "Open in…": open files in other apps from the menu, preview and quick peek
+• Search: category counts show matches; "Search all storage" when nothing matches

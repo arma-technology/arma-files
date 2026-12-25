@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.2
+
+- „Otwórz w…”: dowolny plik można otworzyć w innej aplikacji — z menu
+  zaznaczenia, z nagłówka podglądu i z szybkiego podglądu; zawsze z listą
+  aplikacji, także gdy dla typu pliku jest ustawiona domyślna
+- Wyszukiwanie: liczby przy kategoriach liczą trafienia, a nie cały folder;
+  gdy w folderze nic nie pasuje, przycisk „Szukaj w całej pamięci”
+- Szybki podgląd: sześć akcji mieści się w panelu; data w nagłówku podglądu
+  w jednej linii
+
 ## 0.13.1
 
 - Powtarzalne budowanie: ten sam kod daje bajt w bajt ten sam APK, niezależnie
