@@ -3568,7 +3568,8 @@ private tailrec fun Context.findActivity(): android.app.Activity? = when (this) 
  * Powrót do aplikacji, która otworzyła plik. Bez nowego zadania (WhatsApp) jesteśmy
  * w jej zadaniu — wystarczy zamknąć ekran. Z nowym zadaniem system kładzie nas na
  * wierzch własnego zadania ARMA Files, nad listą plików: wtedy samo zamknięcie
- * pokazałoby tę listę, więc całe zadanie schodzi w tło.
+ * pokazałoby tę listę, więc całe zadanie schodzi w tło. Gdy zadanie powstało
+ * tylko dla tego pliku, znika razem z podglądem.
  */
 private fun android.app.Activity.returnToCaller() {
     val am = getSystemService(android.app.ActivityManager::class.java)
@@ -3582,7 +3583,9 @@ private fun android.app.Activity.returnToCaller() {
     }.getOrDefault(isTaskRoot)
     when {
         !ownTask -> finish()
-        isTaskRoot -> moveTaskToBack(true)
+        // Zadanie powstało tylko dla tego pliku: zostawione w tle wracałoby przy
+        // kolejnym otwarciu tego samego pliku jako lista, bez podglądu.
+        isTaskRoot -> finishAndRemoveTask()
         else -> { moveTaskToBack(true); finish() }
     }
 }
