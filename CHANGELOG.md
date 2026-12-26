@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.3
+
+- Plik otwarty z innej aplikacji (np. załącznik z WhatsAppa): zamknięcie
+  podglądu wraca do tej aplikacji, zamiast zostawiać w liście plików ARMA Files
+
 ## 0.13.2
 
 - „Otwórz w…”: dowolny plik można otworzyć w innej aplikacji — z menu

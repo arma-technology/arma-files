@@ -1,0 +1,1 @@
+• Plik otwarty z innej aplikacji (np. z WhatsAppa): zamknięcie podglądu wraca do niej

@@ -1,0 +1,1 @@
+• File opened from another app (e.g. WhatsApp): closing the preview returns to that app

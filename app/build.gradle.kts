@@ -40,8 +40,8 @@ android {
         applicationId = "pl.arma.files"
         minSdk = 26
         targetSdk = 36
-        versionCode = 31
-        versionName = "0.13.2"
+        versionCode = 32
+        versionName = "0.13.3"
 
         buildConfigField("String", "SOURCE_URL", "\"$sourceUrl\"")
         buildConfigField("String", "FEEDBACK_URL", "\"$feedbackUrl\"")
